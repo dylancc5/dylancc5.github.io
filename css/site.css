@@ -59,11 +59,14 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .pitch { font-size: clamp(1rem, 2.2vw, 1.25rem); max-width: 31ch; line-height: 1.3; }
 .js .pitch, .js .links { opacity: 0; transition: opacity 0.45s ease-out; }
 .js .pitch.in, .js .links.in { opacity: 1; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; }
-.links a, .dlinks a, .dlinks span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); border-bottom: 1px solid var(--gold); padding-bottom: 3px; transition: color 0.2s, border-color 0.2s, box-shadow 0.2s; }
-.links a { box-shadow: 0 9px 12px -9px rgb(255 171 46 / 0.9); }
-.links a:hover, .dlinks a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
-.links a:hover { box-shadow: 0 9px 12px -9px var(--cyan); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 18px; }
+.links a, .dlinks a, .dlinks span { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg); transition: color 0.2s, border-color 0.2s; }
+.dlinks a, .dlinks span, .links a span { border-bottom: 1px solid var(--gold); padding-bottom: 3px; }
+.dlinks a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+/* header links: hologram-blue icon beside a gold-underlined label; the icon turns gold on hover */
+.links a { display: inline-flex; align-items: center; gap: 9px; }
+.links svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--cyan); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 6px rgb(34 224 255 / 0.8)); transition: stroke 0.2s, filter 0.2s; }
+.links a:hover svg, .links a:focus-visible svg { stroke: var(--gold); filter: drop-shadow(0 0 6px rgb(255 171 46 / 0.8)); }
 .sub { --sub: 0.4; }
 .sub .pitch, .sub .links { display: none; }
 .sub .name { margin-bottom: 0; }
