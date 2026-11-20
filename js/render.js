@@ -52,7 +52,6 @@ export function renderStatic(D, still) {
 
   const pls = $('.pls');
   D.spotify.playlists.forEach((p, i) => { const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.pl = i; b.append(h('span', 'rn', p.name), h('span', 'ry', p.count + ' tracks')); pls.appendChild(b); });
-  $('.s-spnote').textContent = 'Read from Spotify on ' + D.spotify.updated;
 
   const c = D.claude, set = (q, v) => { $(q).textContent = v; };
   set('.s-sessions', c.sessions.toLocaleString('en-US'));

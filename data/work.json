@@ -1,5 +1,77 @@
 [
   {
+    "key": "aws",
+    "name": "Amazon AWS",
+    "role": "SDE intern",
+    "year": "2026",
+    "media": {
+      "kind": "log",
+      "text": "$ qa run \"a call connects and audio flows both ways\"\nplan    4 steps from the test library\nstep 1  join call ................ pass\nstep 2  audio packets, A to B .... pass\nstep 3  audio packets, B to A .... pass\nstep 4  jitter under threshold ... pass\nverdict PASS, from WebRTC stats, no LLM judge"
+    },
+    "kick": "Amazon AWS · SDE intern",
+    "title": "A QA agent that runs the tests",
+    "desc": "Built on Bedrock AgentCore. It turns plain language into automated QA flows and gives deterministic verdicts from WebRTC stats.",
+    "facts": [
+      [
+        "10 min → 90 s",
+        "per test run"
+      ],
+      [
+        "6,700+",
+        "runs a year"
+      ],
+      [
+        "$0.005",
+        "per run"
+      ]
+    ],
+    "contribution": [
+      "Authored four packages (Runner, Planner, Lambda, CDK) on a new pipeline, backed by a library of 50+ test plans.",
+      "Chose deterministic WebRTC-stats verdicts over LLM judging, so a pass means the same thing every run."
+    ],
+    "stack": "Bedrock AgentCore · Lambda · CDK · WebRTC",
+    "links": []
+  },
+  {
+    "key": "nasa",
+    "name": "NASA Ames",
+    "role": "ML engineer intern",
+    "year": "2025",
+    "media": null,
+    "kick": "NASA Ames · ML engineer intern",
+    "title": "ANDROMEDA: why did the job fail?",
+    "desc": "An NLP-powered root cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.",
+    "facts": [
+      [
+        "2+ h → min",
+        "failure triage"
+      ],
+      [
+        "2,000+",
+        "job logs"
+      ]
+    ],
+    "contribution": [
+      "Trained a contrastive neural net on 2,000+ job logs using Drain3 parsing to find failure patterns in unlabeled data.",
+      "Integrated clustering, semantic embeddings and attention mapping to keep the results interpretable."
+    ],
+    "stack": "PyTorch · Drain3 · contrastive learning",
+    "links": [
+      [
+        "Presentation poster",
+        "https://drive.google.com/file/d/1lRJ5cv7-unSLubHFsKvJ2QevQqF3INwK/preview"
+      ],
+      [
+        "Pitch deck",
+        "https://drive.google.com/file/d/1DVHBN2jxJOajNr5XpON41OjfDboa8b6r/preview"
+      ],
+      [
+        "Summary video",
+        "https://drive.google.com/file/d/1-T4NgWlQIQro22tfcw6z6prmCVkHH27S/preview"
+      ]
+    ]
+  },
+  {
     "key": "cairn",
     "name": "Cairn",
     "role": "Chief Technical Officer",
@@ -51,70 +123,6 @@
     "links": []
   },
   {
-    "key": "aws",
-    "name": "Amazon AWS",
-    "role": "SDE intern",
-    "year": "2026",
-    "media": {
-      "kind": "log",
-      "text": "$ qa run \"a call connects and audio flows both ways\"\nplan    4 steps from the test library\nstep 1  join call ................ pass\nstep 2  audio packets, A to B .... pass\nstep 3  audio packets, B to A .... pass\nstep 4  jitter under threshold ... pass\nverdict PASS, from WebRTC stats, no LLM judge"
-    },
-    "kick": "Amazon AWS · SDE intern",
-    "title": "A QA agent that runs the tests",
-    "desc": "Built on Bedrock AgentCore. It turns plain language into automated QA flows and gives deterministic verdicts from WebRTC stats.",
-    "facts": [
-      [
-        "10 min → 90 s",
-        "per test run"
-      ],
-      [
-        "6,700+",
-        "runs a year"
-      ],
-      [
-        "$0.005",
-        "per run"
-      ]
-    ],
-    "contribution": [
-      "Authored four packages (Runner, Planner, Lambda, CDK) on a new pipeline, backed by a library of 50+ test plans.",
-      "Chose deterministic WebRTC-stats verdicts over LLM judging, so a pass means the same thing every run."
-    ],
-    "stack": "Bedrock AgentCore · Lambda · CDK · WebRTC",
-    "links": []
-  },
-  {
-    "key": "momentous",
-    "name": "Momentous Health",
-    "role": "Agentic AI developer",
-    "year": "2025",
-    "media": null,
-    "kick": "Momentous Health · Agentic AI developer",
-    "title": "Agents that draft clinical reports",
-    "desc": "A CrewAI and CAMEL-AI pipeline that automates neuropsychology report writing across interpretation and care planning.",
-    "facts": [
-      [
-        "2 to 5",
-        "retrieval calls per section"
-      ],
-      [
-        "3 sources",
-        "DSM-5, ICD-10, PubMed"
-      ]
-    ],
-    "contribution": [
-      "Grounded diagnostic reasoning in DSM-5, ICD-10 and PubMed through Qdrant retrieval.",
-      "Engineered a CriticAgent QA layer and a case memory that stores high-confidence reports as precedent."
-    ],
-    "stack": "CrewAI · CAMEL-AI · Qdrant",
-    "links": [
-      [
-        "Momentous Health",
-        "https://momentous-health.com/"
-      ]
-    ]
-  },
-  {
     "key": "ucsf",
     "name": "UCSF TECH Lab",
     "role": "Machine learning researcher",
@@ -134,68 +142,6 @@
         "https://aireadi.org/"
       ]
     ]
-  },
-  {
-    "key": "ergonosis",
-    "name": "Ergonosis",
-    "role": "Data infrastructure engineer",
-    "year": "2026",
-    "media": null,
-    "kick": "Ergonosis · Data infrastructure engineer",
-    "title": "A data review layer that tunes itself",
-    "desc": "Six specialised CrewAI agents give continuous, automated audit coverage.",
-    "facts": [
-      [
-        "97%",
-        "deterministic SQL and ML logic"
-      ],
-      [
-        "~99%",
-        "F1 per failure mode"
-      ],
-      [
-        "6",
-        "specialised agents"
-      ]
-    ],
-    "contribution": [
-      "Built a tool-first, LLM-light architecture to cut inference cost while keeping perfect recall at scale.",
-      "Validated detection with a four-scenario benchmark harness: missing data, duplicates, orphans and clean."
-    ],
-    "stack": "CrewAI · SQL",
-    "links": []
-  },
-  {
-    "key": "goplai",
-    "name": "Goplai",
-    "role": "Computer vision engineer",
-    "year": "2026",
-    "media": {
-      "kind": "wire"
-    },
-    "kick": "Goplai · Computer vision",
-    "title": "Did the shot go in?",
-    "desc": "YOLOv8 finds the ball and the hoop. An LSTM reads the trajectory and calls made baskets from raw game footage.",
-    "facts": [
-      [
-        "6% → 100%",
-        "recall"
-      ],
-      [
-        "143 → 0",
-        "false positives"
-      ],
-      [
-        "+44%",
-        "F1 over baseline"
-      ]
-    ],
-    "contribution": [
-      "Deployed a YOLOv8 ball and hoop detector feeding a 15-feature extractor into an LSTM, with cooldown-based NMS for clip-level shot detection.",
-      "Trained ScoringLSTMMaxPool with weighted cross-entropy loss and attention max pooling."
-    ],
-    "stack": "YOLOv8 · PyTorch · LSTM",
-    "links": []
   },
   {
     "key": "citris",
@@ -242,42 +188,96 @@
     ]
   },
   {
-    "key": "nasa",
-    "name": "NASA Ames",
-    "role": "ML engineer intern",
+    "key": "momentous",
+    "name": "Momentous Health",
+    "role": "Agentic AI developer",
     "year": "2025",
     "media": null,
-    "kick": "NASA Ames · ML engineer intern",
-    "title": "ANDROMEDA: why did the job fail?",
-    "desc": "An NLP-powered root cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.",
+    "kick": "Momentous Health · Agentic AI developer",
+    "title": "Agents that draft clinical reports",
+    "desc": "A CrewAI and CAMEL-AI pipeline that automates neuropsychology report writing across interpretation and care planning.",
     "facts": [
       [
-        "2+ h → min",
-        "failure triage"
+        "2 to 5",
+        "retrieval calls per section"
       ],
       [
-        "2,000+",
-        "job logs"
+        "3 sources",
+        "DSM-5, ICD-10, PubMed"
       ]
     ],
     "contribution": [
-      "Trained a contrastive neural net on 2,000+ job logs using Drain3 parsing to find failure patterns in unlabeled data.",
-      "Integrated clustering, semantic embeddings and attention mapping to keep the results interpretable."
+      "Grounded diagnostic reasoning in DSM-5, ICD-10 and PubMed through Qdrant retrieval.",
+      "Engineered a CriticAgent QA layer and a case memory that stores high-confidence reports as precedent."
     ],
-    "stack": "PyTorch · Drain3 · contrastive learning",
+    "stack": "CrewAI · CAMEL-AI · Qdrant",
     "links": [
       [
-        "Presentation poster",
-        "https://drive.google.com/file/d/1lRJ5cv7-unSLubHFsKvJ2QevQqF3INwK/preview"
-      ],
-      [
-        "Pitch deck",
-        "https://drive.google.com/file/d/1DVHBN2jxJOajNr5XpON41OjfDboa8b6r/preview"
-      ],
-      [
-        "Summary video",
-        "https://drive.google.com/file/d/1-T4NgWlQIQro22tfcw6z6prmCVkHH27S/preview"
+        "Momentous Health",
+        "https://momentous-health.com/"
       ]
     ]
+  },
+  {
+    "key": "goplai",
+    "name": "Goplai",
+    "role": "Computer vision engineer",
+    "year": "2026",
+    "media": {
+      "kind": "wire"
+    },
+    "kick": "Goplai · Computer vision",
+    "title": "Did the shot go in?",
+    "desc": "YOLOv8 finds the ball and the hoop. An LSTM reads the trajectory and calls made baskets from raw game footage.",
+    "facts": [
+      [
+        "6% → 100%",
+        "recall"
+      ],
+      [
+        "143 → 0",
+        "false positives"
+      ],
+      [
+        "+44%",
+        "F1 over baseline"
+      ]
+    ],
+    "contribution": [
+      "Deployed a YOLOv8 ball and hoop detector feeding a 15-feature extractor into an LSTM, with cooldown-based NMS for clip-level shot detection.",
+      "Trained ScoringLSTMMaxPool with weighted cross-entropy loss and attention max pooling."
+    ],
+    "stack": "YOLOv8 · PyTorch · LSTM",
+    "links": []
+  },
+  {
+    "key": "ergonosis",
+    "name": "Ergonosis",
+    "role": "Data infrastructure engineer",
+    "year": "2026",
+    "media": null,
+    "kick": "Ergonosis · Data infrastructure engineer",
+    "title": "A data review layer that tunes itself",
+    "desc": "Six specialised CrewAI agents give continuous, automated audit coverage.",
+    "facts": [
+      [
+        "97%",
+        "deterministic SQL and ML logic"
+      ],
+      [
+        "~99%",
+        "F1 per failure mode"
+      ],
+      [
+        "6",
+        "specialised agents"
+      ]
+    ],
+    "contribution": [
+      "Built a tool-first, LLM-light architecture to cut inference cost while keeping perfect recall at scale.",
+      "Validated detection with a four-scenario benchmark harness: missing data, duplicates, orphans and clean."
+    ],
+    "stack": "CrewAI · SQL",
+    "links": []
   }
 ]

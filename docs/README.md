@@ -25,7 +25,7 @@ Elements marked `data-b` are built by an agent when their tab opens (`type`, `po
 
 ## Editing content
 
-- **A role:** `data/work.json`. `media` is `null` until there is a visual; otherwise `{ "kind": "image" | "video" | "wire" | "log", ... }`.
+- **A role:** `data/work.json`. Roles appear in file order, and the first one is selected when the page opens. `media` is `null` until there is a visual; otherwise `{ "kind": "image" | "video" | "wire" | "log", ... }`.
 - **A project:** `data/projects.json`. Leave `why` empty to hide the Inspiration section.
 - **Courses:** `data/courses.json`. Links go to the Berkeley undergraduate catalog.
 

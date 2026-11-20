@@ -22,7 +22,7 @@
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; scrollbar-color: #3a3d44 var(--bg); }
 html.locked { overflow: hidden; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding-top: var(--bar); background: var(--bg); color: var(--fg); font-family: var(--display); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 a { color: inherit; text-decoration: none; }
 p, h1, h2, h3, dl, dd, pre { margin: 0; }
@@ -40,7 +40,8 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .note { font-family: var(--mono); font-size: 0.66rem; color: var(--dim); }
 
 /* top bar: dock centred, mark drawn top-right on the canvas */
-.top { position: sticky; top: 0; z-index: 20; height: var(--bar); display: grid; align-items: center; padding-inline: calc(var(--gutter) + 104px); background: linear-gradient(rgb(5 6 7 / 0.94) 62%, rgb(5 6 7 / 0)); }
+/* fixed, like the #fx canvas, so the dock and the agent drawn in it stay together when the page rubber-bands */
+.top { position: fixed; top: 0; left: 0; right: 0; z-index: 20; height: var(--bar); display: grid; align-items: center; padding-inline: calc(var(--gutter) + 104px); background: linear-gradient(rgb(5 6 7 / 0.94) 62%, rgb(5 6 7 / 0)); }
 .dock { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px clamp(14px, 3.6vw, 38px); }
 .tab { display: grid; justify-items: center; gap: 8px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); padding: 6px 2px; transition: color 0.2s; }
 .tab i { width: 11px; height: 11px; border-radius: 50%; border: 1px solid; opacity: 0.5; transition: opacity 0.2s; }
@@ -107,8 +108,9 @@ button.row:hover .rn { color: var(--cyan); text-shadow: 0 0 16px rgb(34 224 255 
 .detail .fdesc { max-width: 60ch; margin-top: 10px; }
 
 /* Projects: tiles that open a full-screen pop-up */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 34px) clamp(16px, 2.4vw, 28px); }
-.tile { display: block; width: 100%; cursor: pointer; }
+.tiles { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3vw, 34px) clamp(16px, 2.4vw, 28px); }
+/* a button centres its content vertically when stretched, so lay each tile out from the top to keep the visuals level */
+.tile { display: grid; align-content: start; width: 100%; cursor: pointer; text-align: left; }
 .tile .media { margin-bottom: 12px; box-shadow: 0 0 0 1px rgb(255 171 46 / 0.35), 0 0 26px rgb(255 171 46 / 0.08); transition: box-shadow 0.3s; }
 .tile:hover .media { box-shadow: 0 0 0 1px rgb(34 224 255 / 0.7), 0 0 30px rgb(34 224 255 / 0.16); }
 .tile h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; transition: color 0.2s; }
@@ -165,7 +167,6 @@ button.row:hover .rn { color: var(--cyan); text-shadow: 0 0 16px rgb(34 224 255 
 .ph .media { aspect-ratio: auto; height: clamp(120px, 20vw, 210px); }
 .ph .media:nth-child(3), .ph .media:nth-child(4) { height: clamp(150px, 26vw, 280px); }
 
-.foot { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter) 40px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; }
 .plain { max-width: 70ch; margin: 0 auto; padding: 24px var(--gutter); color: var(--dim); }
 .plain a { color: var(--fg); border-bottom: 1px solid var(--gold); }
 
