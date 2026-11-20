@@ -1,0 +1,92 @@
+[
+  {
+    "code": "COMPSCI 61B",
+    "name": "Data Structures",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1044261"
+  },
+  {
+    "code": "COMPSCI 188",
+    "name": "Artificial Intelligence",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1042871"
+  },
+  {
+    "code": "COMPSCI 189",
+    "name": "Machine Learning",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1042881"
+  },
+  {
+    "code": "DATA C88C",
+    "name": "Computational Structures in Data Science",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1253642"
+  },
+  {
+    "code": "DATA C100",
+    "name": "Principles and Techniques of Data Science",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1480473"
+  },
+  {
+    "code": "DATA C101",
+    "name": "Data Engineering",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1618851"
+  },
+  {
+    "code": "DATA 144",
+    "name": "Data Mining and Analytics",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1586081"
+  },
+  {
+    "code": "EECS 126",
+    "name": "Probability and Random Processes",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1543161"
+  },
+  {
+    "code": "MATH 53",
+    "name": "Multivariable Calculus",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1147021"
+  },
+  {
+    "code": "MATH 54",
+    "name": "Linear Algebra and Differential Equations",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1147051"
+  },
+  {
+    "code": "MATH 55",
+    "name": "Discrete Mathematics",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1147081"
+  },
+  {
+    "code": "MATH 104",
+    "name": "Analysis",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145091"
+  },
+  {
+    "code": "MATH 110",
+    "name": "Abstract Linear Algebra",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145111"
+  },
+  {
+    "code": "MATH 113",
+    "name": "Abstract Algebra",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145141"
+  },
+  {
+    "code": "MATH 128A",
+    "name": "Numerical Analysis",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145311"
+  },
+  {
+    "code": "MATH 170",
+    "name": "Mathematical Methods for Optimization",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145531"
+  },
+  {
+    "code": "MATH 185",
+    "name": "Complex Analysis",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1145551"
+  },
+  {
+    "code": "STAT 20",
+    "name": "Probability and Statistics",
+    "url": "https://undergraduate.catalog.berkeley.edu/courses/1220421"
+  }
+]

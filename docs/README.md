@@ -1,54 +1,39 @@
-# Dylan Chen - Portfolio Website
+# dylancc5.github.io
 
-Personal portfolio website built from scratch showcasing technical competency in WebGL graphics programming, modern JavaScript, and performance-optimized UI development.
+Dylan Chen's personal site. A static page with no build step: GitHub Pages serves the repo root as it is.
 
-## Technical Implementations
+## Run it locally
 
-### Custom WebGL Aurora Animation
+```
+npm run dev        # python3 -m http.server 8000, then open http://localhost:8000
+```
 
-- Hand-written GLSL vertex and fragment shaders for procedural aurora effect
-- Simplex noise algorithm implementation for organic movement
-- Real-time WebGL rendering with OGL library
-- Custom color interpolation system with dynamic gradients
-- Proper resource management and cleanup
+## How it is put together
 
-### Performance-Optimized Scroll Animations
+| Path | What it holds |
+|---|---|
+| `index.html` | The page shell: dock, hero, the six tab sections and the project pop-up |
+| `css/site.css` | All styles. Colours and fonts are tokens on `:root` |
+| `js/main.js` | Boot, tab routing (`#work`, `#projects`, `#academics`, `#build-log`, `#music`, `#photos`, and `#projects/<slug>` for a pop-up), clicks and keys |
+| `js/engine.js` | The six agents: task kinds, even work sharing, the frame loop and the logo intro |
+| `js/draw.js` | Canvas drawing: trails, the dodecahedron mark, and the small in-page canvases |
+| `js/render.js` | Builds lists from the JSON in `data/` |
+| `data/*.json` | Content. Edit these to change roles, projects, courses and playlists |
+| `media/` | Images and video used by Work and Projects |
 
-- Intersection Observer API for efficient viewport detection
-- Staggered animations with programmatic delay calculation
-- RequestAnimationFrame for smooth 60fps rendering
-- Lazy animation triggering to reduce computational overhead
+Elements marked `data-b` are built by an agent when their tab opens (`type`, `pop`, `box`, `row`, `line`). Blocks marked `data-v` get an outline check once everything inside them is built. With reduced motion turned on, or on a device that cannot keep up, everything is shown already built.
 
-### Custom Interactive Components
+## Editing content
 
-- Mouse-tracking spotlight effect using CSS custom properties and JavaScript
-- Custom cursor system with lerp (linear interpolation) for smooth easing
-- Animated stat counters with timing control
-- Multi-layer parallax scrolling with depth-based speed calculations
+- **A role:** `data/work.json`. `media` is `null` until there is a visual; otherwise `{ "kind": "image" | "video" | "wire" | "log", ... }`.
+- **A project:** `data/projects.json`. Leave `why` empty to hide the Inspiration section.
+- **Courses:** `data/courses.json`. Links go to the Berkeley undergraduate catalog.
 
-### Advanced Features
+## Refreshing data
 
-- Konami code easter egg with physics-based confetti simulation
-- Modular JavaScript architecture with ES6 modules
-- Custom SVG inline favicon generation
-- Responsive design with mobile-first approach
+- **GitHub calendar and Spotify playlists:** `.github/workflows/refresh-data.yml` runs `scripts/refresh-data.mjs` every Monday and commits if anything changed. Spotify needs two repository secrets, `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`; without them only GitHub is refreshed. Private playlists are dropped automatically.
+- **Claude Code stats:** `npm run stats` reads this machine's `~/.claude/stats-cache.json` and writes totals only to `data/claude.json`. Commit the result.
 
-## Technology Stack
+## Keyboard
 
-**Languages & Core Technologies**
-
-- Vanilla JavaScript (ES6+) - Modules, IntersectionObserver, RequestAnimationFrame
-- WebGL/GLSL - Custom shaders and GPU-accelerated graphics
-- CSS3 - Custom properties, Grid, Flexbox, CSS animations
-- HTML5 - Semantic markup, accessibility features
-
-**Libraries**
-
-- OGL (WebGL helper library) - Minimal abstraction for WebGL rendering
-
-**Architecture**
-
-- Static site with zero build process
-- Modular CSS organization (main, aurora, spotlight)
-- ES6 module system for JavaScript organization
-- Performance-first design patterns
+`1` to `6` switch tabs. `Esc` closes a project pop-up.

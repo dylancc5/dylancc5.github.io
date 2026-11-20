@@ -1,1227 +1,206 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M8GWCQSYJL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dylan Chen</title>
+  <meta name="description" content="Dylan Chen, AI engineer with an ML core. I build agents and make them reliable. Applied Math and Data Science at UC Berkeley.">
+  <meta name="theme-color" content="#050607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dylan Chen">
+  <meta property="og:description" content="AI engineer with an ML core. I build agents and make them reliable.">
+  <meta property="og:url" content="https://dylancc5.github.io/">
+  <meta property="og:image" content="https://dylancc5.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Red+Hat+Display:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Hide build-in elements only while the site script is alive; if it never boots, show everything.
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__booted) document.documentElement.classList.remove('js'); }, 4000);
+  </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-M8GWCQSYJL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-M8GWCQSYJL');
+  </script>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-      gtag('config', 'G-M8GWCQSYJL');
-    </script>
-    
-    <title>Dylan Chen | Applied Math + Data Science @ UC Berkeley</title>
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png" />
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dylan Chen" />
-    <meta
-      property="og:description"
-      content="Applied Math + Data Science @ UC Berkeley | Deep Learning Research & Agentic AI Development"
-    />
-    <meta property="og:url" content="https://dylancc5.github.io/" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Dylan Chen" />
-    <meta
-      name="twitter:description"
-      content="Applied Math + Data Science @ UCBerkeley | Deep Learning Research & Agentic AI Development"
-    />
-
-    <link rel="stylesheet" href="styles/main.css" />
-    <link rel="stylesheet" href="styles/aurora.css" />
-    <link rel="stylesheet" href="styles/spotlight-card.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-      <div class="nav-container">
-        <div class="nav-logo">DC</div>
-        <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
-        </ul>
-      </div>
+  <header class="top">
+    <nav class="dock" aria-label="Sections">
+      <a class="tab" href="#work" data-tab="0"><i></i>Work</a>
+      <a class="tab" href="#projects" data-tab="1"><i></i>Projects</a>
+      <a class="tab" href="#academics" data-tab="2"><i></i>Academics</a>
+      <a class="tab" href="#build-log" data-tab="3"><i></i>Build log</a>
+      <a class="tab" href="#music" data-tab="4"><i></i>Music</a>
+      <a class="tab" href="#photos" data-tab="5"><i></i>Photos</a>
     </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section id="hero">
-      <div id="aurora-background" class="aurora-container"></div>
-      <div class="hero-content">
-        <div class="hero-text">
-          <h1 class="hero-name">Dylan Chen</h1>
-          <p class="hero-tagline">
-            Applied Math + Data Science @ UC Berkeley · ex-NASA<br />
-            <span class="highlight-gold">Deep Learning Research</span> &
-            <span class="highlight-blue">Agentic AI Development</span>
-          </p>
-          <div class="hero-cta">
-            <a href="#contact" class="btn-primary">Get in Touch</a>
-            <div class="hero-links">
-              <a
-                href="https://drive.google.com/file/d/15RRXO2JrHIXIz6z1Nep6U5sT9dxOPc6T/preview"
-                class="social-link"
-                aria-label="Resume"
-                target="_blank"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                  ></path>
-                  <polyline points="14,2 14,8 20,8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                  <polyline points="10,9 9,9 8,9"></polyline>
-                </svg>
-              </a>
-              <a
-                href="mailto:dylancc5@berkeley.edu"
-                class="social-link"
-                aria-label="Email"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                  ></path>
-                  <polyline points="22,6 12,13 2,6"></polyline>
-                </svg>
-              </a>
-              <a
-                href="https://github.com/dylancc5"
-                target="_blank"
-                class="social-link"
-                aria-label="GitHub"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                  ></path>
-                </svg>
-              </a>
-              <a
-                href="https://linkedin.com/in/dylancc5"
-                target="_blank"
-                class="social-link"
-                aria-label="LinkedIn"
-              >
-                <svg
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                  ></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="floating-shape shape-1"></div>
-          <div class="floating-shape shape-2"></div>
-          <div class="floating-shape shape-3"></div>
-        </div>
-      </div>
-      <div class="scroll-indicator">
-        <span>Scroll to explore</span>
-        <div class="scroll-arrow"></div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p class="about-intro">
-              Obsessed with
-              <span class="highlight-gold">making complexity invisible</span> —
-              engineering production ML and agentic AI systems that transform
-              dense backend logic into seamless, intuitive experiences.
-            </p>
-            <p>
-              From research to deployment across
-              <span class="highlight-blue">healthcare, sports analytics, and HPC infrastructure</span>.
-              Thrives at zero-to-one: founding ventures, leading multidisciplinary
-              teams, and shipping intelligent tooling that actually works.
-            </p>
-          </div>
-          <div class="about-stats">
-            <div class="stat-card card-spotlight">
-              <div class="stat-number" data-target="3.89">0.00</div>
-              <div class="stat-label">GPA</div>
-            </div>
-            <div class="stat-card card-spotlight">
-              <div class="stat-number" data-target="7">0</div>
-              <div class="stat-label">Years Coding</div>
-            </div>
-            <div class="stat-card card-spotlight">
-              <div class="stat-number" data-target="15">0</div>
-              <div class="stat-label">Projects Shipped</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-      <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <div class="timeline">
-          <div class="timeline-item" data-index="0">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/momentous-logo.jpg"
-                alt="Momentous Health logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Agentic AI Developer</h3>
-                  <span class="timeline-date">Jan 2026 – Present</span>
-                </div>
-                <p class="timeline-org">Momentous Health</p>
-                <ul class="timeline-details">
-                  <li>
-                    Built agentic AI system automating clinical workflows from
-                    document intake to robotic execution, eliminating manual
-                    bottlenecks in neurological testing
-                  </li>
-                  <li>
-                    Deployed LLM agents to streamline internal operations,
-                    cutting documentation overhead and accelerating data
-                    processing pipelines
-                  </li>
-                  <li>
-                    Orchestrated end-to-end automation layer integrating patient
-                    assessments, testing systems, and robotics for autonomous
-                    clinical data lifecycle
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="0"
-                  aria-expanded="false"
-                  aria-controls="experience-details-0"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-0"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    Momentous Health is building robotics-enabled diagnostics for neurodegenerative diseases in elderly patients — but the clinical workflow was entirely manual: paper-based test recording, labor-intensive report writing, no automation between assessment and delivery. I built the agentic infrastructure to change that: a CrewAI + CAMEL-AI multi-agent pipeline where OCR agents extract raw test data, RAG-powered LLMs pull current medical guidelines, and a report writing agent generates HIPAA-compliant clinical documents. Each agent owns one task and hands off downstream, keeping the system modular and debuggable in a domain where mistakes have real consequences.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://momentous-health.com/"
-                      class="details-link"
-                      target="_blank"
-                      >Momentous Health Website</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="1">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/ucsf-logo.jpeg"
-                alt="UCSF TECH Lab logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>AI Research Assistant</h3>
-                  <span class="timeline-date">Jan 2026 – Present</span>
-                </div>
-                <p class="timeline-org">UCSF TECH Lab</p>
-                <ul class="timeline-details">
-                  <li>
-                    Developed predictive models for early disease detection
-                    using multimodal patient data from the AI-READI dataset
-                  </li>
-                  <li>
-                    Built time-series forecasting pipeline to analyze
-                    longitudinal health patterns and identify risk trajectories
-                    before clinical symptoms emerge
-                  </li>
-                  <li>
-                    Engineered feature extraction systems processing vitals, lab
-                    results, and physiological markers into unified health
-                    prediction models
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="1"
-                  aria-expanded="false"
-                  aria-controls="experience-details-1"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-1"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    Current diabetes management is reactive — doctors intervene after symptoms appear, when damage is already underway. I'm working with AI-READI, a 97 GB multimodal clinical dataset of 4,000 patient records balanced across race, ethnicity, and disease severity, to build predictive models that identify risk trajectories hours to weeks before symptoms emerge. The main engineering challenge is heterogeneous temporal resolution: CGM sensors log glucose every 5 minutes while lab tests happen monthly. I'm building JAX and GluonTS feature pipelines that normalize across these scales and feed time-series forecasting models — with the longer-term goal of fitting personalized models per patient to reveal disease subtypes.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://aireadi.org/"
-                      class="details-link"
-                      target="_blank"
-                      >AI-READI Website</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="2">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/citris-logo.jpeg"
-                alt="CITRIS and the Banatao Institute logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Product & Technical Lead</h3>
-                  <span class="timeline-date">Aug 2025 – Present</span>
-                </div>
-                <p class="timeline-org">CITRIS and the Banatao Institute</p>
-                <ul class="timeline-details">
-                  <li>
-                    Led cross-functional team building CITRIS Quest, a mobile
-                    game deployed across 4 UC campuses with computer
-                    vision-powered gameplay
-                  </li>
-                  <li>
-                    Trained CNN achieving high-accuracy pixel art
-                    classification, implementing loss scheduling and
-                    regularization for robust real-world performance
-                  </li>
-                  <li>
-                    Shipped full-stack product from zero including mobile app,
-                    authentication system, and database infrastructure managing
-                    user profiles and scan storage
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="2"
-                  aria-expanded="false"
-                  aria-controls="experience-details-2"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-2"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    CITRIS Quest is a cross-campus mobile game commemorating CITRIS's 25th anniversary — players explore UC campuses hunting pixel art stickers and scan them to score points for their school. I led the full stack: trained a PyTorch CNN to classify sticker characters from phone camera scans, then built the Flutter app, Supabase PostgreSQL backend, real-time leaderboards, and admin tooling. The real challenge wasn't CNN accuracy on clean images — it was making it work in students' hands: outdoor lighting, motion blur, tilted angles, worn stickers. Early builds required perfect scans. I rebuilt the pipeline with augmented training data, multi-threshold confidence passes, and progressive UI feedback that guides users to better shots without frustrating them.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://dylancc5.github.io/citris-quest-landing/"
-                      class="details-link"
-                      target="_blank"
-                      >Landing Page</a
-                    >
-                    <a
-                      href="https://testflight.apple.com/join/QSQXHdqH"
-                      class="details-link"
-                      target="_blank"
-                      >TestFlight</a
-                    >
-                    <a
-                      href="https://drive.google.com/file/d/1tH-nPo0WLAK6llzU4fuZCydMHaSEtV0L/preview"
-                      class="details-link"
-                      target="_blank"
-                      >Project Proposal</a
-                    >
-                    <a
-                      href="https://gamma.app/docs/CITRIS-Quest-Slide-Deck-tzx9ettz7h4kau7"
-                      class="details-link"
-                      target="_blank"
-                      >Pitch Deck</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="3">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <div class="company-logo-placeholder" aria-label="Ergonosis logo">EG</div>
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Data Infrastructure Engineer</h3>
-                  <span class="timeline-date">Jan 2026 – Apr 2026</span>
-                </div>
-                <p class="timeline-org">Ergonosis</p>
-                <ul class="timeline-details">
-                  <li>
-                    Built three-tier entity resolution pipeline unifying financial records from Plaid and Microsoft Graph
-                  </li>
-                  <li>
-                    Designed idempotent ETL with write-ahead intent log and atomic rollback for SOC 2 audit compliance
-                  </li>
-                  <li>
-                    Architected CrewAI agentic auditing layer that closes the feedback loop on ambiguous data matches
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="3"
-                  aria-expanded="false"
-                  aria-controls="experience-details-3"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-3"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    Ergonosis is building a financial data infrastructure layer for SMBs — aggregating transactions, emails, and calendar events from Plaid and Microsoft Graph into a unified relationship store. The core problem: records from different sources describe the same real-world events with no shared identifiers. I designed a three-tier matching cascade (exact key → composite key → fuzzy deterministic) that processes records incrementally each day via Databricks Auto Loader and writes confirmed links to Delta Lake with full version history. I also built the auditing layer on top — CrewAI agents that flag ambiguous matches and write structured feedback back into the pipeline, turning a batch ETL job into a self-improving system.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://ergonosis.tech/"
-                      class="details-link"
-                      target="_blank"
-                      >Ergonosis Website</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="4">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <div class="company-logo-placeholder" aria-label="Goplai logo">GP</div>
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Computer Vision Engineer</h3>
-                  <span class="timeline-date">Dec 2025 – Mar 2026</span>
-                </div>
-                <p class="timeline-org">Goplai</p>
-                <ul class="timeline-details">
-                  <li>
-                    Built production YOLO → Kalman → BiLSTM pipeline for automatic basketball scoring detection in game footage
-                  </li>
-                  <li>
-                    Custom fine-tuned YOLO for ball and hoop detection; 18-dim trajectory feature extractor feeding a BiLSTM with multi-head attention
-                  </li>
-                  <li>
-                    Achieved F1=0.878 on primary test video; distance gate post-processing eliminated near-miss false positives without retraining
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="4"
-                  aria-expanded="false"
-                  aria-controls="experience-details-4"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-4"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    Goplai is making professional-grade basketball video analysis accessible to amateur athletes. My task: automatically detect made baskets in raw game footage — no human annotation at inference time. The pipeline runs custom-trained YOLO models to detect ball and hoop frame-by-frame, smooths sparse detections with a Kalman filter, extracts an 18-dimensional trajectory feature vector (positions, velocities, ball-hoop geometry, physics signals), and classifies scoring windows with a bidirectional LSTM and multi-head attention head. The hard part was YOLO reliability in real conditions — 4K iPhone footage, varied lighting, ball occlusion through the net. I implemented ByteTrack for player persistence and a post-processing distance gate that cleanly removed near-miss false positives, reaching F1=0.878 on the primary evaluation video.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://goplai.com"
-                      class="details-link"
-                      target="_blank"
-                      >Goplai Website</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="5">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/nasa-logo.jpg"
-                alt="NASA Ames Research Center logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>HPC Intern</h3>
-                  <span class="timeline-date">Jun 2025 – Aug 2025</span>
-                </div>
-                <p class="timeline-org">
-                  NASA Ames Research Center – Advanced Supercomputing Division
-                </p>
-                <ul class="timeline-details">
-                  <li>
-                    Built ANDROMEDA, an ML system automating root cause analysis
-                    for supercomputing failures at NASA scale
-                  </li>
-                  <li>
-                    Developed unsupervised learning pipeline identifying failure
-                    patterns without labeled data using contrastive learning
-                    architecture
-                  </li>
-                  <li>
-                    Integrated clustering, semantic analysis, and attention
-                    mechanisms producing interpretable diagnostics for
-                    high-performance computing operations
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="5"
-                  aria-expanded="false"
-                  aria-controls="experience-details-5"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-5"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    NASA's supercomputing division processes thousands of jobs daily — climate modeling, aerodynamics simulations, mission-critical calculations. When jobs fail, engineers manually sift logs to find the root cause, a bottleneck that delays research and wastes expensive compute. ANDROMEDA automates this with unsupervised ML — no labeled training data required, since tagging thousands of historical failures isn't feasible. I designed a contrastive learning architecture that embeds log traces semantically, clusters failures with HDBSCAN, and uses an attention mechanism to highlight which log segments drove each grouping. Rather than a black-box classifier, it generates structured diagnostic reports that engineers can actually validate — because domain experts won't trust opaque models, even if the metrics look good.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://drive.google.com/file/d/1lRJ5cv7-unSLubHFsKvJ2QevQqF3INwK/preview"
-                      class="details-link"
-                      target="_blank"
-                      >Presentation Poster</a
-                    >
-                    <a
-                      href="https://drive.google.com/file/d/1DVHBN2jxJOajNr5XpON41OjfDboa8b6r/preview"
-                      class="details-link"
-                      target="_blank"
-                      >Pitch Deck</a
-                    >
-                    <a
-                      href="https://drive.google.com/file/d/1-T4NgWlQIQro22tfcw6z6prmCVkHH27S/preview"
-                      class="details-link"
-                      target="_blank"
-                      >Summary Video</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="6">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/bsla-logo.jpeg"
-                alt="Berkeley Student Leadership Academy logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Database Administrator</h3>
-                  <span class="timeline-date">Aug 2024 – May 2025</span>
-                </div>
-                <p class="timeline-org">Berkeley Student Leadership Academy</p>
-                <ul class="timeline-details">
-                  <li>
-                    Redesigned workshop tracking system with optimized data
-                    organization reducing management overhead across 500+
-                    records
-                  </li>
-                  <li>
-                    Automated tracker setup workflow with Google Apps Script,
-                    cutting deployment time from hours to minutes
-                  </li>
-                  <li>
-                    Overhauled archive infrastructure improving data protection
-                    and enabling instant retrieval of historical program data
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="6"
-                  aria-expanded="false"
-                  aria-controls="experience-details-6"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-6"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    BSLA runs dozens of workshops a year across hundreds of students — and the tracking system was a single bloated spreadsheet of binary 0s and 1s, requiring weeks of manual setup each semester. I replaced it with a Google Apps Script automation that generates the entire infrastructure — attendance sheets, linked Google Forms, completion formulas, data validation — from a single button click in under 10 minutes. Beyond the automation, I restructured the data architecture: readable status indicators, color-coded views, separate sheets per data type, and a consistent archive naming system. The goal was a system future administrators could use without needing institutional knowledge to navigate it.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://script.google.com/d/1KSaHdRA-itIr5wB9xAfJ6-_7wMzTSpAh7Mu8X_RhKRCBkN0E1760LFsu/edit?usp=sharing"
-                      class="details-link"
-                      target="_blank"
-                      >Automation Script</a
-                    >
-                    <a
-                      href="https://docs.google.com/document/d/1Wqr24fStorNLCRGhs-s9RL-CUXfUKbtSJoKkFCFYihw/edit?usp=sharing"
-                      class="details-link"
-                      target="_blank"
-                      >Usage Docs</a
-                    >
-                    <a
-                      href="https://docs.google.com/spreadsheets/d/1oPUbnHnrq6Y0QFwPTdNcJdu9-jKUQEYD1JJYnjGMJak/edit?usp=sharing"
-                      class="details-link"
-                      target="_blank"
-                      >Workshop Tracker</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="timeline-item" data-index="7">
-            <div class="timeline-dot"></div>
-            <div class="timeline-content card-spotlight">
-              <img
-                src="assets/cyclick-logo.jpeg"
-                alt="Cyclick.ai logo"
-                class="company-logo"
-              />
-              <div class="timeline-text-content">
-                <div class="timeline-header">
-                  <h3>Product & Discovery Intern</h3>
-                  <span class="timeline-date">Feb 2025 – May 2025</span>
-                </div>
-                <p class="timeline-org">Cyclick.ai</p>
-                <ul class="timeline-details">
-                  <li>
-                    Identified friction points in consumer electronics
-                    purchasing through user research, mapping pain points across
-                    the BNPL payment journey
-                  </li>
-                  <li>
-                    Conducted competitive analysis on credit vetting systems,
-                    evaluating integration strategies with Experian and Equifax
-                    APIs
-                  </li>
-                  <li>
-                    Built pricing models analyzing parallel BNPL offerings to
-                    inform go-to-market strategy and competitive positioning
-                  </li>
-                </ul>
-                <button
-                  class="expand-toggle"
-                  type="button"
-                  data-section="experience"
-                  data-index="7"
-                  aria-expanded="false"
-                  aria-controls="experience-details-7"
-                >
-                  <span class="expand-toggle-label">Click to view details</span>
-                </button>
-                <div
-                  id="experience-details-7"
-                  class="expandable-details"
-                  hidden
-                >
-                  <p class="details-section">
-                    Cyclick is a Berkeley SkyDeck startup rethinking phone ownership — users subscribe instead of buying, return devices when upgrading, and Cyclick resells them to certified refurbishers. The BNPL space has a trust problem: hidden fees and confusing interest calculations make users skeptical even when the economics work in their favor. My work was product discovery — user research surfacing those pain points, competitive pricing analysis scraping fee structures from major BNPL players, and financial modeling to find where Cyclick could undercut the market while keeping margins healthy through its refurbishment network. I also evaluated Experian and Equifax credit API integrations for expanding access to emerging markets.
-                  </p>
-                  <div class="details-links">
-                    <a
-                      href="https://www.cyclick.ai/"
-                      class="details-link"
-                      target="_blank"
-                      >Cyclick Website</a
-                    >
-                    <a
-                      href="https://drive.google.com/file/d/1xEBNU3ED4frEN1IB3NshgtaGGlZboub4/preview"
-                      class="details-link"
-                      target="_blank"
-                      >Letter of Completion</a
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">Featured Projects</h2>
-        <div class="projects-grid">
-          <div class="project-card card-spotlight" data-index="0">
-            <div class="project-number">01</div>
-            <h3 class="project-title">AI-READI Health Prediction</h3>
-            <p class="project-subtitle">UCSF TECH Lab</p>
-            <p class="project-description">
-              Built predictive health models that detect disease risk before
-              clinical symptoms appear. Time-series analysis of patient vitals
-              and physiological markers identifies early warning patterns in
-              longitudinal health data.
-            </p>
-            <div class="project-tags">
-              <span class="tag">JAX</span>
-              <span class="tag">Time-Series Forecasting</span>
-              <span class="tag">Multimodal Data</span>
-              <span class="tag">Feature Engineering</span>
-              <span class="tag">Predictive Models</span>
-            </div>
-            <button
-              class="expand-toggle"
-              type="button"
-              data-section="projects"
-              data-index="0"
-              aria-expanded="false"
-              aria-controls="project-details-0"
-            >
-              <span class="expand-toggle-label">Click to view details</span>
-            </button>
-            <div id="project-details-0" class="expandable-details" hidden>
-              <p class="details-section">
-                Current diabetes care is reactive — doctors intervene after lab results breach thresholds, when physiological damage is already underway. The AI-READI dataset offers a different path: 4,000 patient records with continuous glucose monitoring, wearable sensor data, lab results, and environmental factors tracked over time. The engineering challenge is heterogeneous temporal resolution — CGM sensors log every 5 minutes while lab tests happen monthly. Standard time-series models can't handle this without careful preprocessing.
-              </p>
-              <p class="details-section">
-                I'm building JAX and GluonTS feature pipelines that normalize across these temporal scales and feed time-series forecasting models targeting glucose spikes and disease progression markers hours to weeks before they surface. The longer-term hypothesis: fitting personalized models per patient and analyzing their learned hyperparameters might reveal distinct disease subtypes requiring different treatment strategies — moving from one-size-fits-all prediction to individualized risk profiling.
-              </p>
-              <div class="details-links">
-                <a
-                  href="https://aireadi.org/"
-                  class="details-link"
-                  target="_blank"
-                  >AI-READI Website</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card card-spotlight" data-index="1">
-            <div class="project-number">02</div>
-            <h3 class="project-title">CITRIS Quest</h3>
-            <p class="project-subtitle">CITRIS and the Banatao Institute</p>
-            <p class="project-description">
-              Cross-campus mobile game bringing computer vision to physical
-              gameplay. Players scan pixel art stickers around campus,
-              classified in real-time by CNN trained to recognize game
-              characters under varying lighting and angles.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Computer Vision</span>
-              <span class="tag">PyTorch CNN</span>
-              <span class="tag">Flutter</span>
-              <span class="tag">Supabase PostgreSQL</span>
-              <span class="tag">Full-Stack</span>
-            </div>
-            <button
-              class="expand-toggle"
-              type="button"
-              data-section="projects"
-              data-index="1"
-              aria-expanded="false"
-              aria-controls="project-details-1"
-            >
-              <span class="expand-toggle-label">Click to view details</span>
-            </button>
-            <div id="project-details-1" class="expandable-details" hidden>
-              <p class="details-section">
-                CITRIS Quest bridges physical and digital gameplay — players explore UC campuses hunting pixel art stickers and scan them to earn points for their school. The CV challenge wasn't accuracy on clean test images; it was making the model work in students' hands: outdoor lighting, motion blur, tilted angles, worn stickers with faded colors. Training on pristine images produces a model that fails the moment a student finds a sticker in a shadow while walking.
-              </p>
-              <p class="details-section">
-                I trained a PyTorch CNN on heavily augmented data — random rotations, brightness variations, Gaussian noise, synthetic occlusions — to force robust feature learning. I then built the full stack: Flutter mobile app, Supabase PostgreSQL backend, real-time leaderboards, and admin tooling. Early builds required perfect scans. I replaced that with progressive confidence-based feedback that guides users to better shots without being frustrating — the lesson being that great ML products hide complexity behind simple interfaces.
-              </p>
-              <div class="details-links">
-                <a
-                  href="https://dylancc5.github.io/citris-quest-landing/"
-                  class="details-link"
-                  target="_blank"
-                  >Landing Page</a
-                >
-                <a
-                  href="https://testflight.apple.com/join/QSQXHdqH"
-                  class="details-link"
-                  target="_blank"
-                  >TestFlight</a
-                >
-                <a
-                  href="https://drive.google.com/file/d/1tH-nPo0WLAK6llzU4fuZCydMHaSEtV0L/preview"
-                  class="details-link"
-                  target="_blank"
-                  >Project Proposal</a
-                >
-                <a
-                  href="https://gamma.app/docs/CITRIS-Quest-Slide-Deck-tzx9ettz7h4kau7"
-                  class="details-link"
-                  target="_blank"
-                  >Pitch Deck</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card card-spotlight" data-index="2">
-            <div class="project-number">03</div>
-            <h3 class="project-title">ANDROMEDA</h3>
-            <p class="project-subtitle">NASA Ames Research Center</p>
-            <p class="project-description">
-              Automated root cause analysis for supercomputing job failures at
-              NASA. Unsupervised ML pipeline identifies failure signatures and
-              generates interpretable diagnostics, replacing manual log analysis
-              with pattern-based insights.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Unsupervised Learning</span>
-              <span class="tag">Contrastive Learning</span>
-              <span class="tag">HDBSCAN Clustering</span>
-              <span class="tag">Semantic Analysis</span>
-              <span class="tag">Attention</span>
-            </div>
-            <button
-              class="expand-toggle"
-              type="button"
-              data-section="projects"
-              data-index="2"
-              aria-expanded="false"
-              aria-controls="project-details-2"
-            >
-              <span class="expand-toggle-label">Click to view details</span>
-            </button>
-            <div id="project-details-2" class="expandable-details" hidden>
-              <p class="details-section">
-                NASA's supercomputing division processes thousands of jobs daily — climate modeling, aerodynamics simulations, mission-critical research. When jobs fail, engineers manually sift logs to find root causes — a bottleneck that delays research and wastes expensive compute. The hard constraint: NASA's failure logs aren't labeled. Manually tagging thousands of historical failures isn't feasible, so supervised learning is off the table.
-              </p>
-              <p class="details-section">
-                ANDROMEDA uses contrastive learning to embed log traces semantically — treating similar failure signatures as positive pairs and dissimilar ones as negatives — then clusters them with HDBSCAN and uses an attention mechanism to highlight which log segments drove each grouping. Rather than a black-box classifier, it generates structured diagnostic reports engineers can actually validate. The key insight: domain experts won't trust opaque models, even when metrics look good — interpretability isn't a nice-to-have in high-stakes infrastructure.
-              </p>
-              <div class="details-links">
-                <a
-                  href="https://drive.google.com/file/d/1lRJ5cv7-unSLubHFsKvJ2QevQqF3INwK/preview"
-                  class="details-link"
-                  target="_blank"
-                  >Presentation Poster</a
-                >
-                <a
-                  href="https://drive.google.com/file/d/1DVHBN2jxJOajNr5XpON41OjfDboa8b6r/preview"
-                  class="details-link"
-                  target="_blank"
-                  >Pitch Deck</a
-                >
-                <a
-                  href="https://drive.google.com/file/d/1-T4NgWlQIQro22tfcw6z6prmCVkHH27S/preview"
-                  class="details-link"
-                  target="_blank"
-                  >Summary Video</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card card-spotlight" data-index="3">
-            <div class="project-number">04</div>
-            <h3 class="project-title">Assistify</h3>
-            <p class="project-subtitle">Baidu Ernie Hackathon – 2nd Place</p>
-            <p class="project-description">
-              Voice assistant helping elderly users navigate iOS through
-              real-time screen understanding and spatial audio guidance.
-              Achieved 92% task completion rate using vision-language models and
-              personalized interaction memory.
-            </p>
-            <div class="project-tags">
-              <span class="tag">Vision-Language Models</span>
-              <span class="tag">Voice AI</span>
-              <span class="tag">Spatial Audio</span>
-              <span class="tag">RAG Memory</span>
-              <span class="tag">iOS</span>
-            </div>
-            <button
-              class="expand-toggle"
-              type="button"
-              data-section="projects"
-              data-index="3"
-              aria-expanded="false"
-              aria-controls="project-details-3"
-            >
-              <span class="expand-toggle-label">Click to view details</span>
-            </button>
-            <div id="project-details-3" class="expandable-details" hidden>
-              <p class="details-section">
-                Elderly users struggle with smartphones not because phones are broken, but because the interface assumes familiarity they don't have — small tap targets, nested menus, settings that move between iOS versions. Assistify is an iOS voice assistant built for that gap: users describe what they want ("I want to text my daughter") and the system provides step-by-step audio guidance grounded in what's actually on screen at that moment. The trick is making it always available — spatial audio positions the assistant's voice on the left so users can talk to it even while using other apps.
-              </p>
-              <p class="details-section">
-                Under the hood, Gemini's vision-language API analyzes live screenshots to identify UI elements and map spatial relationships. A pgvector-backed RAG layer stores interaction history so the assistant learns individual preferences over time — moving from "Would you like to send a message?" to "Would you like to text Sarah?" In user testing with elderly participants, Assistify achieved 92% task completion. Most failures were ambiguous user instructions, not system limitations — which validated the core design.
-              </p>
-              <div class="details-links">
-                <a
-                  href="https://github.com/dylancc5/assistify"
-                  class="details-link"
-                  target="_blank"
-                  >Github Repo</a
-                >
-                <a
-                  href="https://www.youtube.com/watch?v=Gn3NqlGXeak"
-                  class="details-link"
-                  target="_blank"
-                  >Demo Video</a
-                >
-                <a
-                  href="https://docs.google.com/presentation/d/1GEainsrzmRr5xe2IbIsZGErTkWJUvm_s/edit?usp=sharing&ouid=112564976337289198155&rtpof=true&sd=true"
-                  class="details-link"
-                  target="_blank"
-                  >Pitch Deck</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="project-card card-spotlight" data-index="4">
-            <div class="project-number">05</div>
-            <h3 class="project-title">Goplai — Basketball Scoring Detector</h3>
-            <p class="project-subtitle">Computer Vision Engineer</p>
-            <p class="project-description">
-              Production YOLO + BiLSTM pipeline that automatically detects made
-              baskets in basketball footage. Custom ball and hoop detectors feed
-              an 18-dimensional trajectory extractor — giving amateur players
-              the kind of video analysis that used to require broadcast
-              infrastructure.
-            </p>
-            <div class="project-tags">
-              <span class="tag">YOLOv8</span>
-              <span class="tag">BiLSTM</span>
-              <span class="tag">Kalman Filter</span>
-              <span class="tag">ByteTrack</span>
-              <span class="tag">Sports Analytics</span>
-              <span class="tag">PyTorch</span>
-            </div>
-            <button
-              class="expand-toggle"
-              type="button"
-              data-section="projects"
-              data-index="4"
-              aria-expanded="false"
-              aria-controls="project-details-4"
-            >
-              <span class="expand-toggle-label">Click to view details</span>
-            </button>
-            <div id="project-details-4" class="expandable-details" hidden>
-              <p class="details-section">
-                Amateur basketball players have no access to the video breakdown tools pros rely on — clip highlights, shot tracking, game analysis. The core ML challenge is reliable scoring detection in messy real-world footage: 4K iPhone video in varied lighting, ball occlusion near the net, cameras at arbitrary angles. False positives (near misses that look like makes) are as damaging as false negatives — both break user trust.
-              </p>
-              <p class="details-section">
-                I built a three-stage pipeline: custom YOLO detectors for ball and hoop, Kalman-filtered trajectory smoothing, and a bidirectional LSTM with multi-head attention classifying 45-frame sliding windows by scoring probability. The 18-dimensional feature vector encodes positions, velocities, arc curvature, and physics signals. A distance gate post-processor removes near-miss false positives without retraining. Best checkpoint reached F1=0.878 on the primary evaluation video.
-              </p>
-              <div class="details-links">
-                <a
-                  href="https://goplai.com"
-                  class="details-link"
-                  target="_blank"
-                  >Goplai Website</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-      <div class="container">
-        <h2 class="section-title">Skills & Technologies</h2>
-        <div class="skills-container">
-          <div class="skill-category">
-            <h3 class="category-title">Machine Learning</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">JAX</span>
-              <span class="skill-tag">Computer Vision</span>
-              <span class="skill-tag">Contrastive Learning</span>
-              <span class="skill-tag">Embeddings</span>
-              <span class="skill-tag">scikit-learn</span>
-            </div>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Agentic AI</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">LLM Agents</span>
-              <span class="skill-tag">CrewAI</span>
-              <span class="skill-tag">RAG</span>
-              <span class="skill-tag">Vision-Language Models</span>
-              <span class="skill-tag">Pydantic</span>
-              <span class="skill-tag">Gemini API</span>
-            </div>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Programming Languages</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">Dart</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">Google Apps Script</span>
-            </div>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Data & Analytics</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Time-Series Analysis</span>
-              <span class="skill-tag">Multimodal Data</span>
-              <span class="skill-tag">Feature Engineering</span>
-              <span class="skill-tag">HDBSCAN</span>
-              <span class="skill-tag">Data Pipelines</span>
-            </div>
-          </div>
-
-          <div class="skill-category">
-            <h3 class="category-title">Development & Infrastructure</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Flutter</span>
-              <span class="skill-tag">Supabase</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">pgvector</span>
-              <span class="skill-tag">Gemini API</span>
-              <span class="skill-tag">iOS Development</span>
-              <span class="skill-tag">Git</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="container">
-        <h2 class="section-title">Let's Connect</h2>
-        <div class="contact-content">
-          <p class="contact-intro">
-            Open to opportunities in AI/ML research, full-stack development, and
-            agentic systems. Let's build something exceptional.
-          </p>
-          <div class="contact-links">
-            <a
-              href="https://drive.google.com/file/d/15RRXO2JrHIXIz6z1Nep6U5sT9dxOPc6T/preview"
-              class="contact-btn"
-              target="_blank"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                ></path>
-                <polyline points="14,2 14,8 20,8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10,9 9,9 8,9"></polyline>
-              </svg>
-              <span>Resume</span>
-            </a>
-            <a href="mailto:dylancc5@berkeley.edu" class="contact-btn">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                ></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              <span>Email</span>
-            </a>
-            <a
-              href="https://github.com/dylancc5"
-              target="_blank"
-              class="contact-btn"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
-                ></path>
-              </svg>
-              <span>GitHub</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/dylancc5"
-              target="_blank"
-              class="contact-btn"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-              >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
-                ></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href="https://youtu.be/xYPMGL-2-rs"
-              target="_blank"
-              class="contact-btn piano-btn"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                class="piano-icon"
-              >
-                <rect x="2" y="6" width="20" height="12" rx="1"></rect>
-                <line x1="7" y1="6" x2="7" y2="14"></line>
-                <line x1="12" y1="6" x2="12" y2="14"></line>
-                <line x1="17" y1="6" x2="17" y2="14"></line>
-              </svg>
-              <span>Piano</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <div class="container">
-        <p>&copy; 2026 Dylan Chen. Built with creativity & code.</p>
-        <p class="footer-links">
-          <a
-            href="https://github.com/dylancc5/dylancc5.github.io"
-            target="_blank"
-            class="footer-link"
-            >View Source</a
-          >
-          <span class="footer-separator">•</span>
-          <span class="footer-hint"
-            >Try the <span class="konami-hint">Konami</span> code for an easter
-            egg!</span
-          >
+  <main class="stage">
+    <div class="hd">
+      <div class="hero" data-v>
+        <h1 class="name">Dylan Chen</h1>
+        <p class="pitch">AI engineer with an ML core. I build agents and make them reliable.</p>
+        <p class="links">
+          <a href="https://drive.google.com/file/d/1X0Xn-QgbE6P1dXuFOoQff3M3nY_HEXNJ/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+          <a href="https://www.linkedin.com/in/dylancc5/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/dylancc5" target="_blank" rel="noopener">GitHub</a>
         </p>
       </div>
-    </footer>
+    </div>
 
-    <script type="module" src="scripts/aurora/init.js"></script>
-    <script src="scripts/spotlight.js"></script>
-    <script src="scripts/main.js"></script>
-  </body>
+    <div class="pages">
+      <!-- Work -->
+      <section class="page" id="p-work" aria-label="Work">
+        <div class="work">
+          <div class="rows" data-v></div>
+          <div class="wright">
+            <div class="feat" data-v>
+              <div class="media" data-b="box"><div class="mbody"></div></div>
+              <div>
+                <p class="lbl kick" data-b="type"></p>
+                <h2 class="ftitle" data-b="type"></h2>
+                <p class="fdesc" data-b="type"></p>
+                <dl class="facts"><div data-b="pop"><dt></dt><dd></dd></div><div data-b="pop"><dt></dt><dd></dd></div><div data-b="pop"><dt></dt><dd></dd></div></dl>
+              </div>
+            </div>
+            <div class="detail" data-v>
+              <div><p class="lbl" data-b="pop">Contribution</p><p class="fdesc dp1" data-b="type"></p><p class="fdesc dp2" data-b="type"></p></div>
+              <div><p class="lbl" data-b="pop">Stack</p><p class="it dst" data-b="type"></p><p class="lbl dll" data-b="pop" style="margin-top:18px">Links</p><p class="dlinks wlinks" data-b="pop"></p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="page" id="p-projects" aria-label="Projects" hidden>
+        <p class="lead" data-b="type">Things I built on my own time.</p>
+        <div class="tiles" data-v></div>
+      </section>
+
+      <!-- Academics -->
+      <section class="page" id="p-academics" aria-label="Academics" hidden>
+        <div class="acad" data-v>
+          <div>
+            <p class="lbl" data-b="pop">UC Berkeley · GPA</p>
+            <p class="gpa" data-b="type">3.87</p>
+            <p class="it" data-b="type">B.A. Applied Mathematics, Data Science concentration</p>
+            <p class="it" data-b="type">B.A. Data Science, Business and Industrial Analytics emphasis</p>
+            <p class="it" data-b="type">Graduating spring 2027</p>
+          </div>
+          <div>
+            <p class="lbl" data-b="pop">Honors</p>
+            <div class="row" data-b="row"><span class="rn">Dean's List</span><span class="ro">College of Letters and Science</span><span class="ry">2024</span></div>
+            <div class="row" data-b="row"><span class="rn">SkyDeck Intern Scholarship</span><span class="ro">One of four recipients</span><span class="ry">2025</span></div>
+            <div class="row" data-b="row"><span class="rn">SCET Innovation Fellow</span><span class="ro">Gold tier</span><span class="ry">2025</span></div>
+            <div class="row" data-b="row"><span class="rn">Certificate of Leadership</span><span class="ro">Berkeley Student Leadership Academy</span><span class="ry">2025</span></div>
+          </div>
+        </div>
+        <div data-v>
+          <p class="lbl" data-b="pop" style="margin-bottom:12px">Relevant coursework</p>
+          <div class="courses"></div>
+        </div>
+      </section>
+
+      <!-- Build log -->
+      <section class="page" id="p-build-log" aria-label="Build log" hidden>
+        <p class="lead" data-b="type">My 2026, building with AI agents.</p>
+        <div class="io" data-v>
+          <div>
+            <p class="lbl" data-b="pop">What went in, 2026</p>
+            <dl class="facts big"><div data-b="pop"><dt class="s-sessions"></dt><dd>agent sessions</dd></div><div data-b="pop"><dt class="s-week"></dt><dd>sessions a week</dd></div><div data-b="pop"><dt class="s-streak"></dt><dd>longest streak</dd></div><div data-b="pop"><dt class="s-tokens"></dt><dd>tokens processed</dd></div></dl>
+          </div>
+          <div>
+            <p class="lbl" data-b="pop">What came out, 2026</p>
+            <dl class="facts big"><div data-b="pop"><dt class="s-projects"></dt><dd>personal projects</dd></div><div data-b="pop"><dt class="s-hacks"></dt><dd>hackathon builds</dd></div><div data-b="pop"><dt class="s-gh"></dt><dd>GitHub contributions</dd></div><div data-b="pop"><dt class="s-skills"></dt><dd>agent skills written</dd></div></dl>
+          </div>
+        </div>
+        <div class="two" data-v>
+          <div data-b="pop"><p class="lbl" style="margin-bottom:12px">Claude Code, day by day</p><canvas class="ccg"></canvas><p class="note s-busy" style="margin-top:8px"></p></div>
+          <div data-b="pop"><p class="lbl" style="margin-bottom:12px">When I work</p><canvas class="hrs"></canvas><p class="note" style="margin-top:8px">Sessions started, by hour of the day</p></div>
+        </div>
+        <div data-v>
+          <p class="lbl" data-b="pop" style="margin-bottom:12px">GitHub, last 12 months</p>
+          <div data-b="pop"><canvas class="ghc"></canvas></div>
+          <p class="note s-ghnote" data-b="pop" style="margin-top:8px"></p>
+        </div>
+      </section>
+
+      <!-- Music -->
+      <section class="page" id="p-music" aria-label="Music" hidden>
+        <div class="music" data-v>
+          <div>
+            <p class="lbl" data-b="pop">Spotify playlists</p>
+            <div class="pls"></div>
+            <p class="note s-spnote" data-b="pop" style="margin-top:10px"></p>
+          </div>
+          <div>
+            <div class="eqbox" data-b="pop"><canvas class="eq"></canvas></div>
+            <p class="note plc" data-b="pop" style="margin-bottom:8px"></p>
+            <div class="tracks" data-v></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photos -->
+      <section class="page" id="p-photos" aria-label="Photos" hidden>
+        <p class="lead" data-b="type">Photos I have taken.</p>
+        <div class="ph" data-v>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+          <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot note">
+    <span>Dylan Chen · Berkeley, California</span>
+    <span>This page is drawn by six agents. <a href="https://github.com/dylancc5/dylancc5.github.io" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Source</a></span>
+  </footer>
+
+  <!-- Project pop-up -->
+  <div class="modal" role="dialog" aria-modal="true" aria-label="Project details" hidden>
+    <div class="minner">
+      <button class="mclose" type="button">Close ×</button>
+      <div class="mgrid" data-v>
+        <div class="media" data-b="box"><div class="mbody"></div></div>
+        <div>
+          <p class="lbl mlbl" data-b="pop"></p>
+          <h2 class="ftitle mname" data-b="type"></h2>
+          <p class="fdesc mone" data-b="type"></p>
+          <p class="dlinks mlinks" data-b="pop"></p>
+          <p class="lbl mwhyl" data-b="pop" style="margin-top:26px">Inspiration</p>
+          <p class="fdesc mwhy" data-b="type"></p>
+        </div>
+      </div>
+      <div class="minfo" data-v>
+        <div><p class="lbl" data-b="pop">How it works</p><p class="fdesc mhow" data-b="type"></p></div>
+        <div><p class="lbl" data-b="pop">Built with</p><p class="fdesc mstack" data-b="type"></p></div>
+        <div><p class="lbl" data-b="pop">Results</p><p class="fdesc mres" data-b="type"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="plain">
+      <p>This site draws itself with JavaScript. Without it, here is the short version: I am an AI engineer with an ML core, studying Applied Mathematics and Data Science at UC Berkeley (graduating spring 2027). I am CTO at Cairn, and have worked at Amazon AWS, NASA Ames, LG NOVA, Momentous Health, UCSF TECH Lab, Ergonosis, Goplai and CITRIS.</p>
+      <p style="margin-top:12px"><a href="https://drive.google.com/file/d/1X0Xn-QgbE6P1dXuFOoQff3M3nY_HEXNJ/view?usp=sharing">Resume</a> · <a href="https://www.linkedin.com/in/dylancc5/">LinkedIn</a> · <a href="https://github.com/dylancc5">GitHub</a></p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>
