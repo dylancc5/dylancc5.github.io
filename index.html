@@ -70,7 +70,7 @@
         <div class="hero-text">
           <h1 class="hero-name">Dylan Chen</h1>
           <p class="hero-tagline">
-            Applied Math + Data Science @ UC Berkeley<br />
+            Applied Math + Data Science @ UC Berkeley · ex-NASA<br />
             <span class="highlight-gold">Deep Learning Research</span> &
             <span class="highlight-blue">Agentic AI Development</span>
           </p>
@@ -181,18 +181,16 @@
         <div class="about-content">
           <div class="about-text">
             <p class="about-intro">
-              Versatile leader focused on
-              <span class="highlight-gold">automation and systems design</span>,
-              building scalable tools to streamline operations and internal
-              workflows.
+              Obsessed with
+              <span class="highlight-gold">making complexity invisible</span> —
+              engineering production ML and agentic AI systems that transform
+              dense backend logic into seamless, intuitive experiences.
             </p>
             <p>
-              Obsessed with
-              <span class="highlight-blue">making complexity invisible</span> —
-              transforming dense backend systems into seamless, intuitive user
-              experiences. Passionate about building new features from scratch,
-              including autonomous AI agents and customized deep learning
-              frameworks.
+              From research to deployment across
+              <span class="highlight-blue">healthcare, sports analytics, and HPC infrastructure</span>.
+              Thrives at zero-to-one: founding ventures, leading multidisciplinary
+              teams, and shipping intelligent tooling that actually works.
             </p>
           </div>
           <div class="about-stats">
@@ -264,60 +262,8 @@
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Automating Neurodegenerative Disease Diagnostics
-                  </h4>
                   <p class="details-section">
-                    Momentous Health is building robotics-enabled systems to
-                    automate diagnostic testing for neurodegenerative diseases
-                    in elderly patients. The current workflow relies on manual
-                    test administration, paper-based result recording, and
-                    labor-intensive report generation—creating bottlenecks that
-                    delay patient care. I'm developing an agentic AI
-                    infrastructure that handles the entire clinical data
-                    lifecycle: from OCR-based extraction of test results, to
-                    automated report writing, to compliance verification before
-                    final delivery.
-                  </p>
-                  <h4 class="details-heading">
-                    Report Writing Agent with Human-in-the-Loop
-                  </h4>
-                  <p class="details-section">
-                    The core challenge is generating clinical reports that meet
-                    strict healthcare regulations while maintaining accuracy
-                    with patient health information. I built a multi-agent
-                    pipeline where OCR systems extract raw test data,
-                    reinforcement learning models refine extraction accuracy
-                    through human feedback, and RAG-powered language models pull
-                    the latest medical guidelines to generate compliant reports.
-                    Each agent specializes in one task—extraction, validation,
-                    or writing—then passes work downstream, creating a modular
-                    system that's easier to debug and improve than monolithic
-                    approaches.
-                  </p>
-                  <h4 class="details-heading">PII-Aware Document Generation</h4>
-                  <p class="details-section">
-                    Healthcare data requires careful handling of personally
-                    identifiable information. The system implements safeguards
-                    at every stage: OCR outputs are sanitized before storage,
-                    RAG retrieval filters out irrelevant patient data, and the
-                    final PDF generation layer applies role-based access
-                    controls. This architecture ensures compliance with HIPAA
-                    and other healthcare privacy standards while maintaining
-                    fast turnaround times for clinical staff.
-                  </p>
-                  <h4 class="details-heading">
-                    From Manual Workflows to End-to-End Automation
-                  </h4>
-                  <p class="details-section">
-                    The broader vision integrates this report writing system
-                    with robotics performing the actual diagnostic tests,
-                    creating a fully autonomous pipeline from patient assessment
-                    to results delivery. This work taught me how to design AI
-                    systems that operate in regulated, high-stakes environments
-                    where mistakes have real consequences—forcing careful
-                    attention to validation, interpretability, and failure modes
-                    that pure research projects often ignore.
+                    Momentous Health is building robotics-enabled diagnostics for neurodegenerative diseases in elderly patients — but the clinical workflow was entirely manual: paper-based test recording, labor-intensive report writing, no automation between assessment and delivery. I built the agentic infrastructure to change that: a CrewAI + CAMEL-AI multi-agent pipeline where OCR agents extract raw test data, RAG-powered LLMs pull current medical guidelines, and a report writing agent generates HIPAA-compliant clinical documents. Each agent owns one task and hands off downstream, keeping the system modular and debuggable in a domain where mistakes have real consequences.
                   </p>
                   <div class="details-links">
                     <a
@@ -377,63 +323,8 @@
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Predicting Diabetes Complications Before They Surface
-                  </h4>
                   <p class="details-section">
-                    Type 2 diabetes affects over 6% of the global population,
-                    but current diagnostic tools only catch problems after
-                    clinical symptoms emerge—often when damage is already done.
-                    I'm working with the AI-READI dataset, a multimodal
-                    collection of 4,000 patient records balanced across race,
-                    ethnicity, gender, and disease severity, to build predictive
-                    models that identify risk trajectories hours to weeks before
-                    patients experience symptoms. The goal is to move from
-                    reactive treatment to proactive intervention.
-                  </p>
-                  <h4 class="details-heading">
-                    Time-Series Forecasting on Longitudinal Health Data
-                  </h4>
-                  <p class="details-section">
-                    The AI-READI dataset includes continuous glucose monitoring
-                    data, wearable sensor outputs, lab results, and
-                    environmental factors tracked over time. I'm implementing
-                    time-series forecasting models using JAX and GluonTS to
-                    analyze these longitudinal patterns and predict glucose
-                    spikes, hypoglycemic events, and disease progression
-                    markers. The challenge is handling data collected at varying
-                    sampling rates—CGM sensors log every 5 minutes while lab
-                    tests happen monthly—requiring models that can reason across
-                    different temporal resolutions.
-                  </p>
-                  <h4 class="details-heading">
-                    Learning Patient-Specific Disease Dynamics
-                  </h4>
-                  <p class="details-section">
-                    Rather than building one universal model, we're exploring
-                    whether individual patients exhibit unique disease
-                    signatures. The hypothesis: if you can fit a personalized
-                    model to each patient's historical data, the model's
-                    hyperparameters might reveal higher-order patterns that
-                    generalize across populations. For instance, two patients
-                    with similar glucose variability but different model
-                    learning rates might represent distinct disease subtypes
-                    with different intervention needs.
-                  </p>
-                  <h4 class="details-heading">
-                    Engineering Multimodal Feature Pipelines
-                  </h4>
-                  <p class="details-section">
-                    Raw sensor data isn't directly usable for ML models. I'm
-                    building feature extraction systems that process vitals, lab
-                    markers, and physiological signals into unified
-                    representations suitable for health prediction. This
-                    involves handling missing data (not all patients have all
-                    measurements), normalizing across different units and
-                    scales, and identifying which combinations of features best
-                    predict specific outcomes. The work sits at the intersection
-                    of signal processing, clinical domain knowledge, and machine
-                    learning architecture design.
+                    Current diabetes management is reactive — doctors intervene after symptoms appear, when damage is already underway. I'm working with AI-READI, a 97 GB multimodal clinical dataset of 4,000 patient records balanced across race, ethnicity, and disease severity, to build predictive models that identify risk trajectories hours to weeks before symptoms emerge. The main engineering challenge is heterogeneous temporal resolution: CGM sensors log glucose every 5 minutes while lab tests happen monthly. I'm building JAX and GluonTS feature pipelines that normalize across these scales and feed time-series forecasting models — with the longer-term goal of fitting personalized models per patient to reveal disease subtypes.
                   </p>
                   <div class="details-links">
                     <a
@@ -494,70 +385,22 @@
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Celebrating 25 Years with Cross-Campus Gameplay
-                  </h4>
                   <p class="details-section">
-                    CITRIS Quest commemorates the 25th anniversary of UC's
-                    Center for Information Technology Research in the Interest
-                    of Society by bringing students across four UC campuses
-                    together through a mobile game inspired by Space Invaders.
-                    Players physically explore their campuses to find and scan
-                    pixel art stickers, earning points for their campus in a
-                    semester-long competition. The game merges digital gameplay
-                    with physical exploration, requiring computer vision to work
-                    reliably under real-world conditions—varied lighting, camera
-                    angles, partial occlusions, and low-quality phone cameras.
-                  </p>
-                  <h4 class="details-heading">
-                    Training CNNs for Real-World Robustness
-                  </h4>
-                  <p class="details-section">
-                    I built a PyTorch CNN to classify pixel art characters from
-                    phone camera scans. The technical challenge wasn't accuracy
-                    on clean test sets—it was generalization to the messy
-                    conditions players would actually encounter: outdoor
-                    lighting, motion blur, tilted angles, shadows, and stickers
-                    that get worn or damaged over time. I implemented
-                    cross-entropy loss with learning rate scheduling and
-                    aggressive regularization (dropout, data augmentation) to
-                    prevent overfitting to pristine training images. The model
-                    needed to be both accurate and confident enough to reject
-                    non-game images without frustrating players with false
-                    negatives.
-                  </p>
-                  <h4 class="details-heading">
-                    Full-Stack Product from Zero to Launch
-                  </h4>
-                  <p class="details-section">
-                    Beyond the ML model, I led development of the entire product
-                    stack: Flutter mobile app for iOS and Android, Supabase
-                    PostgreSQL backend managing user authentication and scan
-                    storage, real-time leaderboards showing campus standings,
-                    and admin tools for monitoring player activity. I managed a
-                    cross-functional team through sprint planning, code reviews,
-                    and feature prioritization while balancing technical debt
-                    against shipping deadlines. This meant making architectural
-                    decisions early—like choosing Flutter over native
-                    development for faster iteration—and living with those
-                    constraints later.
-                  </p>
-                  <h4 class="details-heading">
-                    Making AI Accessible to Non-Technical Users
-                  </h4>
-                  <p class="details-section">
-                    The most valuable lesson was designing for actual user
-                    behavior, not ideal conditions. Early versions required
-                    perfect scans in good lighting. Real users took photos while
-                    walking, in shadows, or from weird angles because that's
-                    when they found stickers. I rebuilt the pipeline to handle
-                    this: multiple model passes at different confidence
-                    thresholds, preprocessing to normalize lighting and
-                    perspective, and UI feedback guiding users to better shots
-                    without being annoying. The goal wasn't just "build a
-                    CNN"—it was "build something students actually enjoy using."
+                    CITRIS Quest is a cross-campus mobile game commemorating CITRIS's 25th anniversary — players explore UC campuses hunting pixel art stickers and scan them to score points for their school. I led the full stack: trained a PyTorch CNN to classify sticker characters from phone camera scans, then built the Flutter app, Supabase PostgreSQL backend, real-time leaderboards, and admin tooling. The real challenge wasn't CNN accuracy on clean images — it was making it work in students' hands: outdoor lighting, motion blur, tilted angles, worn stickers. Early builds required perfect scans. I rebuilt the pipeline with augmented training data, multi-threshold confidence passes, and progressive UI feedback that guides users to better shots without frustrating them.
                   </p>
                   <div class="details-links">
+                    <a
+                      href="https://dylancc5.github.io/citris-quest-landing/"
+                      class="details-link"
+                      target="_blank"
+                      >Landing Page</a
+                    >
+                    <a
+                      href="https://testflight.apple.com/join/QSQXHdqH"
+                      class="details-link"
+                      target="_blank"
+                      >TestFlight</a
+                    >
                     <a
                       href="https://drive.google.com/file/d/1tH-nPo0WLAK6llzU4fuZCydMHaSEtV0L/preview"
                       class="details-link"
@@ -577,6 +420,110 @@
           </div>
 
           <div class="timeline-item" data-index="3">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content card-spotlight">
+              <div class="company-logo-placeholder" aria-label="Ergonosis logo">EG</div>
+              <div class="timeline-text-content">
+                <div class="timeline-header">
+                  <h3>Data Infrastructure Engineer</h3>
+                  <span class="timeline-date">Jan 2026 – Apr 2026</span>
+                </div>
+                <p class="timeline-org">Ergonosis</p>
+                <ul class="timeline-details">
+                  <li>
+                    Built three-tier entity resolution pipeline unifying financial records from Plaid and Microsoft Graph
+                  </li>
+                  <li>
+                    Designed idempotent ETL with write-ahead intent log and atomic rollback for SOC 2 audit compliance
+                  </li>
+                  <li>
+                    Architected CrewAI agentic auditing layer that closes the feedback loop on ambiguous data matches
+                  </li>
+                </ul>
+                <button
+                  class="expand-toggle"
+                  type="button"
+                  data-section="experience"
+                  data-index="3"
+                  aria-expanded="false"
+                  aria-controls="experience-details-3"
+                >
+                  <span class="expand-toggle-label">Click to view details</span>
+                </button>
+                <div
+                  id="experience-details-3"
+                  class="expandable-details"
+                  hidden
+                >
+                  <p class="details-section">
+                    Ergonosis is building a financial data infrastructure layer for SMBs — aggregating transactions, emails, and calendar events from Plaid and Microsoft Graph into a unified relationship store. The core problem: records from different sources describe the same real-world events with no shared identifiers. I designed a three-tier matching cascade (exact key → composite key → fuzzy deterministic) that processes records incrementally each day via Databricks Auto Loader and writes confirmed links to Delta Lake with full version history. I also built the auditing layer on top — CrewAI agents that flag ambiguous matches and write structured feedback back into the pipeline, turning a batch ETL job into a self-improving system.
+                  </p>
+                  <div class="details-links">
+                    <a
+                      href="https://ergonosis.tech/"
+                      class="details-link"
+                      target="_blank"
+                      >Ergonosis Website</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item" data-index="4">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content card-spotlight">
+              <div class="company-logo-placeholder" aria-label="Goplai logo">GP</div>
+              <div class="timeline-text-content">
+                <div class="timeline-header">
+                  <h3>Computer Vision Engineer</h3>
+                  <span class="timeline-date">Dec 2025 – Mar 2026</span>
+                </div>
+                <p class="timeline-org">Goplai</p>
+                <ul class="timeline-details">
+                  <li>
+                    Built production YOLO → Kalman → BiLSTM pipeline for automatic basketball scoring detection in game footage
+                  </li>
+                  <li>
+                    Custom fine-tuned YOLO for ball and hoop detection; 18-dim trajectory feature extractor feeding a BiLSTM with multi-head attention
+                  </li>
+                  <li>
+                    Achieved F1=0.878 on primary test video; distance gate post-processing eliminated near-miss false positives without retraining
+                  </li>
+                </ul>
+                <button
+                  class="expand-toggle"
+                  type="button"
+                  data-section="experience"
+                  data-index="4"
+                  aria-expanded="false"
+                  aria-controls="experience-details-4"
+                >
+                  <span class="expand-toggle-label">Click to view details</span>
+                </button>
+                <div
+                  id="experience-details-4"
+                  class="expandable-details"
+                  hidden
+                >
+                  <p class="details-section">
+                    Goplai is making professional-grade basketball video analysis accessible to amateur athletes. My task: automatically detect made baskets in raw game footage — no human annotation at inference time. The pipeline runs custom-trained YOLO models to detect ball and hoop frame-by-frame, smooths sparse detections with a Kalman filter, extracts an 18-dimensional trajectory feature vector (positions, velocities, ball-hoop geometry, physics signals), and classifies scoring windows with a bidirectional LSTM and multi-head attention head. The hard part was YOLO reliability in real conditions — 4K iPhone footage, varied lighting, ball occlusion through the net. I implemented ByteTrack for player persistence and a post-processing distance gate that cleanly removed near-miss false positives, reaching F1=0.878 on the primary evaluation video.
+                  </p>
+                  <div class="details-links">
+                    <a
+                      href="https://goplai.com"
+                      class="details-link"
+                      target="_blank"
+                      >Goplai Website</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item" data-index="5">
             <div class="timeline-dot"></div>
             <div class="timeline-content card-spotlight">
               <img
@@ -612,82 +559,19 @@
                   class="expand-toggle"
                   type="button"
                   data-section="experience"
-                  data-index="3"
+                  data-index="5"
                   aria-expanded="false"
-                  aria-controls="experience-details-3"
+                  aria-controls="experience-details-5"
                 >
                   <span class="expand-toggle-label">Click to view details</span>
                 </button>
                 <div
-                  id="experience-details-3"
+                  id="experience-details-5"
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Automating Failure Diagnosis at Supercomputing Scale
-                  </h4>
                   <p class="details-section">
-                    NASA's supercomputing infrastructure processes thousands of
-                    jobs daily across climate modeling, aerodynamics
-                    simulations, and mission-critical calculations. When jobs
-                    fail, engineers manually sift through logs to diagnose root
-                    causes—a bottleneck that delays research and wastes compute
-                    resources. ANDROMEDA automates this process using
-                    unsupervised machine learning to identify failure patterns,
-                    categorize issues, and surface interpretable insights
-                    without requiring labeled training data.
-                  </p>
-                  <h4 class="details-heading">
-                    The Challenge: No Ground Truth Labels
-                  </h4>
-                  <p class="details-section">
-                    Traditional supervised learning requires labeled examples of
-                    "this log pattern = memory overflow" or "this trace =
-                    network timeout." NASA's failure logs don't come
-                    pre-labeled, and manually tagging thousands of historical
-                    failures isn't feasible. The system needed to learn failure
-                    signatures directly from unlabeled data while producing
-                    explanations that domain experts could validate and act on.
-                  </p>
-                  <h4 class="details-heading">
-                    Building Self-Supervised Pattern Recognition
-                  </h4>
-                  <p class="details-section">
-                    I designed a contrastive learning architecture that treats
-                    similar failure traces as positive pairs and dissimilar ones
-                    as negatives, learning representations that cluster related
-                    failures together. The pipeline processes raw log data
-                    through semantic embedding models to capture contextual
-                    meaning, then applies HDBSCAN clustering to group failures
-                    by shared characteristics. An attention mechanism highlights
-                    which log segments drove each cluster assignment, giving
-                    operators transparency into why the system flagged specific
-                    patterns.
-                  </p>
-                  <h4 class="details-heading">
-                    Production Integration and Interpretability
-                  </h4>
-                  <p class="details-section">
-                    Rather than a black-box classifier, ANDROMEDA generates
-                    structured diagnostic reports mapping each failure to its
-                    closest historical matches and surfacing the distinguishing
-                    features. This lets engineers validate whether the system's
-                    pattern detection aligns with known failure modes. The
-                    architecture handles NASA's log volume and diversity while
-                    maintaining fast inference for real-time alerting.
-                  </p>
-                  <h4 class="details-heading">
-                    Scaling RCA Without Manual Annotation
-                  </h4>
-                  <p class="details-section">
-                    The system demonstrated that unsupervised learning could
-                    replace manual root cause analysis for recurring failure
-                    classes. By eliminating the labeling bottleneck, the
-                    approach generalizes to new failure types as they emerge
-                    rather than requiring retraining on annotated data. This
-                    work showed me how critical interpretability is when
-                    deploying ML in high-stakes infrastructure—domain experts
-                    won't trust opaque models, even if metrics look good.
+                    NASA's supercomputing division processes thousands of jobs daily — climate modeling, aerodynamics simulations, mission-critical calculations. When jobs fail, engineers manually sift logs to find the root cause, a bottleneck that delays research and wastes expensive compute. ANDROMEDA automates this with unsupervised ML — no labeled training data required, since tagging thousands of historical failures isn't feasible. I designed a contrastive learning architecture that embeds log traces semantically, clusters failures with HDBSCAN, and uses an attention mechanism to highlight which log segments drove each grouping. Rather than a black-box classifier, it generates structured diagnostic reports that engineers can actually validate — because domain experts won't trust opaque models, even if the metrics look good.
                   </p>
                   <div class="details-links">
                     <a
@@ -714,7 +598,7 @@
             </div>
           </div>
 
-          <div class="timeline-item" data-index="4">
+          <div class="timeline-item" data-index="6">
             <div class="timeline-dot"></div>
             <div class="timeline-content card-spotlight">
               <img
@@ -747,75 +631,19 @@
                   class="expand-toggle"
                   type="button"
                   data-section="experience"
-                  data-index="4"
+                  data-index="6"
                   aria-expanded="false"
-                  aria-controls="experience-details-4"
+                  aria-controls="experience-details-6"
                 >
                   <span class="expand-toggle-label">Click to view details</span>
                 </button>
                 <div
-                  id="experience-details-4"
+                  id="experience-details-6"
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Leadership Development at Berkeley Scale
-                  </h4>
                   <p class="details-section">
-                    Berkeley Student Leadership Academy is a year-long
-                    undergraduate program offering workshops on leadership,
-                    engagement, and diversity across campus. Students attend
-                    seven workshops minimum (four required, three elective)
-                    covering topics like team dynamics, communication
-                    strategies, and inclusive leadership. Managing workshop
-                    logistics—tracking attendance, coordinating facilitators,
-                    archiving feedback—generated massive amounts of data across
-                    hundreds of participants and dozens of events each year.
-                  </p>
-                  <h4 class="details-heading">
-                    Replacing a Broken Spreadsheet Nightmare
-                  </h4>
-                  <p class="details-section">
-                    The existing system was a single, bloated spreadsheet with
-                    hundreds of rows and columns filled with binary 0s and 1s
-                    indicating attendance, completion status, and requirements
-                    met. Finding information required scrolling through endless
-                    cells, updating records meant hunting for the right row, and
-                    setting up the tracker each semester took weeks of manual
-                    copying, formula adjustments, and data migration. The system
-                    worked barely, and only for people who already knew how to
-                    navigate it—a major barrier for new administrators.
-                  </p>
-                  <h4 class="details-heading">
-                    Automated Tracker Setup in Under 10 Minutes
-                  </h4>
-                  <p class="details-section">
-                    I built a Google Apps Script automation that generates the
-                    entire workshop tracking infrastructure from a template with
-                    a single button click. The script creates properly formatted
-                    spreadsheets with attendance tracking, automatically
-                    generates linked Google Forms for registration and feedback,
-                    populates formulas for calculating completion requirements,
-                    and sets up data validation rules to prevent entry errors.
-                    What previously took a couple weeks of tedious setup now
-                    happens in about 10 minutes, freeing administrators to focus
-                    on improving workshop content and participant experience.
-                  </p>
-                  <h4 class="details-heading">
-                    Redesigning for Human Usability
-                  </h4>
-                  <p class="details-section">
-                    Beyond automation, I restructured how data was organized.
-                    Instead of cryptic binary columns, the new system uses
-                    readable status indicators, color coding for quick visual
-                    scanning, and separate sheets for different data types
-                    (attendance vs. feedback vs. completion tracking). The
-                    archive system moved historical data into structured folders
-                    with consistent naming conventions, making it trivial to
-                    retrieve past program data for trend analysis or reporting.
-                    The goal wasn't just technical efficiency—it was making the
-                    system usable for future administrators without requiring
-                    institutional knowledge or extensive training.
+                    BSLA runs dozens of workshops a year across hundreds of students — and the tracking system was a single bloated spreadsheet of binary 0s and 1s, requiring weeks of manual setup each semester. I replaced it with a Google Apps Script automation that generates the entire infrastructure — attendance sheets, linked Google Forms, completion formulas, data validation — from a single button click in under 10 minutes. Beyond the automation, I restructured the data architecture: readable status indicators, color-coded views, separate sheets per data type, and a consistent archive naming system. The goal was a system future administrators could use without needing institutional knowledge to navigate it.
                   </p>
                   <div class="details-links">
                     <a
@@ -842,7 +670,7 @@
             </div>
           </div>
 
-          <div class="timeline-item" data-index="5">
+          <div class="timeline-item" data-index="7">
             <div class="timeline-dot"></div>
             <div class="timeline-content card-spotlight">
               <img
@@ -876,79 +704,27 @@
                   class="expand-toggle"
                   type="button"
                   data-section="experience"
-                  data-index="5"
+                  data-index="7"
                   aria-expanded="false"
-                  aria-controls="experience-details-5"
+                  aria-controls="experience-details-7"
                 >
                   <span class="expand-toggle-label">Click to view details</span>
                 </button>
                 <div
-                  id="experience-details-5"
+                  id="experience-details-7"
                   class="expandable-details"
                   hidden
                 >
-                  <h4 class="details-heading">
-                    Rethinking Phone Ownership Economics
-                  </h4>
                   <p class="details-section">
-                    Cyclick.ai is building a phone subscription model that
-                    challenges the traditional buy-and-own approach to personal
-                    electronics. Users rent phones instead of purchasing them
-                    outright, gaining flexibility to upgrade frequently, bundled
-                    repair coverage, and predictable monthly costs. When users
-                    return devices, Cyclick resells them to refurbishers in
-                    markets like Spain where there's strong demand for certified
-                    pre-owned phones. This circular business model reduces the
-                    company's capital requirements and passes savings to users
-                    through lower subscription prices.
-                  </p>
-                  <h4 class="details-heading">
-                    Discovering Hidden Costs in Buy Now, Pay Later
-                  </h4>
-                  <p class="details-section">
-                    Through user research and competitive analysis, I identified
-                    major pain points in existing BNPL (Buy Now, Pay Later)
-                    services: hidden fees buried in fine print, confusing
-                    interest calculations, and unexpected charges that destroyed
-                    trust. Users wanted ownership flexibility but were burned by
-                    predatory pricing structures. The insight: users weren't
-                    opposed to subscription models—they just didn't understand
-                    the economic benefits because competitors obscured the math.
-                    Our opportunity was radical transparency: show exactly what
-                    users save over time, compare total cost of ownership vs.
-                    subscription, and eliminate surprise fees entirely.
-                  </p>
-                  <h4 class="details-heading">
-                    Competitive Pricing Strategy and Market Entry
-                  </h4>
-                  <p class="details-section">
-                    I built pricing models scraping data from major BNPL
-                    competitors to understand their fee structures, interest
-                    rates, and total cost calculations. The analysis revealed a
-                    pricing band where Cyclick could undercut established
-                    players while maintaining healthy margins through efficient
-                    refurbishment partnerships. The key leverage point: while
-                    competitors treat returned phones as losses or sell them at
-                    commodity prices, Cyclick's Spanish refurbisher network paid
-                    premium rates for quality devices, creating additional
-                    revenue streams beyond subscription fees.
-                  </p>
-                  <h4 class="details-heading">
-                    Expanding Accessibility in Emerging Markets
-                  </h4>
-                  <p class="details-section">
-                    The subscription model's biggest advantage isn't just
-                    flexibility for affluent users—it's access for populations
-                    with limited purchasing power. Markets in Africa and other
-                    developing regions have strong demand for smartphones but
-                    lack capital for $800+ upfront purchases. Monthly
-                    subscriptions dramatically lower the entry barrier while
-                    Cyclick's refurbishment model keeps costs sustainable. I
-                    evaluated credit vetting integrations with Experian and
-                    Equifax to enable this expansion, balancing fraud risk
-                    against market accessibility.
+                    Cyclick is a Berkeley SkyDeck startup rethinking phone ownership — users subscribe instead of buying, return devices when upgrading, and Cyclick resells them to certified refurbishers. The BNPL space has a trust problem: hidden fees and confusing interest calculations make users skeptical even when the economics work in their favor. My work was product discovery — user research surfacing those pain points, competitive pricing analysis scraping fee structures from major BNPL players, and financial modeling to find where Cyclick could undercut the market while keeping margins healthy through its refurbishment network. I also evaluated Experian and Equifax credit API integrations for expanding access to emerging markets.
                   </p>
                   <div class="details-links">
+                    <a
+                      href="https://www.cyclick.ai/"
+                      class="details-link"
+                      target="_blank"
+                      >Cyclick Website</a
+                    >
                     <a
                       href="https://drive.google.com/file/d/1xEBNU3ED4frEN1IB3NshgtaGGlZboub4/preview"
                       class="details-link"
@@ -997,59 +773,11 @@
               <span class="expand-toggle-label">Click to view details</span>
             </button>
             <div id="project-details-0" class="expandable-details" hidden>
-              <h4 class="details-heading">
-                Building Early Warning Systems for Diabetes
-              </h4>
               <p class="details-section">
-                Current diabetes management is reactive: doctors intervene after
-                patients show symptoms or lab results cross alarm thresholds. By
-                then, physiological damage is underway. I'm developing
-                predictive models that analyze continuous glucose monitoring
-                data, wearable sensor outputs, and lab markers to identify risk
-                patterns before symptoms emerge—giving clinicians hours to weeks
-                of advance warning to adjust medications, recommend lifestyle
-                changes, or schedule preventive interventions.
+                Current diabetes care is reactive — doctors intervene after lab results breach thresholds, when physiological damage is already underway. The AI-READI dataset offers a different path: 4,000 patient records with continuous glucose monitoring, wearable sensor data, lab results, and environmental factors tracked over time. The engineering challenge is heterogeneous temporal resolution — CGM sensors log every 5 minutes while lab tests happen monthly. Standard time-series models can't handle this without careful preprocessing.
               </p>
-              <h4 class="details-heading">
-                Multimodal Data at Different Time Scales
-              </h4>
               <p class="details-section">
-                The AI-READI dataset combines data sources with vastly different
-                temporal resolutions: CGM sensors log glucose every 5 minutes,
-                heart rate monitors sample continuously, lab tests happen
-                monthly, and environmental factors (air quality, weather) update
-                daily. Standard time-series models struggle with this
-                heterogeneity. I'm using JAX for fast numerical computation and
-                GluonTS for specialized time-series architectures that can
-                handle irregular sampling rates, missing data, and multi-scale
-                patterns.
-              </p>
-              <h4 class="details-heading">
-                Learning Patient-Specific Disease Trajectories
-              </h4>
-              <p class="details-section">
-                Instead of building one universal model for all patients, we're
-                exploring whether personalized models reveal deeper insights.
-                The approach: fit individual models to each patient's
-                longitudinal data, then analyze the learned hyperparameters
-                (learning rates, attention weights, feature importance scores)
-                to identify disease subtypes. Two patients with similar glucose
-                levels might have completely different underlying dynamics—one
-                shows rapid spikes and crashes (high variability), another shows
-                slow drift (low variability but poor long-term control). These
-                patterns might require different treatment strategies.
-              </p>
-              <h4 class="details-heading">From Research to Clinical Utility</h4>
-              <p class="details-section">
-                The ultimate goal isn't just accurate predictions—it's
-                actionable insights clinicians can use. That means models must
-                explain why they flagged a patient as high-risk: Which
-                biomarkers are trending wrong? What behavioral patterns
-                correlate with risk? Is this a short-term spike or long-term
-                trajectory shift? I'm building feature importance analysis and
-                attention visualization tools that surface these insights,
-                making the system useful for doctors who need to understand
-                model reasoning before trusting its recommendations.
+                I'm building JAX and GluonTS feature pipelines that normalize across these temporal scales and feed time-series forecasting models targeting glucose spikes and disease progression markers hours to weeks before they surface. The longer-term hypothesis: fitting personalized models per patient and analyzing their learned hyperparameters might reveal distinct disease subtypes requiring different treatment strategies — moving from one-size-fits-all prediction to individualized risk profiling.
               </p>
               <div class="details-links">
                 <a
@@ -1090,56 +818,25 @@
               <span class="expand-toggle-label">Click to view details</span>
             </button>
             <div id="project-details-1" class="expandable-details" hidden>
-              <h4 class="details-heading">
-                Computer Vision Meets Physical Gameplay
-              </h4>
               <p class="details-section">
-                Traditional mobile games exist entirely in digital space. CITRIS
-                Quest bridges physical and digital worlds: players explore real
-                UC campuses hunting for pixel art stickers, then scan them with
-                their phones to score points. The game turns campuses into
-                playgrounds while showcasing CITRIS's 25-year history through
-                artwork representing landmark projects and research
-                breakthroughs.
+                CITRIS Quest bridges physical and digital gameplay — players explore UC campuses hunting pixel art stickers and scan them to earn points for their school. The CV challenge wasn't accuracy on clean test images; it was making the model work in students' hands: outdoor lighting, motion blur, tilted angles, worn stickers with faded colors. Training on pristine images produces a model that fails the moment a student finds a sticker in a shadow while walking.
               </p>
-              <h4 class="details-heading">
-                CNN Robustness Under Real-World Conditions
-              </h4>
               <p class="details-section">
-                Training a CNN to recognize pixel art isn't hard—getting it to
-                work in students' hands is. Real scans happen outdoors in direct
-                sunlight, indoors under fluorescent lights, while walking
-                (motion blur), at tilted angles, with fingers partially covering
-                stickers, on worn stickers with faded colors. I trained the
-                model on heavily augmented data—random rotations, brightness
-                variations, Gaussian noise, synthetic occlusions—forcing it to
-                learn robust features rather than memorizing pristine examples.
-              </p>
-              <h4 class="details-heading">
-                Full-Stack Development and Team Leadership
-              </h4>
-              <p class="details-section">
-                I architected the entire product: Flutter app for cross-platform
-                mobile, Supabase PostgreSQL for user auth and data storage,
-                real-time WebSocket connections for live leaderboard updates,
-                and admin dashboards for monitoring gameplay. Leading a team
-                meant balancing feature requests against technical constraints,
-                reviewing code for quality and consistency, and making
-                architectural decisions with long-term maintenance in mind—like
-                choosing managed services over self-hosted infrastructure to
-                reduce operational burden.
-              </p>
-              <h4 class="details-heading">Designing for Non-Technical Users</h4>
-              <p class="details-section">
-                The hardest part wasn't building the technology—it was making it
-                intuitive. Early versions required perfect scans, frustrating
-                players. I added progressive feedback: if the model is 60%
-                confident, show a hint; if 80%, show "almost there"; if 95%,
-                accept the scan. This guided users toward better shots without
-                explicit instructions. The lesson: great ML products hide
-                complexity behind simple interfaces.
+                I trained a PyTorch CNN on heavily augmented data — random rotations, brightness variations, Gaussian noise, synthetic occlusions — to force robust feature learning. I then built the full stack: Flutter mobile app, Supabase PostgreSQL backend, real-time leaderboards, and admin tooling. Early builds required perfect scans. I replaced that with progressive confidence-based feedback that guides users to better shots without being frustrating — the lesson being that great ML products hide complexity behind simple interfaces.
               </p>
               <div class="details-links">
+                <a
+                  href="https://dylancc5.github.io/citris-quest-landing/"
+                  class="details-link"
+                  target="_blank"
+                  >Landing Page</a
+                >
+                <a
+                  href="https://testflight.apple.com/join/QSQXHdqH"
+                  class="details-link"
+                  target="_blank"
+                  >TestFlight</a
+                >
                 <a
                   href="https://drive.google.com/file/d/1tH-nPo0WLAK6llzU4fuZCydMHaSEtV0L/preview"
                   class="details-link"
@@ -1184,69 +881,11 @@
               <span class="expand-toggle-label">Click to view details</span>
             </button>
             <div id="project-details-2" class="expandable-details" hidden>
-              <h4 class="details-heading">
-                Automating Failure Diagnosis at Supercomputing Scale
-              </h4>
               <p class="details-section">
-                NASA's supercomputing infrastructure processes thousands of jobs
-                daily across climate modeling, aerodynamics simulations, and
-                mission-critical calculations. When jobs fail, engineers
-                manually sift through logs to diagnose root causes—a bottleneck
-                that delays research and wastes compute resources. ANDROMEDA
-                automates this process using unsupervised machine learning to
-                identify failure patterns, categorize issues, and surface
-                interpretable insights without requiring labeled training data.
+                NASA's supercomputing division processes thousands of jobs daily — climate modeling, aerodynamics simulations, mission-critical research. When jobs fail, engineers manually sift logs to find root causes — a bottleneck that delays research and wastes expensive compute. The hard constraint: NASA's failure logs aren't labeled. Manually tagging thousands of historical failures isn't feasible, so supervised learning is off the table.
               </p>
-              <h4 class="details-heading">
-                The Challenge: No Ground Truth Labels
-              </h4>
               <p class="details-section">
-                Traditional supervised learning requires labeled examples of
-                "this log pattern = memory overflow" or "this trace = network
-                timeout." NASA's failure logs don't come pre-labeled, and
-                manually tagging thousands of historical failures isn't
-                feasible. The system needed to learn failure signatures directly
-                from unlabeled data while producing explanations that domain
-                experts could validate and act on.
-              </p>
-              <h4 class="details-heading">
-                Building Self-Supervised Pattern Recognition
-              </h4>
-              <p class="details-section">
-                I designed a contrastive learning architecture that treats
-                similar failure traces as positive pairs and dissimilar ones as
-                negatives, learning representations that cluster related
-                failures together. The pipeline processes raw log data through
-                semantic embedding models to capture contextual meaning, then
-                applies HDBSCAN clustering to group failures by shared
-                characteristics. An attention mechanism highlights which log
-                segments drove each cluster assignment, giving operators
-                transparency into why the system flagged specific patterns.
-              </p>
-              <h4 class="details-heading">
-                Production Integration and Interpretability
-              </h4>
-              <p class="details-section">
-                Rather than a black-box classifier, ANDROMEDA generates
-                structured diagnostic reports mapping each failure to its
-                closest historical matches and surfacing the distinguishing
-                features. This lets engineers validate whether the system's
-                pattern detection aligns with known failure modes. The
-                architecture handles NASA's log volume and diversity while
-                maintaining fast inference for real-time alerting.
-              </p>
-              <h4 class="details-heading">
-                Scaling RCA Without Manual Annotation
-              </h4>
-              <p class="details-section">
-                The system demonstrated that unsupervised learning could replace
-                manual root cause analysis for recurring failure classes. By
-                eliminating the labeling bottleneck, the approach generalizes to
-                new failure types as they emerge rather than requiring
-                retraining on annotated data. This work showed me how critical
-                interpretability is when deploying ML in high-stakes
-                infrastructure—domain experts won't trust opaque models, even if
-                metrics look good.
+                ANDROMEDA uses contrastive learning to embed log traces semantically — treating similar failure signatures as positive pairs and dissimilar ones as negatives — then clusters them with HDBSCAN and uses an attention mechanism to highlight which log segments drove each grouping. Rather than a black-box classifier, it generates structured diagnostic reports engineers can actually validate. The key insight: domain experts won't trust opaque models, even when metrics look good — interpretability isn't a nice-to-have in high-stakes infrastructure.
               </p>
               <div class="details-links">
                 <a
@@ -1299,74 +938,11 @@
               <span class="expand-toggle-label">Click to view details</span>
             </button>
             <div id="project-details-3" class="expandable-details" hidden>
-              <h4 class="details-heading">
-                Voice AI for Non-Technical Seniors
-              </h4>
               <p class="details-section">
-                Elderly users often struggle with smartphone interfaces: small
-                text, complex navigation, changing app layouts, and features
-                they've never seen before. Assistify is an iOS voice assistant
-                that helps seniors use their phones through natural
-                conversation. Users describe what they want to accomplish ("I
-                want to text my daughter"), and the system provides step-by-step
-                audio guidance while understanding the current screen
-                context—eliminating the gap between "I need help" and "here's
-                what to tap next."
+                Elderly users struggle with smartphones not because phones are broken, but because the interface assumes familiarity they don't have — small tap targets, nested menus, settings that move between iOS versions. Assistify is an iOS voice assistant built for that gap: users describe what they want ("I want to text my daughter") and the system provides step-by-step audio guidance grounded in what's actually on screen at that moment. The trick is making it always available — spatial audio positions the assistant's voice on the left so users can talk to it even while using other apps.
               </p>
-              <h4 class="details-heading">
-                Real-Time Screen Understanding and Guidance
-              </h4>
               <p class="details-section">
-                The system uses vision-language models (Gemini API) to analyze
-                screenshots in real-time, identifying UI elements, reading
-                on-screen text, and mapping the layout. When a user asks for
-                help, Assistify generates contextualized instructions: "Tap the
-                green button in the bottom right corner" or "Scroll down and
-                look for the Settings icon." This requires understanding both
-                spatial relationships (where things are) and semantic meaning
-                (what they do)—bridging computer vision and language
-                understanding.
-              </p>
-              <h4 class="details-heading">
-                Spatial Audio for Always-Available Assistance
-              </h4>
-              <p class="details-section">
-                Rather than requiring users to open the app explicitly,
-                Assistify uses spatial audio to create distinct voice positions:
-                the assistant speaks from "left," the user from "center." This
-                lets users talk to the assistant anytime—even while using other
-                apps—because their voice is directionally distinct from other
-                audio. Combined with background screen recording, the system
-                maintains context across the entire phone experience, not just
-                when the app is foreground.
-              </p>
-              <h4 class="details-heading">
-                RAG-Powered Personalization Memory
-              </h4>
-              <p class="details-section">
-                The system stores user preferences, common tasks, and
-                interaction history in a pgvector database, enabling
-                personalized responses over time. If a user frequently texts
-                their daughter, Assistify learns that context and can say "Would
-                you like to text Sarah?" instead of generic "Would you like to
-                send a message?" This personalization layer, implemented via RAG
-                (retrieval-augmented generation), pulls relevant memories into
-                each conversation, making interactions feel natural and
-                contextual rather than robotic.
-              </p>
-              <h4 class="details-heading">
-                Achieving 92% Task Completion in User Testing
-              </h4>
-              <p class="details-section">
-                We tested Assistify with elderly participants across common
-                tasks: sending texts, making calls, finding apps, adjusting
-                settings, and navigating menus. The system achieved 92%
-                successful task completion, with most failures occurring when
-                users gave ambiguous instructions ("open the thing") rather than
-                system limitations. The work demonstrated that voice AI paired
-                with visual understanding could dramatically improve
-                accessibility—not by simplifying the phone, but by making
-                complexity navigable through conversation.
+                Under the hood, Gemini's vision-language API analyzes live screenshots to identify UI elements and map spatial relationships. A pgvector-backed RAG layer stores interaction history so the assistant learns individual preferences over time — moving from "Would you like to send a message?" to "Would you like to text Sarah?" In user testing with elderly participants, Assistify achieved 92% task completion. Most failures were ambiguous user instructions, not system limitations — which validated the core design.
               </p>
               <div class="details-links">
                 <a
@@ -1386,6 +962,53 @@
                   class="details-link"
                   target="_blank"
                   >Pitch Deck</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="project-card card-spotlight" data-index="4">
+            <div class="project-number">05</div>
+            <h3 class="project-title">Goplai — Basketball Scoring Detector</h3>
+            <p class="project-subtitle">Computer Vision Engineer</p>
+            <p class="project-description">
+              Production YOLO + BiLSTM pipeline that automatically detects made
+              baskets in basketball footage. Custom ball and hoop detectors feed
+              an 18-dimensional trajectory extractor — giving amateur players
+              the kind of video analysis that used to require broadcast
+              infrastructure.
+            </p>
+            <div class="project-tags">
+              <span class="tag">YOLOv8</span>
+              <span class="tag">BiLSTM</span>
+              <span class="tag">Kalman Filter</span>
+              <span class="tag">ByteTrack</span>
+              <span class="tag">Sports Analytics</span>
+              <span class="tag">PyTorch</span>
+            </div>
+            <button
+              class="expand-toggle"
+              type="button"
+              data-section="projects"
+              data-index="4"
+              aria-expanded="false"
+              aria-controls="project-details-4"
+            >
+              <span class="expand-toggle-label">Click to view details</span>
+            </button>
+            <div id="project-details-4" class="expandable-details" hidden>
+              <p class="details-section">
+                Amateur basketball players have no access to the video breakdown tools pros rely on — clip highlights, shot tracking, game analysis. The core ML challenge is reliable scoring detection in messy real-world footage: 4K iPhone video in varied lighting, ball occlusion near the net, cameras at arbitrary angles. False positives (near misses that look like makes) are as damaging as false negatives — both break user trust.
+              </p>
+              <p class="details-section">
+                I built a three-stage pipeline: custom YOLO detectors for ball and hoop, Kalman-filtered trajectory smoothing, and a bidirectional LSTM with multi-head attention classifying 45-frame sliding windows by scoring probability. The 18-dimensional feature vector encodes positions, velocities, arc curvature, and physics signals. A distance gate post-processor removes near-miss false positives without retraining. Best checkpoint reached F1=0.878 on the primary evaluation video.
+              </p>
+              <div class="details-links">
+                <a
+                  href="https://goplai.com"
+                  class="details-link"
+                  target="_blank"
+                  >Goplai Website</a
                 >
               </div>
             </div>

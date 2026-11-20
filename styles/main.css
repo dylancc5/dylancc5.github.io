@@ -516,6 +516,31 @@ body {
     box-shadow: 0 0 15px rgba(244, 196, 48, 0.3), 0 0 30px rgba(244, 196, 48, 0.15);
 }
 
+/* Logo initials placeholder for entries without a logo file yet */
+.company-logo-placeholder {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(255,255,255,0.08);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.timeline-item:hover .company-logo-placeholder {
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(244, 196, 48, 0.3), 0 0 30px rgba(244, 196, 48, 0.15);
+}
+
 /* Timeline text content wrapper - takes remaining space */
 .timeline-text-content {
     flex: 1;
