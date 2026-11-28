@@ -113,13 +113,14 @@
     "year": "2026",
     "media": null,
     "kick": "LG NOVA · Software engineer, contract",
-    "title": "Knowledge and project intelligence",
-    "desc": "An AI-powered knowledge and project intelligence platform.",
+    "title": "One searchable workspace for project knowledge",
+    "desc": "An internal knowledge and project intelligence platform that brings scattered project data, documents and updates into one searchable workspace.",
     "facts": [],
     "contribution": [
-      "Contract role since September 2026. Details to come."
+      "Built the frontend for an AI-assisted tool that drafts approval requests: a type-first flow, drafts saved on the server, and tests, wired to the backend API.",
+      "On the backend, reconciled the LLM question flow, added validation that blocks invented values, and wrote an eval runner to check each draft."
     ],
-    "stack": "Python · React",
+    "stack": "React · TypeScript · Flask · PostgreSQL + pgvector · AWS Bedrock",
     "links": []
   },
   {
