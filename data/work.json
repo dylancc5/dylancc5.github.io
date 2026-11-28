@@ -5,8 +5,8 @@
     "role": "SDE intern",
     "year": "2026",
     "media": {
-      "kind": "log",
-      "text": "$ qa run \"a call connects and audio flows both ways\"\nplan    4 steps from the test library\nstep 1  join call ................ pass\nstep 2  audio packets, A to B .... pass\nstep 3  audio packets, B to A .... pass\nstep 4  jitter under threshold ... pass\nverdict PASS, from WebRTC stats, no LLM judge"
+      "kind": "flow",
+      "alt": "One QA run moving through six stages: a test in plain words, the planner, the runner on Bedrock AgentCore, a live WebRTC call, a verdict from WebRTC stats, and the report"
     },
     "kick": "Amazon AWS · SDE intern",
     "title": "A QA agent that runs the tests",
@@ -37,7 +37,10 @@
     "name": "NASA Ames",
     "role": "ML engineer intern",
     "year": "2025",
-    "media": null,
+    "media": {
+      "kind": "cloud",
+      "alt": "Rotating 3D plot of 282 failed supercomputer jobs grouped into 36 clusters"
+    },
     "kick": "NASA Ames · ML engineer intern",
     "title": "ANDROMEDA: why did the job fail?",
     "desc": "An NLP-powered root cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.",
@@ -87,16 +90,16 @@
     "desc": "A verification engine that finds the policies an agent is missing, compiles them into executable contracts, and injects fixes when the agent drifts.",
     "facts": [
       [
-        "Find",
-        "policies agents lack"
+        "100%",
+        "recall on 4 seeded bug classes, zero false alarms"
       ],
       [
-        "Compile",
-        "executable contracts"
+        "0.98",
+        "judge agreement with a 120-item gold set"
       ],
       [
-        "Fix",
-        "injected on drift"
+        "$10K",
+        "equity-free grant, 500 Global"
       ]
     ],
     "contribution": [
@@ -128,15 +131,74 @@
     "name": "UCSF TECH Lab",
     "role": "Machine learning researcher",
     "year": "2025",
-    "media": null,
+    "media": {
+      "kind": "bars",
+      "title": "Retinopathy: cross-validated AUC",
+      "alt": "Bar chart of cross-validated AUC for predicting diabetic retinopathy. Baseline 0.522; adding disease duration and treatment 0.723; adding HbA1c 0.724; adding glucose-monitor data 0.723; both 0.726; adding comorbidities 0.748.",
+      "min": 0.5,
+      "max": 0.8,
+      "ticks": [
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "rows": [
+        [
+          "baseline",
+          0.522,
+          ""
+        ],
+        [
+          "+ duration, treatment",
+          0.723,
+          "hi"
+        ],
+        [
+          "+ HbA1c",
+          0.724,
+          "lo"
+        ],
+        [
+          "+ glucose monitor",
+          0.723,
+          "lo"
+        ],
+        [
+          "+ both",
+          0.726,
+          "lo"
+        ],
+        [
+          "+ comorbidities",
+          0.748,
+          ""
+        ]
+      ],
+      "note": "n = 816, 94 events"
+    },
     "kick": "UCSF TECH Lab · Machine learning researcher",
-    "title": "Predicting diabetes risk early",
-    "desc": "Feature pipelines on the NIH AI-READI dataset for Type 2 diabetes prediction.",
-    "facts": [],
-    "contribution": [
-      "Clustering personalized models for predicting blood glucose spikes."
+    "title": "Does glucose-monitor data predict diabetes complications?",
+    "desc": "Machine learning research on the NIH AI-READI dataset: 2,280 people with and without Type 2 diabetes, with glucose monitors, labs, ECG, wearables and surveys.",
+    "facts": [
+      [
+        "0.52 → 0.72",
+        "AUC from disease duration and treatment alone"
+      ],
+      [
+        "+0.004",
+        "AUC added by glucose-monitor data"
+      ],
+      [
+        "30",
+        "analyses rebuilt into one tested pipeline"
+      ]
     ],
-    "stack": "Python · Jupyter",
+    "contribution": [
+      "Built the project's first predictive model, for self-reported diabetic retinopathy: six pre-declared nested models, 20x5 repeated cross-validation and paired bootstrap intervals. Duration and treatment carry the signal; glucose-monitor data adds nothing over HbA1c.",
+      "Rebuilt 30 exploratory analyses into a tested pipeline that reproduces each earlier number before correcting it. Caught a label leak in the features and a survey-parsing bug that had tripled the food-insecurity rate."
+    ],
+    "stack": "Python · scikit-learn · pandas",
     "links": [
       [
         "AI-READI",
@@ -151,9 +213,8 @@
     "year": "2025",
     "media": {
       "kind": "image",
-      "src": "media/citris.jpg",
-      "alt": "CITRIS Quest welcome screen",
-      "contain": true
+      "src": "media/citris-slide.jpg",
+      "alt": "CITRIS Quest: a blue pixel invader on a campus window sill beside its QR tag, with the app profile and achievements screens"
     },
     "kick": "CITRIS · Product and technical lead",
     "title": "A campus game that reads stickers",
@@ -225,7 +286,10 @@
     "role": "Computer vision engineer",
     "year": "2026",
     "media": {
-      "kind": "wire"
+      "kind": "video",
+      "src": "media/goplai.mp4",
+      "poster": "media/goplai-poster.jpg",
+      "alt": "Goplai demo: players tracked across a basketball court from raw game footage"
     },
     "kick": "Goplai · Computer vision",
     "title": "Did the shot go in?",
@@ -249,14 +313,27 @@
       "Trained ScoringLSTMMaxPool with weighted cross-entropy loss and attention max pooling."
     ],
     "stack": "YOLOv8 · PyTorch · LSTM",
-    "links": []
+    "links": [
+      [
+        "Goplai",
+        "https://joingoplai.com/"
+      ],
+      [
+        "Demo video",
+        "https://www.youtube.com/watch?v=5Jm6bv3n1So"
+      ]
+    ]
   },
   {
     "key": "ergonosis",
     "name": "Ergonosis",
     "role": "Data infrastructure engineer",
     "year": "2026",
-    "media": null,
+    "media": {
+      "kind": "image",
+      "src": "media/ergonosis-slide.jpg",
+      "alt": "Ergonosis: a data review layer that tunes itself. 97% deterministic logic, about 99% F1 per failure mode, 6 specialised agents"
+    },
     "kick": "Ergonosis · Data infrastructure engineer",
     "title": "A data review layer that tunes itself",
     "desc": "Six specialised CrewAI agents give continuous, automated audit coverage.",
@@ -279,6 +356,11 @@
       "Validated detection with a four-scenario benchmark harness: missing data, duplicates, orphans and clean."
     ],
     "stack": "CrewAI · SQL",
-    "links": []
+    "links": [
+      [
+        "Ergonosis",
+        "https://ergonosis.tech/"
+      ]
+    ]
   }
 ]

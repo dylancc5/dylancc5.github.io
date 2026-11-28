@@ -10,7 +10,7 @@
       "alt": "ATHANOR live demo"
     },
     "one": "An autonomous research agent that turns a one-sentence materials need into hypotheses, candidate structures, physics tests and a synthesis route.",
-    "why": "",
+    "why": "New models for materials science kept coming out, and a friend works in the field. I was curious how far agentic AI research could push that frontier.",
     "how": "Five Claude agents (Strategist, Generator, Skeptic, Analyst, Controller) run multi-round campaigns. They write each hypothesis with its falsification test in advance, physics engines score the candidates, and the analyst judges every result against that test.",
     "stack": "Python · FastAPI · Next.js · Three.js · Claude · MACE · Open Catalyst · GFN2-xTB",
     "results": "2nd place at the Open Project hackathon. In the replayed campaign it screened 4 solid electrolyte candidates and refuted its own hypothesis in 12 min 26 s on one machine, avoiding an estimated 1,680 CPU-hours of DFT.",
@@ -36,10 +36,10 @@
       "alt": "Ping landing page: Your network remembers. You just have to show up."
     },
     "one": "Relationship memory for iOS: it remembers who you met and nudges you to follow up.",
-    "why": "",
+    "why": "Most of my internships, projects and opportunities came from meeting someone and following up. Most people never follow up, because keeping track of everyone is tiring.",
     "how": "You capture a contact by voice or text and AI pulls out the name, company and notes. It nudges you when to reach out and drafts a follow-up in your own style, which you edit and send yourself.",
     "stack": "SwiftUI · Supabase · pgvector · Gemini embeddings",
-    "results": "1st place at Hack with Claude, out of 200+ builders. Now in early access with a waitlist.",
+    "results": "1st place at Hack with Claude, out of 200+ builders. On TestFlight with 25 beta users, 50+ on the waitlist and 2,000+ contacts imported.",
     "links": [
       [
         "Landing page",
@@ -84,9 +84,8 @@
     "hackathon": true,
     "media": {
       "kind": "image",
-      "src": "media/assistify.jpg",
-      "alt": "Assistify home screen",
-      "contain": true
+      "src": "media/assistify-slide.jpg",
+      "alt": "Assistify home screen beside its results: 92% task completion in beta, 2nd place at the Baidu ERNIE hackathon"
     },
     "one": "A voice and visual guide that helps older people use smartphone apps safely and on their own.",
     "why": "Phones assume a familiarity many older people do not have, and dense, confusing interfaces lock them out.",
@@ -110,9 +109,9 @@
     "label": "Cal Hacks",
     "hackathon": true,
     "media": {
-      "kind": "stat",
-      "big": "5",
-      "small": "Claude agents draft each report"
+      "kind": "image",
+      "src": "media/cortex.jpg",
+      "alt": "Cortex report editor: a drafted neuropsychological evaluation with three items flagged for review"
     },
     "one": "A documentation copilot that turns a neuropsychology visit into a structured report.",
     "why": "Most neuropsychologists spend at least three hours writing each report, and some spend up to twenty.",
@@ -132,11 +131,12 @@
     "label": "macOS app",
     "hackathon": false,
     "media": {
-      "kind": "log",
-      "text": "[x] ship the new site\n[x] record Cairn demo\n[ ] reply to recruiter\n[ ] gym at 6\n\n4 items, 2 done"
+      "kind": "image",
+      "src": "media/tododachi-slide.jpg",
+      "alt": "Tododachi's task panel with categories, due dates and subtasks"
     },
     "one": "A native to-do app for the Mac.",
-    "why": "",
+    "why": "I wanted a to-do system shaped around how I work, synced with the Apple Reminders already on my phone. So I built one, and a few friends and family use it now too.",
     "how": "A corner icon opens a task panel with cards, categories, and Today, Focus and Overdue views. It works with Apple Reminders.",
     "stack": "Swift · AppKit · HTML panel",
     "results": "Six public releases so far, notarized for macOS.",
