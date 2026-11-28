@@ -14,7 +14,7 @@
     "facts": [
       [
         "10 min → 90 s",
-        "per test run"
+        "per test run, about 6x faster"
       ],
       [
         "6,700+",
@@ -101,7 +101,7 @@
     ],
     "contribution": [
       "Designed a verification engine that finds policies agents lack, compiles executable contracts, and injects fixes to reduce misalignment.",
-      "Built counterexample search over isolated Postgres sandboxes, and an independent evaluator that tracks completed work, harmful writes and redundant review."
+      "Built counterexample search over isolated Postgres sandboxes that produces ledger states an agent cannot tell apart, exposing hallucination. An independent evaluator scores completed work, harmful writes and redundant review."
     ],
     "stack": "Python · Postgres · DuckDB · Docker",
     "links": []

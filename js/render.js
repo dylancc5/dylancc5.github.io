@@ -16,10 +16,12 @@ export async function loadData() {
 export function setMedia(mb, m, still) {
   mb.className = 'mbody' + (m && m.contain ? ' contain' : '');
   mb.style.clipPath = ''; mb.textContent = '';
+  mb.parentElement.classList.toggle('fit', !!m && m.kind === 'log');   // a log frame is as tall as its text
   if (!m) { mb.appendChild(h('div', 'phx', 'visual to come')); return; }
   if (m.kind === 'image') { const i = h('img'); i.src = m.src; i.alt = m.alt || ''; i.decoding = 'async'; mb.appendChild(i); }
   else if (m.kind === 'video') { const v = h('video'); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; if (m.poster) v.poster = m.poster; if (still) v.controls = true; v.setAttribute('aria-label', m.alt || 'Demo video'); mb.appendChild(v); }
   else if (m.kind === 'wire') { const c = h('canvas', 'wire'); c.setAttribute('aria-label', 'Animated wireframe of a basketball shot being tracked'); c.setAttribute('role', 'img'); mb.appendChild(c); }
+  else if (m.kind === 'stat') { const s = h('div', 'stat'); s.append(h('b', '', m.big), h('span', '', m.small)); mb.appendChild(s); }
   else if (m.kind === 'log') { const p = h('pre', 'log'); p._t = m.text; p.textContent = m.text; mb.appendChild(p); }
 }
 
@@ -38,13 +40,15 @@ export function renderStatic(D, still) {
   });
 
   const tiles = $('#p-projects .tiles');
-  D.projects.forEach(p => {
-    const b = h('button', 'tile'); b.type = 'button'; b.dataset.slug = p.slug;
+  D.projects.forEach((p, n) => {
+    const b = h('button', n ? 'tile' : 'tile top1'); b.type = 'button'; b.dataset.slug = p.slug;   // the first project is the feature
     const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still);
     const lbl = h('p', 'lbl', p.label); lbl.dataset.b = 'pop';
     const name = h('h3', '', p.name); name.dataset.b = 'type';
     const one = h('p', 'td', p.one); one.dataset.b = 'type';
-    b.append(media, lbl, name, one); tiles.appendChild(b);
+    const tx = h('div', 'tx'); tx.append(lbl, name, one);
+    if (!n) { const res = h('p', 'tr', p.results); res.dataset.b = 'type'; tx.appendChild(res); }
+    b.append(media, tx); tiles.appendChild(b);
   });
 
   const courses = $('.courses');
@@ -69,7 +73,10 @@ export function renderStatic(D, still) {
 export function fillWork(D, key, still) {
   const d = D.work.find(w => w.key === key) || D.work[0];
   $$('#p-work .rows .row').forEach(r => r.setAttribute('aria-pressed', r.dataset.k === d.key));
-  setMedia($('#p-work .feat .mbody'), d.media, still);
+  const feat = $('#p-work .feat');
+  // a role with no visual drops the frame and sets its text large across the full width
+  feat.classList.toggle('nomedia', !d.media); $('.media', feat).hidden = !d.media; $('.facts', feat).hidden = !d.facts.length;
+  setMedia($('.mbody', feat), d.media, still);
   $('.kick')._t = d.kick; $('#p-work .ftitle')._t = d.title; $('#p-work .feat .fdesc')._t = d.desc;
   $$('#p-work .feat .facts > div').forEach((f, i) => { const v = d.facts[i]; f.hidden = !v; if (v) { f.firstElementChild.textContent = v[0]; f.lastElementChild.textContent = v[1]; } });
   $('.dp1')._t = d.contribution[0] || ''; $('.dp2')._t = d.contribution[1] || ''; $('.dp2').hidden = !d.contribution[1];
