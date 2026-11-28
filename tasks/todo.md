@@ -45,3 +45,12 @@ Not done / known gaps:
 - Not tested in Safari or on a real phone.
 - The Actions workflow has not run (it only runs from `main`).
 - Content still missing: see the list above.
+
+# Polish pass (2026-11-26 onward)
+Each round: build in staging, show in the artifact, commit after Dylan approves.
+- [x] Before screenshots at 1440 and 390; guideline audit; design critique; plan approved
+- [x] Round 1: colour mix, type and spacing scales, hover rules (committed)
+- [ ] Round 2: Work panel, Projects grid, real visuals for Cortex and Ping, copy pass
+- [ ] Round 3: signature moments
+- [ ] Round 4: guideline fixes
+- [ ] Verify: re-audit, after screenshots, keyboard and console checks, Lighthouse, repo verify skill

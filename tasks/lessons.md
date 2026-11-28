@@ -7,3 +7,4 @@
 - **The Playwright browser is shared with subagents.** Do not navigate or close it while a browser-using subagent is running.
 - **Project visuals must never be simple line drawings** (Dylan: "cheap and tacky"). Use real screenshots, video, live demos or 3D wireframes.
 - **Animated pages need a completion check, not a timed screenshot.** Count unbuilt `[data-b]` elements after waiting on animation frames; wall-clock waits mislead when the headless window is throttled.
+- **Take the narrowest reading of a colour or style request, and say which reading you took before building.** "Another accent instead of cyan" meant the hover colour only; swapping cyan site-wide cost a round. When scope is unclear, change the one thing under discussion.
