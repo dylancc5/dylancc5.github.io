@@ -2,7 +2,7 @@
   {
     "slug": "athanor",
     "name": "ATHANOR",
-    "label": "Hackathon · live demo",
+    "label": "2nd place · Open Project hackathon",
     "hackathon": true,
     "media": {
       "kind": "image",
@@ -13,7 +13,7 @@
     "why": "",
     "how": "Five Claude agents (Strategist, Generator, Skeptic, Analyst, Controller) run multi-round campaigns. They write each hypothesis with its falsification test in advance, physics engines score the candidates, and the analyst judges every result against that test.",
     "stack": "Python · FastAPI · Next.js · Three.js · Claude · MACE · Open Catalyst · GFN2-xTB",
-    "results": "In the replayed campaign it screened 4 solid electrolyte candidates and refuted its own hypothesis in 12 min 26 s on one machine, avoiding an estimated 1,680 CPU-hours of DFT.",
+    "results": "2nd place at the Open Project hackathon. In the replayed campaign it screened 4 solid electrolyte candidates and refuted its own hypothesis in 12 min 26 s on one machine, avoiding an estimated 1,680 CPU-hours of DFT.",
     "links": [
       [
         "GitHub",
@@ -22,6 +22,32 @@
       [
         "Live demo",
         "https://athanor-dylancc5-7738.vercel.app/"
+      ]
+    ]
+  },
+  {
+    "slug": "ping",
+    "name": "Ping",
+    "label": "1st place · Hack with Claude",
+    "hackathon": true,
+    "media": {
+      "kind": "image",
+      "src": "media/ping.jpg",
+      "alt": "Ping landing page: Your network remembers. You just have to show up."
+    },
+    "one": "Relationship memory for iOS: it remembers who you met and nudges you to follow up.",
+    "why": "",
+    "how": "You capture a contact by voice or text and AI pulls out the name, company and notes. It nudges you when to reach out and drafts a follow-up in your own style, which you edit and send yourself.",
+    "stack": "SwiftUI · Supabase · pgvector · Gemini embeddings",
+    "results": "1st place at Hack with Claude, out of 200+ builders. Now in early access with a waitlist.",
+    "links": [
+      [
+        "Landing page",
+        "https://dylancc5.github.io/ping-landing/"
+      ],
+      [
+        "Landing page repo",
+        "https://github.com/dylancc5/ping-landing"
       ]
     ]
   },
@@ -83,7 +109,11 @@
     "name": "Cortex",
     "label": "Cal Hacks",
     "hackathon": true,
-    "media": null,
+    "media": {
+      "kind": "stat",
+      "big": "5",
+      "small": "Claude agents draft each report"
+    },
     "one": "A documentation copilot that turns a neuropsychology visit into a structured report.",
     "why": "Most neuropsychologists spend at least three hours writing each report, and some spend up to twenty.",
     "how": "Visit audio is transcribed with Deepgram. Five Claude agents combine the transcript, test scores and patient history, draft the report sections and flag what they are unsure of. Drafts are finalised in the app.",
@@ -114,24 +144,6 @@
       [
         "GitHub",
         "https://github.com/dylancc5/tododachi"
-      ]
-    ]
-  },
-  {
-    "slug": "ping",
-    "name": "Ping",
-    "label": "iOS app · hackathon winner",
-    "hackathon": true,
-    "media": null,
-    "one": "Relationship memory for iOS: it remembers who you met and nudges you to follow up.",
-    "why": "",
-    "how": "You capture a contact by voice or text and AI pulls out the name, company and notes. It nudges you when to reach out and drafts a follow-up in your own style, which you edit and send yourself.",
-    "stack": "SwiftUI · Supabase · pgvector · Gemini embeddings",
-    "results": "1st place at Hack with Claude, out of 200+ builders. Now in early access with a waitlist.",
-    "links": [
-      [
-        "Landing page repo",
-        "https://github.com/dylancc5/ping-landing"
       ]
     ]
   }
