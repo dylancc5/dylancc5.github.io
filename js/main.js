@@ -1,7 +1,7 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
 // a project pop-up is #projects/<slug>.
 import * as E from './engine.js';
-import { COLS, setAccent, drawWire, drawEq, drawGrid, drawHours } from './draw.js';
+import { COLS, setAccent, drawWire, drawCloud, drawFlow, drawBars, drawEq, drawGrid, drawHours } from './draw.js';
 import { loadData, renderStatic, fillWork, fillTracks, fillModal } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
@@ -83,6 +83,9 @@ window.addEventListener('hashchange', route);
 const onScreen = cv => { if (!cv.offsetParent) return false; const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 function drawPageCanvases(t) {
   $$('canvas.wire').forEach(cv => { if (onScreen(cv)) drawWire(cv, t); });
+  $$('canvas.cloud').forEach(cv => { if (onScreen(cv)) drawCloud(cv, t, D.andromeda); });
+  $$('canvas.flow').forEach(cv => { if (onScreen(cv)) drawFlow(cv, t); });
+  $$('canvas.bars').forEach(cv => { if (onScreen(cv)) drawBars(cv, cv._m); });
   if (tab === 4) $$('canvas.eq').forEach(cv => { if (onScreen(cv)) drawEq(cv, t); });
   if (tab === 3) {
     const a = $('.ccg'), b = $('.ghc'), c = $('.hrs');

@@ -128,6 +128,113 @@ export function drawWire(cv, t) {
   if (u > 0.8) { c.font = '700 13px "Space Grotesk", sans-serif'; c.textBaseline = 'top'; c.fillText('made', rp[0] - 26, rp[1] + 20); }
 }
 
+// A result as horizontal bars on one scale. m = { title, min, max, rows: [[label, value, 'hi' | 'lo' | '']], note }.
+// 'hi' rows take the accent, 'lo' rows are the ones that added nothing, the rest are neutral.
+export function drawBars(cv, m) {
+  const g = sizeCanvas(cv); if (!g || !m) return;
+  const [c, w, h] = g, small = w < 300, pad = small ? 10 : 14, top = small ? 26 : 32, foot = small ? 20 : 26;
+  const lw = small ? 118 : 146, vw = 40, x0 = pad + lw, x1 = w - pad - vw, rh = (h - top - foot) / m.rows.length, fs = small ? 9 : 10;
+  const X = v => x0 + (x1 - x0) * clamp((v - m.min) / (m.max - m.min));
+  c.font = fs + 'px ' + MONO; c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = 'rgb(154,151,147)'; c.fillText(m.title, pad, small ? 8 : 11);
+  // the scale: a faint rule at each tick
+  c.strokeStyle = 'rgb(42,44,49)'; c.lineWidth = 1; c.textAlign = 'center'; c.textBaseline = 'bottom';
+  for (const tk of m.ticks) { const x = Math.round(X(tk)) + 0.5; c.beginPath(); c.moveTo(x, top); c.lineTo(x, h - foot + 2); c.stroke(); c.fillStyle = 'rgb(90,92,98)'; c.fillText(tk.toFixed(1), x, h - (small ? 4 : 8)); }
+  c.textBaseline = 'middle';
+  m.rows.forEach(([label, v, kind], i) => {
+    const y = top + i * rh + rh / 2, bh = Math.min(12, rh * 0.5), col = kind === 'hi' ? ACC : kind === 'lo' ? 'rgb(90,92,98)' : 'rgb(154,151,147)';
+    c.textAlign = 'left'; c.fillStyle = kind === 'hi' ? 'rgb(243,241,238)' : 'rgb(154,151,147)'; c.fillText(label, pad, y);
+    c.fillStyle = col; c.globalAlpha = kind === 'hi' ? 1 : 0.7; c.shadowColor = ACC; c.shadowBlur = kind === 'hi' ? 8 : 0;
+    c.fillRect(x0, y - bh / 2, Math.max(2, X(v) - x0), bh); c.shadowBlur = 0; c.globalAlpha = 1;
+    c.fillStyle = kind === 'hi' ? ACC : 'rgb(154,151,147)'; c.fillText(v.toFixed(3), X(v) + 6, y);
+  });
+  if (!small && m.note) { c.textAlign = 'right'; c.textBaseline = 'top'; c.fillStyle = 'rgb(90,92,98)'; c.fillText(m.note, w - pad, 11); }
+}
+
+// AWS: one QA run travelling through the agent's stages. Three across, then back along the second row.
+const FLOW = [['Test', 'plain words'], ['Planner', '4 steps'], ['Runner', 'AgentCore'], ['Live call', 'WebRTC x2'], ['Verdict', 'from stats'], ['Report', 'PASS']];
+const FLOW_AT = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]];
+export function drawFlow(cv, t) {
+  const g = sizeCanvas(cv); if (!g) return;
+  const [c, w, h] = g, small = w < 300;
+  const pad = small ? 10 : 14, top = small ? 28 : 34, gx = small ? 12 : 18, gy = small ? 16 : 22, foot = small ? 20 : 24;
+  const bw = (w - pad * 2 - gx * 2) / 3, bh = (h - top - foot - gy) / 2;
+  const ctr = FLOW_AT.map(([i, j]) => [pad + bw / 2 + i * (bw + gx), top + bh / 2 + j * (bh + gy)]);
+  // where the run is: 5.2 s to cross, then it rests finished for 1.8 s. With motion off it is shown finished.
+  const u = t ? clamp((t % 7) / 5.2) : 1, at = u * 5;
+  const pos = v => { const k = Math.min(4, Math.floor(v)), f = v - k; return [lerp(ctr[k][0], ctr[k + 1][0], f), lerp(ctr[k][1], ctr[k + 1][1], f)]; };
+  c.lineWidth = 1; c.strokeStyle = 'rgb(42,44,49)'; c.beginPath(); ctr.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+  c.strokeStyle = ACC; c.globalAlpha = 0.7; c.beginPath(); c.moveTo(ctr[0][0], ctr[0][1]);
+  for (let k = 1; k <= Math.floor(at); k++) c.lineTo(ctr[k][0], ctr[k][1]);
+  if (at < 5) { const p = pos(at); c.lineTo(p[0], p[1]); }
+  c.stroke(); c.globalAlpha = 1;
+  if (u < 1) { const pts = []; for (let k = 9; k >= 0; k--) { const v = at - k * 0.035; if (v >= 0) pts.push(pos(v)); } trail(c, pts, CYAN, 2); }
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  FLOW.forEach(([name, sub], i) => {
+    const lit = at >= i - 0.02, x = ctr[i][0] - bw / 2, y = ctr[i][1] - bh / 2, done = i === 5 && lit;
+    c.fillStyle = 'rgb(10,12,15)'; c.fillRect(x, y, bw, bh);
+    c.strokeStyle = lit ? ACC : 'rgb(42,44,49)'; c.shadowColor = ACC; c.shadowBlur = lit ? 10 : 0; c.strokeRect(x + 0.5, y + 0.5, bw - 1, bh - 1); c.shadowBlur = 0;
+    c.font = `500 ${small ? 11 : 13}px "Space Grotesk", sans-serif`; c.fillStyle = lit ? 'rgb(243,241,238)' : 'rgb(154,151,147)'; c.fillText(name, ctr[i][0], ctr[i][1] - (small ? 7 : 9));
+    c.font = `${small ? 9 : 10}px ${MONO}`; c.fillStyle = done ? CYAN : lit ? ACC : 'rgb(90,92,98)'; c.fillText(lit ? sub : '...', ctr[i][0], ctr[i][1] + (small ? 8 : 10));
+  });
+  c.font = `${small ? 9 : 10}px ${MONO}`; c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = 'rgb(154,151,147)';
+  c.fillText(small ? '$ qa run "a call connects"' : '$ qa run "a call connects and audio flows both ways"', pad, small ? 9 : 12);
+  c.textBaseline = 'bottom'; c.fillText(Math.round(u * 90) + ' s', pad, h - (small ? 5 : 7));
+  c.textAlign = 'right'; c.fillStyle = u >= 1 ? CYAN : 'rgb(90,92,98)'; c.fillText(u >= 1 ? 'verdict from WebRTC stats, no LLM judge' : 'running', w - pad, h - (small ? 5 : 7));
+}
+
+// NASA: failed supercomputer jobs as a turning 3D point cloud, one colour per failure cluster along the agents' gradient.
+// Cheap to draw: each cluster's glowing dot is painted once to a small sprite and stamped per point (no per-point
+// shadow blur), the canvas is kept at 1x, and the scene is redrawn about 24 times a second.
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const along = f => { const p = clamp(f) * (COLS.length - 1), i = Math.min(COLS.length - 2, Math.floor(p)), a = hex(COLS[i]), b = hex(COLS[i + 1]); return a.map((v, k) => Math.round(lerp(v, b[k], p - i))).join(','); };
+const SPR = 32;
+function sprite(rgb) {
+  const s = document.createElement('canvas'); s.width = s.height = SPR;
+  const x = s.getContext('2d'), g = x.createRadialGradient(SPR / 2, SPR / 2, 0, SPR / 2, SPR / 2, SPR / 2);
+  g.addColorStop(0, 'rgba(' + rgb + ',1)'); g.addColorStop(0.2, 'rgba(' + rgb + ',0.95)'); g.addColorStop(0.36, 'rgba(' + rgb + ',0.28)'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  x.fillStyle = g; x.fillRect(0, 0, SPR, SPR);
+  return s;
+}
+export function drawCloud(cv, t, d) {
+  if (!d) return;
+  const now = performance.now();
+  if (cv._at && t && now - cv._at < 40) return;   // about 24 frames a second is plenty for a slow turn
+  cv._at = now;
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+  const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h);
+  if (!d.spr) { d.spr = Array.from({ length: d.clusters }, (_, i) => sprite(along(i / (d.clusters - 1)))); d.noise = sprite('154,151,147'); }
+  const a = 0.7 + t * 0.32, b = 0.36, S = Math.min(w * 0.26, h * 0.5), cx = w / 2, cy = h * 0.53;
+  const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+  const P = (x, y, z) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb, k = 4.2 / (4.2 + z2); return [cx + x1 * S * 1.35 * k, cy + y1 * S * 0.9 * k, z2, k]; };
+  const line = (p, q) => { const A = P(...p), B = P(...q); c.moveTo(A[0], A[1]); c.lineTo(B[0], B[1]); };
+  // the floor grid, then the frame of the space: one path each
+  c.strokeStyle = ACC; c.lineWidth = 1;
+  c.globalAlpha = 0.13; c.beginPath();
+  for (let i = 0; i <= 8; i++) { const u = -1 + i / 4; line([u, 1, -1], [u, 1, 1]); line([-1, 1, u], [1, 1, u]); }
+  c.stroke();
+  c.globalAlpha = 0.22; c.beginPath();
+  for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) line([x, -1, z], [x, 1, z]);
+  line([-1, -1, -1], [1, -1, -1]); line([1, -1, -1], [1, -1, 1]); line([1, -1, 1], [-1, -1, 1]); line([-1, -1, 1], [-1, -1, -1]);
+  c.stroke();
+  // every point drops a faint line to the floor so depth reads: all of them in one path
+  const pts = d.points.map(p => { const q = P(p[0], -p[2] * 0.9, p[1]), f = P(p[0], 1, p[1]); return [q[0], q[1], q[2], q[3], p[3], f[0], f[1]]; }).sort((m, n) => n[2] - m[2]);
+  c.globalAlpha = 0.07; c.beginPath();
+  for (const q of pts) { c.moveTo(q[0], q[1]); c.lineTo(q[5], q[6]); }
+  c.stroke();
+  // the points themselves, far ones first
+  const r0 = Math.max(1.6, w / 300) * 5;
+  for (const q of pts) {
+    const near = clamp(0.5 - q[2] * 0.42), r = r0 * q[3] * (q[4] < 0 ? 0.6 : 1);
+    c.globalAlpha = q[4] < 0 ? 0.35 : 0.5 + 0.5 * near;
+    c.drawImage(q[4] < 0 ? d.noise : d.spr[q[4]], q[0] - r, q[1] - r, r * 2, r * 2);
+  }
+  c.globalAlpha = 1;
+  if (w < 260) return;
+  c.font = '10px ' + MONO; c.fillStyle = 'rgb(154,151,147)'; c.textBaseline = 'top'; c.textAlign = 'left';
+  c.fillText(d.points.length + ' failed jobs · ' + d.clusters + ' clusters · t-SNE of log embeddings', 12, 11);
+}
+
 // Music: an equaliser. Decorative; it does not read real audio.
 export function drawEq(cv, t) {
   const g = sizeCanvas(cv); if (!g) return;
