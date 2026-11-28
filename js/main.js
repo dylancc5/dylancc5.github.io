@@ -1,7 +1,7 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
 // a project pop-up is #projects/<slug>.
 import * as E from './engine.js';
-import { COLS, drawWire, drawEq, drawGrid, drawHours } from './draw.js';
+import { COLS, setAccent, drawWire, drawEq, drawGrid, drawHours } from './draw.js';
 import { loadData, renderStatic, fillWork, fillTracks, fillModal } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
@@ -24,6 +24,7 @@ function parse() {
 function openTab(i) {
   tab = i; E.setHome(i); E.drop();
   tabs.forEach((t, j) => { if (j === i) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  root.style.setProperty('--accent', COLS[i]); setAccent(COLS[i]);
   root.classList.toggle('sub', i !== 0);
   pages.forEach((p, j) => { p.hidden = j !== i; });
   document.title = i === 0 ? 'Dylan Chen' : `${TITLES[i]} · Dylan Chen`;

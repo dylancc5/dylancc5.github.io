@@ -1,6 +1,6 @@
 // The agents: six dots that build the page. Each tab is one agent's home; the agent for the
 // current tab waits in its dock ring and the other five share the work evenly.
-import { GOLD, CYAN, COLS, TAU, clamp, ease, lerp, trail, drawMark, markPoints, markEdge, MARK_EDGES } from './draw.js';
+import { ACC, CYAN, COLS, TAU, clamp, ease, lerp, trail, drawMark, markPoints, markEdge, MARK_EDGES } from './draw.js';
 
 const PI = Math.PI;
 const SPEED = 2.3;          // how fast tasks run
@@ -71,7 +71,7 @@ const T = {
   line(el, dur = 0.26) {
     return {
       dur, pos(p) { const r = rect(el); return [r.x + r.w * p, r.y]; }, end() { el.classList.add('ruled'); },
-      mark(c, p) { const r = rect(el); c.strokeStyle = GOLD; c.lineWidth = 1; c.beginPath(); c.moveTo(r.x, r.y + 0.5); c.lineTo(r.x + r.w * p, r.y + 0.5); c.stroke(); },
+      mark(c, p) { const r = rect(el); c.strokeStyle = ACC; c.lineWidth = 1; c.beginPath(); c.moveTo(r.x, r.y + 0.5); c.lineTo(r.x + r.w * p, r.y + 0.5); c.stroke(); },
     };
   },
   // pull a layout guide across the viewport; guides fade once the build is done

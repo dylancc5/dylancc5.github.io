@@ -2,7 +2,11 @@
 
 export const GOLD = '#ffab2e';
 export const CYAN = '#22e0ff';
-export const COLS = ['#ffab2e', '#ff7b1c', '#ffd66b', '#ff5a3c', '#ffe6b8', CYAN];
+// The six agents, one per tab, sampled along one gradient from gold to cyan.
+export const COLS = ['#ffab2e', '#ff8456', '#ff5f7a', '#d96fc0', '#b87bff', CYAN];
+// The open tab's colour: numbers, frames and the small canvases take it.
+export let ACC = GOLD;
+export const setAccent = c => { ACC = c; };
 export const TAU = Math.PI * 2;
 const PI = Math.PI;
 const MONO = '"JetBrains Mono", ui-monospace, monospace';
@@ -104,18 +108,18 @@ export function drawWire(cv, t) {
   const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
   const P = (x, y, z) => { const x1 = x * ca + z * sa, z1 = -x * sa + z * ca, y1 = y * cb - z1 * sb, z2 = y * sb + z1 * cb, k = 4 / (4 + z2); return [cx + x1 * S * k, cy + y1 * S * k]; };
   const path = (pts, close) => { c.beginPath(); pts.forEach((p, i) => { const q = P(...p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); if (close) c.closePath(); c.stroke(); };
-  c.strokeStyle = GOLD; c.lineWidth = 1; c.globalAlpha = 0.3;
+  c.strokeStyle = ACC; c.lineWidth = 1; c.globalAlpha = 0.3;
   for (let i = 0; i <= 8; i++) { const x = -1.4 + i * 0.35; path([[x, 0.55, -0.8], [x, 0.55, 0.8]]); }
   for (let j = 0; j <= 4; j++) { const z = -0.8 + j * 0.4; path([[-1.4, 0.55, z], [1.4, 0.55, z]]); }
   c.globalAlpha = 0.45; path([[1.2, -0.2, 0], [1.2, 0.55, 0]]);
-  c.globalAlpha = 1; c.lineWidth = 1.4; c.shadowColor = GOLD; c.shadowBlur = 8;
+  c.globalAlpha = 1; c.lineWidth = 1.4; c.shadowColor = ACC; c.shadowBlur = 8;
   path([[1.2, -0.58, -0.24], [1.2, -0.58, 0.24], [1.2, -0.2, 0.24], [1.2, -0.2, -0.24]], true);
   path(Array.from({ length: 21 }, (_, i) => [1.05 + 0.13 * Math.cos(i / 20 * TAU), -0.25, 0.13 * Math.sin(i / 20 * TAU)]));
   c.shadowBlur = 0;
   const ball = u => { const f = Math.min(1, u / 0.8); return u <= 0.8 ? [-1.05 + 2.1 * f, 0.25 - 0.5 * f - 1.5 * f * (1 - f), 0] : [1.05, -0.25 + (u - 0.8) / 0.2 * 0.6, 0]; };
   const u = (t / 2.6) % 1, pts = [];
   for (let k = 14; k >= 0; k--) { const uu = u - k * 0.012; if (uu >= 0) pts.push(P(...ball(uu))); }
-  trail(c, pts, GOLD, Math.max(1.2, S * 0.022));
+  trail(c, pts, ACC, Math.max(1.2, S * 0.022));
   if (w < 220) return;
   const bp = P(...ball(u)), rp = P(1.05, -0.25, 0);
   c.strokeStyle = CYAN; c.fillStyle = CYAN; c.lineWidth = 1; c.font = `9px ${MONO}`; c.textBaseline = 'bottom'; c.textAlign = 'left';
@@ -130,7 +134,7 @@ export function drawEq(cv, t) {
   const [c, w, h] = g, n = Math.max(10, Math.round(w / 16)), bw = w / n;
   for (let i = 0; i < n; i++) {
     const v = 0.18 + 0.7 * Math.abs(Math.sin(t * (1.3 + (i % 5) * 0.35) + i * 1.9)) * (0.55 + 0.45 * Math.sin(i * 0.7 + t * 0.4) ** 2);
-    const col = i === Math.floor(n * 0.62) ? CYAN : GOLD;
+    const col = i === Math.floor(n * 0.62) ? CYAN : ACC;
     c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 8;
     c.fillRect(i * bw + bw * 0.3, h * (0.5 - v * 0.42), Math.max(1.5, bw * 0.16), h * v * 0.84);
   }
@@ -145,9 +149,9 @@ export function drawGrid(cv, weeks, cap) {
   const g = sizeCanvas(cv); if (!g) return;
   const [c] = g;
   weeks.forEach((wk, x) => wk.forEach((n, y) => {
-    c.fillStyle = n ? GOLD : 'rgb(243,241,238)';
+    c.fillStyle = n ? ACC : 'rgb(243,241,238)';
     c.globalAlpha = n ? 0.28 + 0.72 * Math.min(1, n / cap) : 0.06;
-    c.shadowColor = GOLD; c.shadowBlur = n >= cap * 0.75 ? 8 : 0;
+    c.shadowColor = ACC; c.shadowBlur = n >= cap * 0.75 ? 8 : 0;
     c.fillRect(x * cell + 1, y * cell + 1, Math.max(1, cell - 2.5), Math.max(1, cell - 2.5));
   }));
   c.globalAlpha = 1; c.shadowBlur = 0;
@@ -158,7 +162,7 @@ export function drawHours(cv, hours) {
   const g = sizeCanvas(cv); if (!g) return;
   const [c, w, h] = g, top = Math.max(...hours, 1), bw = w / 24, base = h - 16, peak = hours.indexOf(top);
   hours.forEach((n, i) => {
-    const col = i === peak ? CYAN : GOLD, bh = (base - 4) * n / top;
+    const col = i === peak ? CYAN : ACC, bh = (base - 4) * n / top;
     c.fillStyle = col; c.shadowColor = col; c.shadowBlur = i === peak ? 10 : 4; c.globalAlpha = 0.35 + 0.65 * n / top;
     c.fillRect(i * bw + bw * 0.22, base - bh, bw * 0.56, Math.max(1, bh));
   });
