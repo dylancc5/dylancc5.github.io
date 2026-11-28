@@ -5,43 +5,9 @@
     "role": "SDE intern",
     "year": "2026",
     "media": {
-      "kind": "flow",
-      "cols": 3,
-      "alt": "One QA run moving through six stages: a test in plain words, the planner, the runner on Bedrock AgentCore, a live WebRTC call, a verdict from WebRTC stats, and the report",
-      "cmd": "$ qa run \"a call connects and audio flows both ways\"",
-      "cmdShort": "$ qa run \"a call connects\"",
-      "nodes": [
-        [
-          "Test",
-          "plain words"
-        ],
-        [
-          "Planner",
-          "4 steps"
-        ],
-        [
-          "Runner",
-          "AgentCore"
-        ],
-        [
-          "Live call",
-          "WebRTC x2"
-        ],
-        [
-          "Verdict",
-          "from stats"
-        ],
-        [
-          "Report",
-          "PASS"
-        ]
-      ],
-      "timer": [
-        90,
-        "s"
-      ],
-      "done": "verdict from WebRTC stats, no LLM judge",
-      "doneShort": "verdict from WebRTC stats"
+      "kind": "image",
+      "src": "media/aws-slide.jpg",
+      "alt": "Type the test. An agent makes the call. Two browser windows on a live call with audio flowing both ways, a PASS verdict computed from packets and jitter, and the numbers: about 90 seconds a run, 6,700+ runs a year, about half a cent per run"
     },
     "kick": "Amazon AWS · SDE intern",
     "title": "A QA agent that runs the tests",
@@ -293,7 +259,11 @@
     "name": "Momentous Health",
     "role": "Agentic AI developer",
     "year": "2025",
-    "media": null,
+    "media": {
+      "kind": "image",
+      "src": "media/momentous-slide.jpg",
+      "alt": "Seven agents draft the report. An eighth grades it. A report page with seven sections, each signed by the agent that wrote it, a critic checklist of four criteria, and a case-memory folder"
+    },
     "kick": "Momentous Health · Agentic AI developer",
     "title": "Agents that draft clinical reports",
     "desc": "A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports. Seven agents write the sections, a critic scores them, and confident reports are kept as precedent.",
