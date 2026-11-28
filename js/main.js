@@ -84,7 +84,7 @@ const onScreen = cv => { if (!cv.offsetParent) return false; const r = cv.getBou
 function drawPageCanvases(t) {
   $$('canvas.wire').forEach(cv => { if (onScreen(cv)) drawWire(cv, t); });
   $$('canvas.cloud').forEach(cv => { if (onScreen(cv)) drawCloud(cv, t, D.andromeda); });
-  $$('canvas.flow').forEach(cv => { if (onScreen(cv)) drawFlow(cv, t); });
+  $$('canvas.flow').forEach(cv => { if (onScreen(cv)) drawFlow(cv, t, cv._m); });
   $$('canvas.bars').forEach(cv => { if (onScreen(cv)) drawBars(cv, cv._m); });
   if (tab === 4) $$('canvas.eq').forEach(cv => { if (onScreen(cv)) drawEq(cv, t); });
   if (tab === 3) {

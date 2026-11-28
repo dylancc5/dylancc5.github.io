@@ -6,7 +6,42 @@
     "year": "2026",
     "media": {
       "kind": "flow",
-      "alt": "One QA run moving through six stages: a test in plain words, the planner, the runner on Bedrock AgentCore, a live WebRTC call, a verdict from WebRTC stats, and the report"
+      "cols": 3,
+      "alt": "One QA run moving through six stages: a test in plain words, the planner, the runner on Bedrock AgentCore, a live WebRTC call, a verdict from WebRTC stats, and the report",
+      "cmd": "$ qa run \"a call connects and audio flows both ways\"",
+      "cmdShort": "$ qa run \"a call connects\"",
+      "nodes": [
+        [
+          "Test",
+          "plain words"
+        ],
+        [
+          "Planner",
+          "4 steps"
+        ],
+        [
+          "Runner",
+          "AgentCore"
+        ],
+        [
+          "Live call",
+          "WebRTC x2"
+        ],
+        [
+          "Verdict",
+          "from stats"
+        ],
+        [
+          "Report",
+          "PASS"
+        ]
+      ],
+      "timer": [
+        90,
+        "s"
+      ],
+      "done": "verdict from WebRTC stats, no LLM judge",
+      "doneShort": "verdict from WebRTC stats"
     },
     "kick": "Amazon AWS · SDE intern",
     "title": "A QA agent that runs the tests",
@@ -114,7 +149,11 @@
     "name": "LG NOVA",
     "role": "Software engineer, contract",
     "year": "2026",
-    "media": null,
+    "media": {
+      "kind": "image",
+      "src": "media/atlas-slide.jpg",
+      "alt": "Atlas for LG NOVA: the project board by stage and vertical, and the approval-request drafting tool with its checklist"
+    },
     "kick": "LG NOVA · Software engineer, contract",
     "title": "One searchable workspace for project knowledge",
     "desc": "An internal knowledge and project intelligence platform that brings scattered project data, documents and updates into one searchable workspace.",
@@ -134,7 +173,7 @@
     "media": {
       "kind": "bars",
       "title": "Retinopathy: cross-validated AUC",
-      "alt": "Bar chart of cross-validated AUC for predicting diabetic retinopathy. Baseline 0.522; adding disease duration and treatment 0.723; adding HbA1c 0.724; adding glucose-monitor data 0.723; both 0.726; adding comorbidities 0.748.",
+      "alt": "Bar chart of cross-validated AUC for predicting diabetic retinopathy. Age and study site alone 0.522; adding disease duration and treatment 0.723; adding HbA1c 0.724; adding glucose-monitor data 0.723; both 0.726; adding comorbidities 0.748.",
       "min": 0.5,
       "max": 0.8,
       "ticks": [
@@ -145,7 +184,7 @@
       ],
       "rows": [
         [
-          "baseline",
+          "age, study site",
           0.522,
           ""
         ],
@@ -257,22 +296,26 @@
     "media": null,
     "kick": "Momentous Health · Agentic AI developer",
     "title": "Agents that draft clinical reports",
-    "desc": "A CrewAI and CAMEL-AI pipeline that automates neuropsychology report writing across interpretation and care planning.",
+    "desc": "A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports. Seven agents write the sections, a critic scores them, and confident reports are kept as precedent.",
     "facts": [
       [
-        "2 to 5",
-        "retrieval calls per section"
+        "7",
+        "agents in the report crew"
       ],
       [
-        "3 sources",
-        "DSM-5, ICD-10, PubMed"
+        "4",
+        "criteria the critic scores"
+      ],
+      [
+        "13",
+        "pipeline steps, intake to stored precedent"
       ]
     ],
     "contribution": [
-      "Grounded diagnostic reasoning in DSM-5, ICD-10 and PubMed through Qdrant retrieval.",
-      "Engineered a CriticAgent QA layer and a case memory that stores high-confidence reports as precedent."
+      "Built the report pipeline: seven agents from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.",
+      "Engineered the CriticAgent layer, which scores every section on accuracy, completeness, consistency and clarity, and a case memory that stores high-confidence reports as precedent."
     ],
-    "stack": "CrewAI · CAMEL-AI · Qdrant",
+    "stack": "CrewAI · CAMEL-AI · Qdrant · FastAPI",
     "links": [
       [
         "Momentous Health",

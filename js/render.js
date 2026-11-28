@@ -22,7 +22,7 @@ export function setMedia(mb, m, still) {
   else if (m.kind === 'video') { const v = h('video'); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; if (m.poster) v.poster = m.poster; if (still) v.controls = true; v.setAttribute('aria-label', m.alt || 'Demo video'); mb.appendChild(v); }
   else if (m.kind === 'wire') { const c = h('canvas', 'wire'); c.setAttribute('aria-label', 'Animated wireframe of a basketball shot being tracked'); c.setAttribute('role', 'img'); mb.appendChild(c); }
   else if (m.kind === 'bars') { const c = h('canvas', 'bars'); c._m = m; c.setAttribute('aria-label', m.alt || m.title); c.setAttribute('role', 'img'); mb.appendChild(c); }
-  else if (m.kind === 'flow') { const c = h('canvas', 'flow'); c.setAttribute('aria-label', m.alt || 'Diagram of a run'); c.setAttribute('role', 'img'); mb.appendChild(c); }
+  else if (m.kind === 'flow') { const c = h('canvas', 'flow'); c._m = m; c.setAttribute('aria-label', m.alt || 'Diagram of a run'); c.setAttribute('role', 'img'); mb.appendChild(c); }
   else if (m.kind === 'cloud') { const c = h('canvas', 'cloud'); c.setAttribute('aria-label', m.alt || 'Rotating 3D plot of clustered points'); c.setAttribute('role', 'img'); mb.appendChild(c); }
   else if (m.kind === 'stat') { const s = h('div', 'stat'); s.append(h('b', '', m.big), h('span', '', m.small)); mb.appendChild(s); }
   else if (m.kind === 'log') { const p = h('pre', 'log'); p._t = m.text; p.textContent = m.text; mb.appendChild(p); }

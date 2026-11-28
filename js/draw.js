@@ -150,36 +150,37 @@ export function drawBars(cv, m) {
   if (!small && m.note) { c.textAlign = 'right'; c.textBaseline = 'top'; c.fillStyle = 'rgb(90,92,98)'; c.fillText(m.note, w - pad, 11); }
 }
 
-// AWS: one QA run travelling through the agent's stages. Three across, then back along the second row.
-const FLOW = [['Test', 'plain words'], ['Planner', '4 steps'], ['Runner', 'AgentCore'], ['Live call', 'WebRTC x2'], ['Verdict', 'from stats'], ['Report', 'PASS']];
-const FLOW_AT = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1]];
-export function drawFlow(cv, t) {
-  const g = sizeCanvas(cv); if (!g) return;
-  const [c, w, h] = g, small = w < 300;
-  const pad = small ? 10 : 14, top = small ? 28 : 34, gx = small ? 12 : 18, gy = small ? 16 : 22, foot = small ? 20 : 24;
-  const bw = (w - pad * 2 - gx * 2) / 3, bh = (h - top - foot - gy) / 2;
-  const ctr = FLOW_AT.map(([i, j]) => [pad + bw / 2 + i * (bw + gx), top + bh / 2 + j * (bh + gy)]);
+// One run travelling through a pipeline's stages, laid out in rows that snake back and forth.
+// m = { cols, nodes: [[name, note]], cmd, cmdShort, done, timer: [seconds, unit] }.
+export function drawFlow(cv, t, m) {
+  const g = sizeCanvas(cv); if (!g || !m) return;
+  const [c, w, h] = g, small = w < 300, n = m.nodes.length, cols = m.cols, rows = Math.ceil(n / cols), tight = cols > 3;
+  const pad = small ? 10 : 14, top = small ? 28 : 34, gx = tight ? (small ? 8 : 12) : small ? 12 : 18, gy = small ? 16 : 22, foot = small ? 20 : 24;
+  const bw = (w - pad * 2 - gx * (cols - 1)) / cols, bh = (h - top - foot - gy * (rows - 1)) / rows;
+  const ctr = m.nodes.map((_, i) => { const r = Math.floor(i / cols), k = i % cols, col = r % 2 ? cols - 1 - k : k; return [pad + bw / 2 + col * (bw + gx), top + bh / 2 + r * (bh + gy)]; });
   // where the run is: 5.2 s to cross, then it rests finished for 1.8 s. With motion off it is shown finished.
-  const u = t ? clamp((t % 7) / 5.2) : 1, at = u * 5;
-  const pos = v => { const k = Math.min(4, Math.floor(v)), f = v - k; return [lerp(ctr[k][0], ctr[k + 1][0], f), lerp(ctr[k][1], ctr[k + 1][1], f)]; };
+  const u = t ? clamp((t % 7) / 5.2) : 1, last = n - 1, at = u * last;
+  const pos = v => { const k = Math.min(last - 1, Math.floor(v)), f = v - k; return [lerp(ctr[k][0], ctr[k + 1][0], f), lerp(ctr[k][1], ctr[k + 1][1], f)]; };
   c.lineWidth = 1; c.strokeStyle = 'rgb(42,44,49)'; c.beginPath(); ctr.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
   c.strokeStyle = ACC; c.globalAlpha = 0.7; c.beginPath(); c.moveTo(ctr[0][0], ctr[0][1]);
   for (let k = 1; k <= Math.floor(at); k++) c.lineTo(ctr[k][0], ctr[k][1]);
-  if (at < 5) { const p = pos(at); c.lineTo(p[0], p[1]); }
+  if (at < last) { const p = pos(at); c.lineTo(p[0], p[1]); }
   c.stroke(); c.globalAlpha = 1;
   if (u < 1) { const pts = []; for (let k = 9; k >= 0; k--) { const v = at - k * 0.035; if (v >= 0) pts.push(pos(v)); } trail(c, pts, CYAN, 2); }
   c.textAlign = 'center'; c.textBaseline = 'middle';
-  FLOW.forEach(([name, sub], i) => {
-    const lit = at >= i - 0.02, x = ctr[i][0] - bw / 2, y = ctr[i][1] - bh / 2, done = i === 5 && lit;
+  const fn = tight ? (small ? 9 : 11) : small ? 11 : 13, fsub = tight ? (small ? 8 : 9) : small ? 9 : 10;
+  m.nodes.forEach(([name, sub], i) => {
+    const lit = at >= i - 0.02, x = ctr[i][0] - bw / 2, y = ctr[i][1] - bh / 2, done = i === last && lit;
     c.fillStyle = 'rgb(10,12,15)'; c.fillRect(x, y, bw, bh);
     c.strokeStyle = lit ? ACC : 'rgb(42,44,49)'; c.shadowColor = ACC; c.shadowBlur = lit ? 10 : 0; c.strokeRect(x + 0.5, y + 0.5, bw - 1, bh - 1); c.shadowBlur = 0;
-    c.font = `500 ${small ? 11 : 13}px "Space Grotesk", sans-serif`; c.fillStyle = lit ? 'rgb(243,241,238)' : 'rgb(154,151,147)'; c.fillText(name, ctr[i][0], ctr[i][1] - (small ? 7 : 9));
-    c.font = `${small ? 9 : 10}px ${MONO}`; c.fillStyle = done ? CYAN : lit ? ACC : 'rgb(90,92,98)'; c.fillText(lit ? sub : '...', ctr[i][0], ctr[i][1] + (small ? 8 : 10));
+    c.font = `500 ${fn}px "Space Grotesk", sans-serif`; c.fillStyle = lit ? 'rgb(243,241,238)' : 'rgb(154,151,147)'; c.fillText(name, ctr[i][0], ctr[i][1] - (sub ? fn * 0.65 : 0));
+    if (sub) { c.font = `${fsub}px ${MONO}`; c.fillStyle = done ? CYAN : lit ? ACC : 'rgb(90,92,98)'; c.fillText(lit ? sub : '...', ctr[i][0], ctr[i][1] + fn * 0.75); }
   });
   c.font = `${small ? 9 : 10}px ${MONO}`; c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = 'rgb(154,151,147)';
-  c.fillText(small ? '$ qa run "a call connects"' : '$ qa run "a call connects and audio flows both ways"', pad, small ? 9 : 12);
-  c.textBaseline = 'bottom'; c.fillText(Math.round(u * 90) + ' s', pad, h - (small ? 5 : 7));
-  c.textAlign = 'right'; c.fillStyle = u >= 1 ? CYAN : 'rgb(90,92,98)'; c.fillText(u >= 1 ? 'verdict from WebRTC stats, no LLM judge' : 'running', w - pad, h - (small ? 5 : 7));
+  c.fillText(small ? m.cmdShort || m.cmd : m.cmd, pad, small ? 9 : 12);
+  c.textBaseline = 'bottom';
+  if (m.timer) c.fillText(Math.round(u * m.timer[0]) + ' ' + m.timer[1], pad, h - (small ? 5 : 7));
+  c.textAlign = 'right'; c.fillStyle = u >= 1 ? CYAN : 'rgb(90,92,98)'; c.fillText(u >= 1 ? (small ? m.doneShort || m.done : m.done) : 'running', w - pad, h - (small ? 5 : 7));
 }
 
 // NASA: failed supercomputer jobs as a turning 3D point cloud, one colour per failure cluster along the agents' gradient.
