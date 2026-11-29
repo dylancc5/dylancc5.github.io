@@ -51,7 +51,16 @@ Each round: build in staging, show in the artifact, commit after Dylan approves.
 - [x] Before screenshots at 1440 and 390; guideline audit; design critique; plan approved
 - [x] Round 1: colour mix, type and spacing scales, hover rules
 - [x] Round 2: Work panel, Projects grid, real or designed visuals for every role and project, copy checked against sources, two new projects (Specialization pipeline, BSLA Workshop Tracker)
-- [ ] Second audit of the site as it now stands (guidelines plus design critique)
-- [ ] Round 3: signature moments
-- [ ] Round 4: guideline fixes
-- [ ] Verify: re-audit, after screenshots, keyboard and console checks, Lighthouse, repo verify skill
+- [x] Second audit of the site as it now stands (guidelines, design critique, every claim checked against its source). Plan: `~/.claude/plans/pasted-content-id-a3f8-you-re-iridescent-canyon-of-47b09903-87b7-4f73-99ae-771633d1a053.md`
+- [x] Round 2b: seven copy corrections from the claim check, one label pattern on Projects, unused drawing code and images removed
+- [x] Round 3: signature moments (name lights up by letter, role rule glides and numbers count up, tile grows into its pop-up)
+- [x] Round 4: guideline fixes (phone dock, skip link and headings, pop-up focus, video autoplay and pause, idle canvas, fonts served locally, image sizes, chart text alternatives, 12px canvas text)
+- [x] Dylan's picks (2026-11-29): name flickers on, Build log numbers count up, a closing project shrinks to its tile, no agent trace on tile hover, Work picture beside the title, Projects lead as it was, phone tabs in two rows, phone roles as a row of names. Pause/play is an icon. The other options were deleted.
+- [x] Committed to `redesign` (not pushed)
+- [x] Verify: re-audit, after screenshots, keyboard and console checks, Lighthouse, repo verify skill
+
+## Still needed from Dylan (polish pass)
+- Sources for numbers with no local source: Cairn 0.98 judge agreement on 120 items and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's user numbers; Assistify 92%
+- Specialization repo name (the local repo's remote is an organisation repo, `BrainHealthcare/mh-agentic-research`; confirm a public copy is fine). Atlas, the Cairn framing and the Goplai clip are settled as they are.
+- Whether the AWS and Ergonosis slides drop the numbers they repeat
+- The tracker's staff page is 15px too wide on a phone (the year picker in its top bar): a fix belongs in the app, then rerun `scripts/bsla-demo/build.py`
