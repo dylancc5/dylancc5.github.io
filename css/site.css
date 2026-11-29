@@ -148,10 +148,12 @@ button.row:hover .rn { color: var(--hov); }
 .feat.nomedia .fdesc { font-size: var(--t-lg); max-width: 58ch; }
 
 /* Projects: tiles that open a full-screen pop-up */
-/* one feature across the top, then rows of three */
+/* one feature across the top, then rows of three (rows of two where the count needs it) */
 .tiles { display: grid; align-items: start; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s7) var(--s5); }
 /* a button centres its content vertically when stretched, so lay each tile out from the top to keep the visuals level */
 .tile { display: grid; align-content: start; width: 100%; cursor: pointer; text-align: left; grid-column: span 2; }
+.tile.half { grid-column: span 3; }
+.tile.half h3 { font-size: var(--t-num); }
 .tile.top1 { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--col); align-items: center; }
 .tile.top1 .media { margin-bottom: 0; }
 .tile.top1 h3 { font-size: var(--t-h1); line-height: 1.05; margin: var(--s3) 0 var(--s4); }
@@ -239,7 +241,7 @@ button.row:hover .rn { color: var(--hov); }
   .tab { flex: none; padding: 8px 2px; }
   .work, .music, .acad, .io, .two, .mgrid, .minfo { grid-template-columns: minmax(0, 1fr); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
-  .tile { grid-column: span 1; }
+  .tile, .tile.half { grid-column: span 1; }
   .tile.top1 { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
   .feat .facts { gap: var(--s4) var(--s6); }
   .feat .facts dt { font-size: var(--t-num); }

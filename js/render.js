@@ -43,8 +43,10 @@ export function renderStatic(D, still) {
   });
 
   const tiles = $('#p-projects .tiles');
+  // After the feature, tiles run three to a row. When the count leaves one or two over, the first rows go two across so no row has a gap.
+  const rest = D.projects.length - 1, halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
   D.projects.forEach((p, n) => {
-    const b = h('button', n ? 'tile' : 'tile top1'); b.type = 'button'; b.dataset.slug = p.slug;   // the first project is the feature
+    const b = h('button', !n ? 'tile top1' : n <= halves ? 'tile half' : 'tile'); b.type = 'button'; b.dataset.slug = p.slug;   // the first project is the feature
     const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still);
     const lbl = h('p', 'lbl', p.label); lbl.dataset.b = 'pop';
     const name = h('h3', '', p.name); name.dataset.b = 'type';

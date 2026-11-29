@@ -130,6 +130,32 @@
     ]
   },
   {
+    "slug": "bsla-tracker",
+    "name": "BSLA Workshop Tracker",
+    "label": "Web app · Berkeley Student Leadership Academy",
+    "hackathon": false,
+    "media": {
+      "kind": "image",
+      "src": "media/bsla-tracker.jpg",
+      "alt": "The BSLA Workshop Tracker with sample data: the staff view of a cohort of 60 with progress out of seven requirements, and one student's own page showing 5 of 7 met"
+    },
+    "one": "Shows each student in the Berkeley Student Leadership Academy how close they are to finishing the programme, and shows staff the whole cohort at a glance.",
+    "why": "The original tracker was a spreadsheet full of 0s and 1s. I wanted students to open something that looked good and told them where they stood.",
+    "how": "Students fill in a form after each workshop. The tracker matches answers to the roster by email, works out progress against four core workshops, three electives and a reflection, and flags data problems, such as a mistyped email or an unknown workshop, for staff to fix.",
+    "stack": "Google Apps Script · Google Sheets · Google Forms · JavaScript",
+    "results": "In use across three cohort years: rosters of 97, 150 and 141 students and 1,546 workshop form responses so far. About 4,500 lines, with the progress rules kept in one engine that is tested on its own.",
+    "links": [
+      [
+        "Sample student page",
+        "demos/bsla-tracker/student.html"
+      ],
+      [
+        "Sample staff page",
+        "demos/bsla-tracker/cohort.html"
+      ]
+    ]
+  },
+  {
     "slug": "assistify",
     "name": "Assistify",
     "label": "Hackathon, 2nd place",
