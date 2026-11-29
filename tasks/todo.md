@@ -49,8 +49,9 @@ Not done / known gaps:
 # Polish pass (2026-11-26 onward)
 Each round: build in staging, show in the artifact, commit after Dylan approves.
 - [x] Before screenshots at 1440 and 390; guideline audit; design critique; plan approved
-- [x] Round 1: colour mix, type and spacing scales, hover rules (committed)
-- [ ] Round 2: Work panel, Projects grid, real visuals for Cortex and Ping, copy pass
+- [x] Round 1: colour mix, type and spacing scales, hover rules
+- [x] Round 2: Work panel, Projects grid, real or designed visuals for every role and project, copy checked against sources, two new projects (Specialization pipeline, BSLA Workshop Tracker)
+- [ ] Second audit of the site as it now stands (guidelines plus design critique)
 - [ ] Round 3: signature moments
 - [ ] Round 4: guideline fixes
 - [ ] Verify: re-audit, after screenshots, keyboard and console checks, Lighthouse, repo verify skill
