@@ -1,17 +1,20 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
 // a project pop-up is #projects/<slug>.
 import * as E from './engine.js';
-import { COLS, setAccent, drawWire, drawCloud, drawFlow, drawBars, drawEq, drawGrid, drawHours } from './draw.js';
-import { loadData, renderStatic, fillWork, fillTracks, fillModal } from './render.js';
+import { COLS, ACC, setAccent, drawCloud, drawBars, drawEq, drawGrid, drawHours } from './draw.js';
+import { loadData, renderStatic, fillWork, fillTracks, fillModal, placeRail } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
 const TITLES = ['Work', 'Projects', 'Academics', 'Build log', 'Music', 'Photos'];
-const $ = q => document.querySelector(q);
+const $ = (q, el = document) => el.querySelector(q);
 const $$ = q => [...document.querySelectorAll(q)];
 const root = document.documentElement;
+const phone = matchMedia('(max-width: 720px)');
+const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 
-const tabs = $$('.tab'), pages = TABS.map(t => $('#p-' + t)), modal = $('.modal');
+const tabs = $$('.tab'), pages = TABS.map(t => $('#p-' + t)), modal = $('.modal'), behind = [$('.skip'), $('.top'), $('.stage')];
 let D, tab = -1, role = null, playlist = 0, slug = null, ready = false, lastFocus = null;
+let fromTile = null, endClose = null, fontsIn = false;
 
 tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 
@@ -21,7 +24,7 @@ function parse() {
   return { tab: i < 0 ? 0 : i, slug: i === 1 && s ? s : null };
 }
 
-function openTab(i) {
+function openTab(i, focus) {
   tab = i; E.setHome(i); E.drop();
   tabs.forEach((t, j) => { if (j === i) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   root.style.setProperty('--accent', COLS[i]); setAccent(COLS[i]);
@@ -32,30 +35,56 @@ function openTab(i) {
   if (i === 0) role = fillWork(D, role, E.st.lite);
   if (i === 4) fillTracks(D, playlist);
   E.buildScope(pages[i], 'page');
+  if (focus) pages[i].focus({ preventScroll: true });   // so the next Tab press starts inside the new page
 }
 
-function openModal(s) {
+// Open a project. When it was opened from its tile, the tile's picture grows into the pop-up's frame and the agents build the rest.
+function openModal(s, from) {
+  if (endClose) endClose();
   const p = fillModal(D, s, E.st.lite);
   if (!p) { history.replaceState(null, '', '#projects'); return; }
+  const a = from && !E.st.lite ? $('.media', from).getBoundingClientRect() : null;
   slug = s; lastFocus = document.activeElement;
   modal.hidden = false; modal.scrollTop = 0; root.classList.add('locked'); E.st.modalOpen = true;
+  behind.forEach(el => { el.inert = true; });   // keyboard and screen readers stay inside the pop-up
   document.title = `${p.name} · Dylan Chen`;
-  E.drop('modal'); E.buildScope(modal, 'modal');
+  const media = $('.media', modal);
+  E.drop('modal'); E.buildScope(modal, 'modal', a ? media : null);
+  if (a) {
+    from.classList.add('lent');
+    const b = media.getBoundingClientRect();
+    media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 380, easing: EASE });
+    modal.classList.remove('grow'); void modal.offsetWidth; modal.classList.add('grow');
+  }
   $('.mclose').focus({ preventScroll: true, focusVisible: false });
 }
-function closeModal() {
-  if (modal.hidden) return;
-  E.drop('modal'); modal.hidden = true; root.classList.remove('locked'); E.st.modalOpen = false; slug = null;
-  document.title = `${TITLES[tab]} · Dylan Chen`;
-  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+function closeModal(instant) {
+  if (modal.hidden || endClose) return;
+  const tile = $(`.tile[data-slug="${slug}"]`), media = $('.media', modal);
+  E.drop('modal');
+  let anim = null;
+  const done = () => {
+    endClose = null; if (anim) anim.cancel();
+    modal.hidden = true; modal.classList.remove('closing', 'grow'); if (tile) tile.classList.remove('lent'); root.classList.remove('locked'); E.st.modalOpen = false; slug = null;
+    behind.forEach(el => { el.inert = false; });
+    document.title = `${TITLES[tab]} · Dylan Chen`;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    E.wake();
+  };
+  // the picture shrinks back into its tile, unless motion is off or the tile is not on this page
+  if (instant || E.st.lite || !tile || tab !== 1) return done();
+  const a = $('.media', tile).getBoundingClientRect(), b = media.getBoundingClientRect();
+  modal.classList.add('closing'); endClose = done;
+  anim = media.animate([{ transform: 'none' }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 260, easing: EASE, fill: 'forwards' });
+  anim.onfinish = () => { if (endClose === done) done(); };
 }
 
 // Bring the page in line with the address bar.
-function route() {
+function route(e) {
   if (!ready) return;
-  const r = parse();
-  if (r.tab !== tab) { closeModal(); openTab(r.tab); }
-  if (r.slug && r.slug !== slug) openModal(r.slug);
+  const r = parse(), from = fromTile; fromTile = null;
+  if (r.tab !== tab) { closeModal(true); if (endClose) endClose(); openTab(r.tab, !!e && !r.slug); }
+  if (r.slug && r.slug !== slug) openModal(r.slug, from && from.dataset.slug === r.slug ? from : null);
   else if (!r.slug) closeModal();
 }
 
@@ -63,11 +92,12 @@ document.addEventListener('click', e => {
   if (!ready) return;
   const row = e.target.closest('#p-work .rows .row'), pl = e.target.closest('.pls .row'), tile = e.target.closest('.tile');
   if (e.target.closest('.mclose')) location.hash = '#projects';
-  else if (tile) location.hash = '#projects/' + tile.dataset.slug;
+  else if (tile) fromTile = tile;   // the link itself changes the address; remember which tile to grow from
   else if (row && row.dataset.k !== role) {
     role = fillWork(D, row.dataset.k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature');
-    // on a phone the selected role sits below the list, so bring it into view
-    if (matchMedia('(max-width: 720px)').matches) $('.wright').scrollIntoView({ behavior: E.st.lite ? 'auto' : 'smooth', block: 'start' });
+    // on a phone the roles are one sideways row: keep the chosen one in view
+    const list = row.parentElement;
+    if (phone.matches && list.scrollWidth > list.clientWidth) list.scrollTo({ left: row.offsetLeft - (list.clientWidth - row.offsetWidth) / 2, behavior: E.st.lite ? 'auto' : 'smooth' });
   }
   else if (pl && +pl.dataset.pl !== playlist) { playlist = +pl.dataset.pl; fillTracks(D, playlist); E.drop('tracks'); E.buildScope($('.tracks'), 'tracks'); }
 });
@@ -78,26 +108,33 @@ document.addEventListener('keydown', e => {
   else if (modal.hidden && e.key >= '1' && e.key <= '6') location.hash = '#' + TABS[+e.key - 1];
 });
 window.addEventListener('hashchange', route);
+window.addEventListener('resize', placeRail);
 
-// The small canvases inside pages are only drawn while they are on screen.
+// The small canvases inside the open page (or pop-up) are drawn only while on screen. Charts that do not move are
+// painted once, and again only when their size, the tab colour or the fonts change.
 const onScreen = cv => { if (!cv.offsetParent) return false; const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+const stale = cv => { const k = `${cv.clientWidth}x${cv.clientHeight}|${ACC}|${fontsIn}`; if (cv._k === k) return false; cv._k = k; return true; };
 function drawPageCanvases(t) {
-  $$('canvas.wire').forEach(cv => { if (onScreen(cv)) drawWire(cv, t); });
-  $$('canvas.cloud').forEach(cv => { if (onScreen(cv)) drawCloud(cv, t, D.andromeda); });
-  $$('canvas.flow').forEach(cv => { if (onScreen(cv)) drawFlow(cv, t, cv._m); });
-  $$('canvas.bars').forEach(cv => { if (onScreen(cv)) drawBars(cv, cv._m); });
-  if (tab === 4) $$('canvas.eq').forEach(cv => { if (onScreen(cv)) drawEq(cv, t); });
-  if (tab === 3) {
-    const a = $('.ccg'), b = $('.ghc'), c = $('.hrs');
-    if (onScreen(a)) drawGrid(a, D.claude.weeks, 1400);
-    if (onScreen(b)) drawGrid(b, D.github.weeks, 8);
-    if (onScreen(c)) drawHours(c, D.claude.hours);
+  const scope = modal.hidden ? pages[tab] : modal; if (!scope) return;
+  for (const cv of scope.querySelectorAll('canvas')) {
+    if (!onScreen(cv)) continue;
+    const k = cv.className;
+    if (k === 'cloud') drawCloud(cv, t, D.andromeda);
+    else if (k === 'eq') drawEq(cv, t);
+    else if (!stale(cv)) continue;
+    else if (k === 'bars') drawBars(cv, cv._m);
+    else if (k === 'ccg') drawGrid(cv, D.claude.weeks, 1400);
+    else if (k === 'ghc') drawGrid(cv, D.github.weeks, 8);
+    else if (k === 'hrs') drawHours(cv, D.claude.hours);
   }
 }
 
 async function boot() {
-  try { D = await loadData(); }
+  // wait briefly for the fonts so text is measured and drawn once, in the right face
+  const fonts = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  try { [D] = await Promise.all([loadData(), fonts]); }
   catch (err) { console.error(err); root.classList.remove('js'); return; }   // show the plain page rather than nothing
+  document.fonts.ready.then(() => { fontsIn = true; placeRail(); E.wake(); });
   renderStatic(D, E.st.lite);
   E.captureText(document);
   role = D.work[0].key;
@@ -113,7 +150,7 @@ async function boot() {
     onIntroDone() {
       ['.name', '.pitch', '.links', '.dock'].forEach(q => $(q).classList.add('in'));
       ready = true;
-      openTab(first.tab);
+      openTab(first.tab); root.classList.add('ready');
       E.pullGuides([['v', $('.hd'), 'l'], ['h', $('.pages'), 't']]);
       if (first.slug) openModal(first.slug);
     },

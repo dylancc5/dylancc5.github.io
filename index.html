@@ -13,9 +13,9 @@
   <meta property="og:image" content="https://dylancc5.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Red+Hat+Display:wght@800&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/red-hat-display-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <script>
     // Hide build-in elements only while the site script is alive; if it never boots, show everything.
@@ -32,6 +32,7 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <canvas id="fx" aria-hidden="true"></canvas>
 
   <!-- icons for the header links -->
@@ -55,11 +56,11 @@
     </nav>
   </header>
 
-  <main class="stage">
+  <main class="stage" id="main" tabindex="-1">
     <div class="hd">
       <div class="hero" data-v>
         <div>
-          <h1 class="name"><svg viewBox="0 0 425 80" role="img" aria-label="Dylan Chen"><text x="2" y="64" font-size="72">Dylan Chen</text></svg></h1>
+          <h1 class="name"><svg viewBox="0 0 425 80" role="img" aria-label="Dylan Chen"><text x="2" y="64" font-size="72"><tspan style="--i:0">D</tspan><tspan style="--i:1">y</tspan><tspan style="--i:2">l</tspan><tspan style="--i:3">a</tspan><tspan style="--i:4">n</tspan> <tspan style="--i:6">C</tspan><tspan style="--i:7">h</tspan><tspan style="--i:8">e</tspan><tspan style="--i:9">n</tspan></text></svg></h1>
           <p class="pitch">AI engineer with an ML core. I build agents and make them reliable.</p>
           <p class="links">
             <a href="https://drive.google.com/file/d/1X0Xn-QgbE6P1dXuFOoQff3M3nY_HEXNJ/view?usp=sharing" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Resume</span></a>
@@ -72,7 +73,8 @@
 
     <div class="pages">
       <!-- Work -->
-      <section class="page" id="p-work" aria-label="Work">
+      <section class="page" id="p-work" aria-labelledby="h-work" tabindex="-1">
+        <h2 class="vh" id="h-work">Work</h2>
         <div class="work">
           <div class="rows" data-v></div>
           <div class="wright">
@@ -80,7 +82,7 @@
               <div class="media" data-b="box"><div class="mbody"></div></div>
               <div>
                 <p class="lbl kick" data-b="type"></p>
-                <h2 class="ftitle" data-b="type"></h2>
+                <h3 class="ftitle" data-b="type"></h3>
                 <p class="fdesc" data-b="type"></p>
               </div>
               <dl class="facts"><div data-b="pop"><dt></dt><dd></dd></div><div data-b="pop"><dt></dt><dd></dd></div><div data-b="pop"><dt></dt><dd></dd></div></dl>
@@ -94,13 +96,14 @@
       </section>
 
       <!-- Projects -->
-      <section class="page" id="p-projects" aria-label="Projects" hidden>
-        <p class="lead" data-b="type">Things I built on my own time.</p>
+      <section class="page" id="p-projects" aria-label="Projects" tabindex="-1" hidden>
+        <h2 class="lead" data-b="type">Things I built on my own time.</h2>
         <div class="tiles" data-v></div>
       </section>
 
       <!-- Academics -->
-      <section class="page" id="p-academics" aria-label="Academics" hidden>
+      <section class="page" id="p-academics" aria-labelledby="h-academics" tabindex="-1" hidden>
+        <h2 class="vh" id="h-academics">Academics</h2>
         <div class="acad" data-v>
           <div>
             <p class="lbl" data-b="pop">UC Berkeley · GPA</p>
@@ -111,7 +114,7 @@
           </div>
           <div>
             <p class="lbl" data-b="pop">Honors</p>
-            <div class="row" data-b="row"><span class="rn">Dean's List</span><span class="ro">College of Letters and Science</span><span class="ry">2024</span></div>
+            <div class="row" data-b="row"><span class="rn">Dean’s List</span><span class="ro">College of Letters and Science</span><span class="ry">2024</span></div>
             <div class="row" data-b="row"><span class="rn">SkyDeck Intern Scholarship</span><span class="ro">One of four recipients</span><span class="ry">2025</span></div>
             <div class="row" data-b="row"><span class="rn">SCET Innovation Fellow</span><span class="ro">Gold tier</span><span class="ry">2025</span></div>
             <div class="row" data-b="row"><span class="rn">Certificate of Leadership</span><span class="ro">Berkeley Student Leadership Academy</span><span class="ry">2025</span></div>
@@ -124,8 +127,8 @@
       </section>
 
       <!-- Build log -->
-      <section class="page" id="p-build-log" aria-label="Build log" hidden>
-        <p class="lead" data-b="type">My 2026, building with AI agents.</p>
+      <section class="page" id="p-build-log" aria-label="Build log" tabindex="-1" hidden>
+        <h2 class="lead" data-b="type">My 2026, building with AI agents.</h2>
         <div class="io" data-v>
           <div>
             <p class="lbl" data-b="pop">What went in, 2026</p>
@@ -148,23 +151,24 @@
       </section>
 
       <!-- Music -->
-      <section class="page" id="p-music" aria-label="Music" hidden>
+      <section class="page" id="p-music" aria-labelledby="h-music" tabindex="-1" hidden>
+        <h2 class="vh" id="h-music">Music</h2>
         <div class="music" data-v>
           <div>
             <p class="lbl" data-b="pop">Spotify playlists</p>
             <div class="pls"></div>
           </div>
           <div>
-            <div class="eqbox" data-b="pop"><canvas class="eq"></canvas></div>
+            <div class="eqbox" data-b="pop"><canvas class="eq" aria-hidden="true"></canvas></div>
             <p class="note plc" data-b="pop" style="margin-bottom:8px"></p>
-            <div class="tracks" data-v></div>
+            <div class="tracks" data-v tabindex="0" role="group" aria-label="Tracks"></div>
           </div>
         </div>
       </section>
 
       <!-- Photos -->
-      <section class="page" id="p-photos" aria-label="Photos" hidden>
-        <p class="lead" data-b="type">Photos I have taken.</p>
+      <section class="page" id="p-photos" aria-label="Photos" tabindex="-1" hidden>
+        <h2 class="lead" data-b="type">Photos I have taken.</h2>
         <div class="ph" data-v>
           <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
           <div class="media" data-b="box"><div class="mbody"><div class="phx">photo</div></div></div>
@@ -180,7 +184,7 @@
   <!-- Project pop-up -->
   <div class="modal" role="dialog" aria-modal="true" aria-label="Project details" hidden>
     <div class="minner">
-      <button class="mclose" type="button">Close ×</button>
+      <button class="mclose" type="button">Close <span aria-hidden="true">×</span></button>
       <div class="mgrid" data-v>
         <div class="media" data-b="box"><div class="mbody"></div></div>
         <div>

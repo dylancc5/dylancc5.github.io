@@ -5,7 +5,8 @@ import { ACC, CYAN, COLS, TAU, clamp, ease, lerp, trail, drawMark, markPoints, m
 const PI = Math.PI;
 const SPEED = 2.3;          // how fast tasks run
 const TRAVEL = 3600;        // px per second between tasks
-const MONO = '10px "JetBrains Mono", ui-monospace, monospace';
+const MONO = '12px "JetBrains Mono", ui-monospace, monospace';
+const IDLE = 20;             // seconds without input before the canvas stops redrawing
 
 export const st = {
   phase: 'idle',            // 'intro' | 'build' | 'idle' (before start)
@@ -18,6 +19,7 @@ export const st = {
 let cv, ctx, tabs = [], hooks = {};
 let guides = [], flashes = [], guideAlpha = 0, introT = 0, markSize = 46;
 let px = 0, py = 0, hasPtr = false, slowFrames = 0, frames = 0;
+let running = false, lastInput = 0, lastFrame = 0, clock = 0;
 
 const rect = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 
@@ -59,14 +61,14 @@ const T = {
   // scan media in from the top
   scan(el, dur = 0.8) {
     return {
-      dur, start() { el.classList.add('in'); el.style.clipPath = 'inset(0 0 100% 0)'; const v = el.querySelector('video'); if (v) v.play().catch(() => {}); },
+      dur, start() { el.classList.add('in'); el.style.clipPath = 'inset(0 0 100% 0)'; const v = el.querySelector('video'); if (v && !st.lite) v.play().catch(() => {}); },
       tick(p) { el.style.clipPath = `inset(0 0 ${(1 - p) * 100}% 0)`; },
       pos(p) { const r = rect(el); return [r.x + r.w * (0.5 - 0.5 * Math.cos(p * PI * 7)), r.y + r.h * p]; },
       end() { el.style.clipPath = ''; },
       mark(c, p) { const r = rect(el); c.strokeStyle = CYAN; c.shadowColor = CYAN; c.shadowBlur = 10; c.globalAlpha = 0.85; c.lineWidth = 1; c.beginPath(); c.moveTo(r.x, r.y + r.h * p); c.lineTo(r.x + r.w, r.y + r.h * p); c.stroke(); c.globalAlpha = 1; c.shadowBlur = 0; },
     };
   },
-  pop(el, dur = 0.14) { return { dur, pos() { const r = rect(el); return [r.x + Math.min(r.w, 120) / 2, r.y + r.h / 2]; }, end() { el.classList.add('in'); } }; },
+  pop(el, dur = 0.14) { return { dur, pos() { const r = rect(el); return [r.x + Math.min(r.w, 120) / 2, r.y + r.h / 2]; }, end() { el.classList.add('in'); if (el._onIn) el._onIn(); } }; },
   // rule a line along the top edge
   line(el, dur = 0.26) {
     return {
@@ -85,7 +87,7 @@ const T = {
     return {
       dur: 0.42, pos(p) { return pt(rect(el), p); },
       mark(c, p, col) { const r = rect(el); c.strokeStyle = col; c.lineWidth = 1; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(r.x, r.y); for (let k = 1; k <= 24 && k / 24 <= p; k++) { const q = pt(r, k / 24); c.lineTo(q[0], q[1]); } const q = pt(r, p); c.lineTo(q[0], q[1]); c.stroke(); c.globalAlpha = 1; },
-      end() { flashes.push({ el, a: 1, col: this.col || CYAN }); },
+      end() { if (!st.lite) flashes.push({ el, a: 1, col: this.col || CYAN }); },
     };
   },
 };
@@ -114,7 +116,7 @@ const hold = (el, text) => { el.innerHTML = '<span class="off"></span>'; el.firs
 
 export const busy = () => AG.some(a => a.cur || a.q.length);
 // Drop unfinished tasks. With a group, only that group's; without, everything.
-export function drop(group) { AG.forEach(a => { if (a.cur && (!group || a.cur.group === group)) a.cur = null; a.q = group ? a.q.filter(k => k.group !== group) : []; }); }
+export function drop(group) { wake(); AG.forEach(a => { if (a.cur && (!group || a.cur.group === group)) a.cur = null; a.q = group ? a.q.filter(k => k.group !== group) : []; }); }
 export function flushAll() {
   let n = 0;
   while (busy() && n++ < 4000) AG.forEach(a => { if (a.cur) { finish(a.cur); a.cur = null; } else { const k = a.q.findIndex(ready); if (k >= 0) finish(a.q.splice(k, 1)[0]); } });
@@ -124,11 +126,12 @@ export function flushAll() {
 export function captureText(root) { root.querySelectorAll('[data-b="type"]').forEach(el => { if (el._t == null) el._t = el.textContent; }); }
 
 // Queue build tasks for everything inside root, in document order, then a check of each [data-v] block.
-export function buildScope(root, group = 'page') {
+export function buildScope(root, group = 'page', skip = null) {
   const made = [];
   root.querySelectorAll('[data-b]').forEach(el => {
     const k = el.dataset.b; el.classList.remove('in', 'ruled');
     if (el.closest('[hidden]')) return;
+    if (el === skip) { el.classList.add('in'); const mb = el.querySelector('.mbody'); if (mb) { mb.classList.add('in'); mb.style.clipPath = ''; const v = mb.querySelector('video'); if (v && !st.lite) v.play().catch(() => {}); } return; }
     if (k === 'type') { hold(el, el._t || ''); made.push(put(T.type(el, el._t || '', (el._t || '').length > 60 ? 120 : 42), el, null, group)); }
     else if (k === 'pop') made.push(put(T.pop(el), el, null, group));
     else if (k === 'line') made.push(put(T.line(el), el, null, group));
@@ -137,9 +140,7 @@ export function buildScope(root, group = 'page') {
       const bx = put(T.box(el), el, null, group), mb = el.querySelector('.mbody'); made.push(bx);
       if (mb) {
         mb.classList.remove('in'); mb.style.clipPath = '';
-        const pre = mb.querySelector('pre.log');
-        if (pre) { hold(pre, pre._t || ''); const p0 = put(T.pop(mb), el, bx, group); made.push(p0, put(T.type(pre, pre._t || '', 80), el, p0, group)); }
-        else made.push(put(T.scan(mb), el, bx, group));
+        made.push(put(T.scan(mb), el, bx, group));
       }
     }
   });
@@ -147,6 +148,7 @@ export function buildScope(root, group = 'page') {
   if (root.matches('[data-v]')) blocks.push(root);
   blocks.forEach(b => { const dep = made.filter(t => b.contains(t.el)); if (dep.length) put(T.verify(b), b, dep, group); });
   if (st.lite) flushAll();
+  wake();
 }
 
 export function pullGuides(pairs) { guides = []; pairs.forEach(([axis, el, edge]) => put(T.guide(axis, el, edge), document.body, null, 'frame')); if (st.lite) flushAll(); }
@@ -252,7 +254,24 @@ export function start({ canvas, tabEls, playIntro, onIntroDone, onFrame }) {
   AG.forEach(a => { a.x = st.W / 2; a.y = -40; });
   if (playIntro && !st.lite) st.phase = 'intro';
   else { st.phase = 'build'; AG.forEach((a, i) => { const s = slot(i); a.x = s[0]; a.y = s[1]; a.tr = []; }); onIntroDone(); }
-  let last = performance.now(); const t0 = last;
-  const loop = now => { const raw = (now - last) / 1000; last = now; if (!document.hidden) frame((now - t0) / 1000, Math.min(0.05, raw), raw); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'focus'].forEach(k => window.addEventListener(k, wake, { passive: true }));
+  window.addEventListener('scroll', wake, { passive: true }); window.addEventListener('resize', wake);
+  document.addEventListener('visibilitychange', wake);
+  wake();
+}
+
+// One frame, then another for as long as something is happening. With nothing to build and no input for IDLE seconds
+// (straight away when motion is off) the loop stops; any input starts it again. Time is counted in drawn frames, so
+// the mark does not jump when the loop resumes.
+function loop(now) {
+  const raw = (now - lastFrame) / 1000; lastFrame = now;
+  if (!document.hidden) { const dt = Math.min(0.05, raw); clock += dt; frame(clock, dt, raw); }
+  const quiet = (now - lastInput) / 1000;
+  if (st.phase === 'intro' || busy() || flashes.length || quiet < (st.lite ? 0.5 : IDLE)) requestAnimationFrame(loop);
+  else running = false;
+}
+export function wake() {
+  lastInput = performance.now();
+  if (running || !cv) return;
+  running = true; lastFrame = lastInput; requestAnimationFrame(loop);
 }

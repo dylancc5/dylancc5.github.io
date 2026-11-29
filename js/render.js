@@ -1,4 +1,4 @@
-// Turns the JSON in /data into page elements. Nothing here animates; the engine builds what this creates.
+// Turns the JSON in /data into page elements. Nothing here drives the agents; the engine builds what this creates.
 
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
@@ -12,20 +12,44 @@ export async function loadData() {
   return Object.fromEntries(names.map((n, i) => [n, got[i]]));
 }
 
-// Put one piece of media into a .mbody frame. `m` is null when there is no visual yet.
-export function setMedia(mb, m, still) {
+// Count a figure up to its final text: only the numbers move, and it always ends on the exact source string.
+const NUM = /\d[\d,]*(?:\.\d+)?/g;
+export function countUp(el, text, ms = 500) {
+  if (!/\d/.test(text)) return;
+  const t0 = performance.now(); el._cu = t0;
+  const step = now => {
+    if (el._cu !== t0) return;   // the figure was replaced while counting
+    const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = p >= 1 ? text : text.replace(NUM, s => { const v = parseFloat(s.replace(/,/g, '')) * e; return s.includes(',') ? Math.round(v).toLocaleString('en-US') : v.toFixed((s.split('.')[1] || '').length); });
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Put one piece of media into a .mbody frame. Every frame is 16:10, so images carry that size and never shift the page.
+export function setMedia(mb, m, still, { lazy = false, lead = false } = {}) {
   mb.className = 'mbody' + (m && m.contain ? ' contain' : '');
   mb.style.clipPath = ''; mb.textContent = '';
-  mb.parentElement.classList.toggle('fit', !!m && m.kind === 'log');   // a log frame is as tall as its text
-  if (!m) { mb.appendChild(h('div', 'phx', 'visual to come')); return; }
-  if (m.kind === 'image') { const i = h('img'); i.src = m.src; i.alt = m.alt || ''; i.decoding = 'async'; mb.appendChild(i); }
-  else if (m.kind === 'video') { const v = h('video'); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; if (m.poster) v.poster = m.poster; if (still) v.controls = true; v.setAttribute('aria-label', m.alt || 'Demo video'); mb.appendChild(v); }
-  else if (m.kind === 'wire') { const c = h('canvas', 'wire'); c.setAttribute('aria-label', 'Animated wireframe of a basketball shot being tracked'); c.setAttribute('role', 'img'); mb.appendChild(c); }
-  else if (m.kind === 'bars') { const c = h('canvas', 'bars'); c._m = m; c.setAttribute('aria-label', m.alt || m.title); c.setAttribute('role', 'img'); mb.appendChild(c); }
-  else if (m.kind === 'flow') { const c = h('canvas', 'flow'); c._m = m; c.setAttribute('aria-label', m.alt || 'Diagram of a run'); c.setAttribute('role', 'img'); mb.appendChild(c); }
-  else if (m.kind === 'cloud') { const c = h('canvas', 'cloud'); c.setAttribute('aria-label', m.alt || 'Rotating 3D plot of clustered points'); c.setAttribute('role', 'img'); mb.appendChild(c); }
-  else if (m.kind === 'stat') { const s = h('div', 'stat'); s.append(h('b', '', m.big), h('span', '', m.small)); mb.appendChild(s); }
-  else if (m.kind === 'log') { const p = h('pre', 'log'); p._t = m.text; p.textContent = m.text; mb.appendChild(p); }
+  if (!m) return;
+  if (m.kind === 'image') {
+    const i = h('img'); i.width = 1600; i.height = 1000; i.alt = m.alt || ''; i.decoding = 'async';
+    if (lazy) i.loading = 'lazy'; if (lead) i.fetchPriority = 'high';
+    i.src = m.src; mb.appendChild(i);
+  } else if (m.kind === 'video') {
+    const v = h('video'); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; if (m.poster) v.poster = m.poster;
+    v.setAttribute('aria-label', m.alt || 'Demo video'); mb.appendChild(v);
+    if (still) v.controls = true;   // motion is off: the clip stays on its poster until someone plays it
+    else {
+      const b = h('button', 'vbtn'); b.type = 'button';
+      const ICON = { pause: 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z', play: 'M4 2l10 6-10 6z' };
+      const sync = () => { const k = v.paused ? 'play' : 'pause'; b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[k]}"/></svg>`; b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' the demo clip'); };
+      v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+      b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+      mb.appendChild(b);
+    }
+  } else if (m.kind === 'bars' || m.kind === 'cloud') {
+    const c = h('canvas', m.kind); c._m = m; c.setAttribute('role', 'img'); c.setAttribute('aria-label', m.alt || m.title || 'Chart'); mb.appendChild(c);
+  }
 }
 
 function contributionsIn(github, year) {
@@ -41,19 +65,21 @@ export function renderStatic(D, still) {
     const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.k = w.key;
     b.append(h('span', 'rn', w.name), h('span', 'ry', w.year), h('span', 'ro', w.role)); rows.appendChild(b);
   });
+  const rail = h('span', 'rail'); rail.setAttribute('aria-hidden', 'true'); rows.appendChild(rail);   // the rule that glides to the selected role
 
   const tiles = $('#p-projects .tiles');
   // After the feature, tiles run three to a row. When the count leaves one or two over, the first rows go two across so no row has a gap.
   const rest = D.projects.length - 1, halves = rest % 3 === 1 ? 4 : rest % 3 === 2 ? 2 : 0;
   D.projects.forEach((p, n) => {
-    const b = h('button', !n ? 'tile top1' : n <= halves ? 'tile half' : 'tile'); b.type = 'button'; b.dataset.slug = p.slug;   // the first project is the feature
-    const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still);
+    // a tile is a link to its pop-up, so it can be opened in a new tab and its heading is announced
+    const a = h('a', !n ? 'tile top1' : n <= halves ? 'tile half' : 'tile'); a.href = '#projects/' + p.slug; a.dataset.slug = p.slug;   // the first project is the feature
+    const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still, { lazy: n > 0 });
     const lbl = h('p', 'lbl', p.label); lbl.dataset.b = 'pop';
     const name = h('h3', '', p.name); name.dataset.b = 'type';
     const one = h('p', 'td', p.one); one.dataset.b = 'type';
     const tx = h('div', 'tx'); tx.append(lbl, name, one);
     if (!n) { const res = h('p', 'tr', p.results); res.dataset.b = 'type'; tx.appendChild(res); }
-    b.append(media, tx); tiles.appendChild(b);
+    a.append(media, tx); tiles.appendChild(a);
   });
 
   const courses = $('.courses');
@@ -71,19 +97,36 @@ export function renderStatic(D, still) {
   set('.s-hacks', D.projects.filter(p => p.hackathon).length);
   set('.s-gh', contributionsIn(D.github, 2026));
   set('.s-skills', c.skills);
-  set('.s-busy', `Messages per day, one column per week. Busiest week: ${c.busiestWeekSessions} sessions.`);
+  set('.s-busy', `Messages per day, one column per week. The busiest week had ${c.busiestWeekSessions} sessions.`);
   set('.s-ghnote', `${D.github.total} contributions in the last 12 months, as of ${D.github.updated}`);
+  // the Build log numbers count up as each one is placed
+  if (!still) $$('#p-build-log .facts.big > div').forEach(f => { const dt = f.firstElementChild, text = dt.textContent; f._onIn = () => countUp(dt, text); });
+  // the three charts, in words
+  const peak = c.hours.indexOf(Math.max(...c.hours)), hour = n => (n % 12 || 12) + (n < 12 ? 'am' : 'pm');
+  const say = (q, text) => { const cv = $(q); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', text); };
+  say('.ccg', `Calendar grid of Claude Code use since ${c.first}: ${c.messages.toLocaleString('en-US')} messages across ${c.activeDays} active days.`);
+  say('.hrs', `Bar chart of sessions started in each hour of the day. The busiest hour starts at ${hour(peak)}.`);
+  say('.ghc', `Calendar grid of GitHub contributions: ${D.github.total} in the last 12 months.`);
+}
+
+// Slide the rule to the selected role (the list is the positioning box).
+export function placeRail() {
+  const rail = $('#p-work .rail'), sel = $('#p-work .rows .row[aria-pressed="true"]');
+  if (rail && sel) rail.style.transform = `translateY(${sel.offsetTop}px)`;
 }
 
 export function fillWork(D, key, still) {
   const d = D.work.find(w => w.key === key) || D.work[0];
   $$('#p-work .rows .row').forEach(r => r.setAttribute('aria-pressed', r.dataset.k === d.key));
+  placeRail();
   const feat = $('#p-work .feat');
-  // a role with no visual drops the frame and sets its text large across the full width
   feat.classList.toggle('nomedia', !d.media); $('.media', feat).hidden = !d.media; $('.facts', feat).hidden = !d.facts.length;
-  setMedia($('.mbody', feat), d.media, still);
+  setMedia($('.mbody', feat), d.media, still, { lead: true });
   $('.kick')._t = d.kick; $('#p-work .ftitle')._t = d.title; $('#p-work .feat .fdesc')._t = d.desc;
-  $$('#p-work .feat .facts > div').forEach((f, i) => { const v = d.facts[i]; f.hidden = !v; if (v) { f.firstElementChild.textContent = v[0]; f.lastElementChild.textContent = v[1]; } });
+  $$('#p-work .feat .facts > div').forEach((f, i) => {
+    const v = d.facts[i], dt = f.firstElementChild; f.hidden = !v; dt._cu = 0; f._onIn = null;
+    if (v) { dt.textContent = v[0]; f.lastElementChild.textContent = v[1]; if (!still) f._onIn = () => countUp(dt, v[0]); }
+  });
   $('.dp1')._t = d.contribution[0] || ''; $('.dp2')._t = d.contribution[1] || ''; $('.dp2').hidden = !d.contribution[1];
   $('.dst')._t = d.stack;
   const wl = $('.wlinks'); wl.textContent = ''; d.links.forEach(([l, u]) => wl.appendChild(link(l, u)));
@@ -95,7 +138,7 @@ export function fillTracks(D, i) {
   const p = D.spotify.playlists[i]; if (!p) return;
   $$('.pls .row').forEach((r, j) => r.setAttribute('aria-pressed', j === i));
   const pc = $('.plc'); pc.textContent = `${p.name} · ${p.count} tracks`; pc.appendChild(link('Open in Spotify ↗', 'https://open.spotify.com/playlist/' + p.id));
-  const box = $('.tracks'); box.textContent = ''; box.scrollTop = 0;
+  const box = $('.tracks'); box.textContent = ''; box.scrollTop = 0; box.setAttribute('aria-label', `Tracks in ${p.name}`);
   // agents build the rows you can see; the rest are already there when you scroll
   p.tracks.forEach((t, n) => { const r = h('div', n < 9 ? 'row' : 'row in ruled'); if (n < 9) r.dataset.b = 'row'; r.append(h('span', 'rn', t.name), h('span', 'ro', t.artists), h('span', 'ry', mmss(t.ms))); box.appendChild(r); });
 }
