@@ -1,0 +1,682 @@
+--- a/Admin.html
++++ b/Admin.html
+@@ -12,6 +12,7 @@
+ </head>
+ <body class="booting">
+ <script>window.MODEL = <?!= modelJson ?>;</script>
++<?!= demoHtml ?>
+ 
+ <header class="topbar">
+   <div class="wrap wide topbar-inner">
+--- a/AdminApp.html
++++ b/AdminApp.html
+@@ -24,6 +24,7 @@
+   // ---------- server calls ----------
+   const live = !!(window.google && google.script && google.script.run);
+   function call(fn, ...args) {
++    if (M.demo) return DemoApi.call(fn, args);   // sample data: answered in the page (Demo.html), never by the server
+     return new Promise((resolve, reject) => {
+       if (!live) { setTimeout(() => resolve(JSON.stringify(P)), 250); return; }  // local preview
+       const t0 = performance.now();
+--- /dev/null
++++ b/Demo.html
+@@ -0,0 +1,641 @@
++<style>
++  /* Sample-data pages (?demo=student / ?demo=cohort): a quiet notice, in the same style as the admin-preview notice. */
++  .demo-note { margin: 16px 0 0; padding: 8px 14px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); font-size: 13px; }
++  .demo-note b { color: var(--ink); }
++  .demo-toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 80;
++    background: #0A1533; color: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100% - 24px); }
++</style>
++<script>
++/**
++ * Sample data — only included when the page is opened with ?demo=student or ?demo=cohort (see doGet / page_ in Code.js).
++ *
++ * Everything below is invented: the people, emails, student IDs, workshops and responses. The pages get all their
++ * data from here instead of the server: `DemoApi.call(name, args)` answers the same calls the real pages make, from
++ * an in-memory database built with a fixed-seed random generator (the same on every load), using the real program
++ * rules (Engine.js, copied into DemoEngine.html). Changes update that in-memory copy and are gone on reload.
++ * Nothing is sent anywhere, and anything that would create or open a Google Form, Sheet or Doc only shows a message.
++ */
++var DemoApi = (function () {
++  'use strict';
++
++  const { CATEGORIES, computeYear, studentView, optionText, textKey_, toDate_, normalizeEmail_, shortDate_, yearOf, termOf,
++    termLabel, categoryFor, deadlineFor, deadlineEnd, deadlineLine } = DemoEngine;
++
++  const YEAR = 'AY26-27';
++  /** The sample cohort's "today": nine weeks into the Fall 2026 term. */
++  const NOW = new Date(2026, 10, 13, 12, 0, 0);
++  const UNAVAILABLE = 'Not available with sample data';
++  /** Every link that would lead to a Form, Sheet or Doc starts with this, and is stopped before it opens. */
++  const SAMPLE_URL = 'https://example.edu/sample-data/';
++  const STUDENT = { first: 'Tamsin', last: 'Applegarth', email: 'tamsin.applegarth@example.edu', sid: '9026110713' };   // the ?demo=student page
++
++  // ---------- the invented cohort ----------
++
++  /** mulberry32: a tiny deterministic random generator. */
++  function generator(seed) {
++    let a = seed >>> 0;
++    return function () {
++      a = (a + 0x6D2B79F5) >>> 0;
++      let t = a;
++      t = Math.imul(t ^ (t >>> 15), t | 1);
++      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
++      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
++    };
++  }
++
++  const FIRST = ['Ada', 'Bram', 'Cleo', 'Dax', 'Elio', 'Fern', 'Gus', 'Hazel', 'Idris', 'Juno', 'Kit', 'Lark', 'Milo', 'Nell', 'Odin',
++    'Pia', 'Quill', 'Rhea', 'Soren', 'Tess', 'Umi', 'Vale', 'Wren', 'Xavi', 'Yara', 'Zeke', 'Arlo', 'Bea', 'Cy', 'Dot', 'Enzo', 'Faye',
++    'Gray', 'Hugo', 'Ines', 'Jett', 'Koa', 'Lux', 'Mae', 'Nico', 'Opal', 'Pax', 'Roo', 'Sage', 'Tam'];
++  const LAST = ['Fairweather', 'Quillfeather', 'Thistlewood', 'Brambleby', 'Oakhurst', 'Pennywhistle', 'Lanternfield', 'Maplethorpe',
++    'Windermoor', 'Foxglove', 'Ashgrove', 'Birchwood', 'Dovetail', 'Elmsworth', 'Featherstone', 'Greenbriar', 'Hollowell', 'Ironwood',
++    'Juniper', 'Kestrel', 'Larkspur', 'Moonfield', 'Nettleship', 'Orchard', 'Pemberly', 'Quince', 'Riverstone', 'Saltmarsh', 'Tumbleweed',
++    'Underhill', 'Vandermoss', 'Whitlock', 'Yarrow', 'Zephyrine', 'Honeycutt', 'Brightwater', 'Cloudberry', 'Starling', 'Marlowe', 'Fennimore'];
++
++  /** Invented workshops: [fall titles, spring titles] per category. */
++  const CATALOGUE = {
++    'Communication': [
++      ['Say It Clearly: Speaking With Purpose', 'Listening Like a Leader', 'Storytelling for Student Organisers'],
++      ['Writing Emails People Answer', 'Presenting Without Panic', 'Running Meetings That End on Time', 'The Two-Minute Pitch'],
++    ],
++    'Conflict Resolution & Feedback': [
++      ['Facilitating Tough Conversations', 'Giving Feedback That Lands', 'Disagreeing Well', 'Mediation Basics for Teams'],
++      ['Receiving Feedback Gracefully', 'From Friction to Agreement', 'When Group Projects Go Sideways'],
++    ],
++    'DEIB & Leadership': [
++      ['Leading Across Difference', 'Inclusive Meeting Design', 'Whose Voice Is Missing?'],
++      ['Belonging by Design', 'Understanding Bias in Decisions', 'Allyship in Action', 'Planning Accessible Events'],
++    ],
++    'Leadership Frameworks': [
++      ['Finding Your Leadership Style', 'Situational Leadership Lab', 'Values-Based Decision Making', 'Stages of Team Development'],
++      ['The Servant Leader Model', 'Systems Thinking for Clubs', 'Leading Change in Small Steps'],
++    ],
++    'Additional Workshops': [
++      ['Budgeting for Student Groups', 'Time Management Reset', 'Networking Without the Awkwardness', 'Wellbeing for Busy Leaders',
++        'Recruiting and Retaining Members', 'Delegation Clinic'],
++      ['Goal Setting That Sticks', 'Project Planning Sprint', 'Design Thinking Jam', 'Managing Up', 'Community Partnership Panel',
++        'Public Service Pathways', 'Handing Over: Leadership Transitions'],
++    ],
++  };
++  const CORE = CATEGORIES.filter((c) => c.type === 'Core').map((c) => c.name);
++
++  /** One cohort of 60 in the same `db` shape Store.js hands the engine. */
++  function build() {
++    const rand = generator(20261113);
++    const int = (lo, hi) => lo + Math.floor(rand() * (hi - lo + 1));
++    const pick = (list) => list[Math.floor(rand() * list.length)];
++    const shuffle = (list) => {
++      const a = list.slice();
++      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
++      return a;
++    };
++    const many = (n, fn) => Array.from({ length: n }, fn);
++    const hex = () => 'w' + many(8, () => '0123456789abcdef'[int(0, 15)]).join('');
++    const plain = (w) => '[' + w.category + '] ' + w.title;
++
++    // Workshops: two a week for ten or eleven weeks each term.
++    const workshops = [];
++    [0, 1].forEach((termIndex) => {
++      const titles = [];
++      Object.keys(CATALOGUE).forEach((category) => CATALOGUE[category][termIndex].forEach((title) => titles.push({ category: category, title: title })));
++      const first = termIndex === 0 ? new Date(2026, 8, 8) : new Date(2027, 0, 25);
++      while (first.getDay() !== 1) first.setDate(first.getDate() + 1);   // the first Monday
++      shuffle(titles).forEach((w, i) => {
++        const offset = Math.floor(i / 2) * 7 + (i % 2 === 0 ? int(0, 1) : int(2, 3));   // Mon/Tue, then Wed/Thu
++        const date = new Date(first.getFullYear(), first.getMonth(), first.getDate() + offset);
++        workshops.push({ id: hex(), title: w.title, category: w.category, date: date, aliases: [], year: yearOf(date), term: termOf(date), dateGuessed: false });
++      });
++    });
++    const held = workshops.filter((w) => w.date < NOW);
++
++    // People.
++    const used = {};
++    used[STUDENT.email] = true;
++    function person() {
++      for (;;) {
++        const first = pick(FIRST), last = pick(LAST);
++        const email = (first + '.' + last).toLowerCase() + '@example.edu';
++        if (used[email]) continue;
++        used[email] = true;
++        return { first: first, last: last, email: email, sid: '90' + String(int(10000000, 99999999)) };
++      }
++    }
++
++    const roster = [], rosterNoEmail = [], responses = [];
++
++    /** One form response, sent the evening of the workshop or a day or two later. */
++    function respond(p, w, answer) {
++      const ts = new Date(w.date.getFullYear(), w.date.getMonth(), w.date.getDate() + (rand() < 0.7 ? 0 : int(1, 2)), int(17, 22), int(0, 59), int(0, 59));
++      responses.push({ ts: ts, email: p.email, first: p.first, last: p.last, answer: answer || plain(w), source: 'Responses · ' + w.term + ' ' + w.date.getFullYear() });
++    }
++
++    /** `cores` core categories (one workshop each) plus `extras` other workshops, leaning towards Additional. */
++    function attend(p, cores, extras, leaveGap) {
++      const order = shuffle(CORE);
++      const missed = leaveGap ? order.slice(cores) : [];   // core categories this student never gets to
++      const pool = held.filter((w) => missed.indexOf(w.category) === -1);
++      const chosen = [];
++      order.slice(0, cores).forEach((category) => chosen.push(pick(pool.filter((w) => w.category === category))));
++      for (let i = 0; i < extras; i++) {
++        const rest = pool.filter((w) => chosen.indexOf(w) === -1);
++        if (!rest.length) break;
++        const additional = rest.filter((w) => w.category === 'Additional Workshops');
++        chosen.push(pick(rest.concat(additional, additional)));
++      }
++      chosen.forEach((w) => respond(p, w));
++    }
++
++    /** kind → [core categories, extra workshops, reflection, alt] */
++    function profile(kind) {
++      if (kind === 'beyond') return [4, int(5, 7), true, false];
++      if (kind === 'complete') return [4, 3, true, false];
++      if (kind === 'reflection') return [4, 3, false, false];
++      if (kind === 'alt-core') return [3, 3, true, true];        // the Alternative Assignment covers the missing core category
++      if (kind === 'alt-elective') return [4, 2, false, true];   // …or the last elective
++      if (kind === 'none') return [0, 0, false, false];
++      const cores = int(0, 4);
++      return [cores, cores === 4 ? int(0, 2) : cores === 0 ? int(1, 3) : int(0, 3), false, false];
++    }
++    function enrol(kind) {
++      const p = person();
++      const [cores, extras, reflection, alt] = profile(kind);
++      const row = { year: YEAR, first: p.first, last: p.last, email: p.email, sid: p.sid, reflection: reflection, alt: alt, notes: '' };
++      roster.push(row);
++      attend(p, cores, extras, kind === 'alt-core');
++      return row;
++    }
++
++    const finished = [].concat(many(3, () => enrol('beyond')), many(9, () => enrol('complete')), many(6, () => enrol('reflection')), [enrol('alt-core'), enrol('alt-elective')]);
++    const inProgress = many(31, () => enrol('progress'));
++    many(7, () => enrol('none'));
++
++    // The student page's student: three core categories and two electives done (5 of 7), Leadership Frameworks still to do.
++    roster.push(Object.assign({ year: YEAR, reflection: false, alt: false, notes: '' }, STUDENT));
++    ['Communication', 'Conflict Resolution & Feedback', 'DEIB & Leadership'].forEach((c) => respond(STUDENT, held.find((w) => w.category === c)));
++    held.filter((w) => w.category === 'Additional Workshops').slice(0, 2).forEach((w) => respond(STUDENT, w));
++
++    // ---------- things for the Needs attention tab ----------
++    const find = (title) => workshops.find((w) => w.title === title);
++
++    // 1. A mistyped roster email: the roster says "thistlewod", the student submits as "thistlewood".
++    roster.push({ year: YEAR, first: 'Wren', last: 'Thistlewood', email: 'wren.thistlewod@example.edu', sid: '9047712086', reflection: false, alt: false, notes: '' });
++    const wren = { first: 'Wren', last: 'Thistlewood', email: 'wren.thistlewood@example.edu' };
++    [held[1], held[6], held[11]].forEach((w) => respond(wren, w));
++
++    // 2. Someone who submits forms but was never added to the roster.
++    const pip = { first: 'Pip', last: 'Calloway-Finch', email: 'pip.callowayfinch@example.edu' };
++    [held[3], held[9]].forEach((w) => respond(pip, w));
++
++    // 3. Answers that match no workshop: an old option name, and a session that was never added.
++    const budgeting = find('Budgeting for Student Groups');
++    shuffle(inProgress).slice(0, 5).forEach((p) => respond(p, budgeting, '[Additional Workshops] Budgeting for Student Orgs'));
++    shuffle(inProgress).slice(0, 2).forEach((p) => respond(p, held[12], '[Additional Workshops] Alumni Fireside Chat'));
++
++    // 4. A possible duplicate: the same session added twice with a typo, and answers split between the two.
++    const mediation = find('Mediation Basics for Teams');
++    const typo = Object.assign({}, mediation, { id: hex(), title: 'Mediation Basics for Team', date: new Date(mediation.date), aliases: [] });
++    workshops.push(typo);
++    responses.filter((r) => r.answer === plain(mediation)).forEach((r, i) => { if (i % 3 === 0) r.answer = plain(typo); });
++
++    // 5. Missing details: two students without an ID and a roster row without an email.
++    inProgress[3].sid = '';
++    inProgress[17].sid = '';
++    rosterNoEmail.push({ year: YEAR, first: 'Odin', last: 'Marchbanks', email: '', sid: '9031180254', reflection: false, alt: false, notes: '' });
++
++    // 6. A few people pressed submit twice (the engine counts these once).
++    [finished[0], inProgress[5], inProgress[20]].forEach((p) => {
++      const mine = responses.filter((r) => r.email === p.email);
++      if (mine.length) responses.push(Object.assign({}, mine[0], { ts: new Date(mine[0].ts.getTime() + 4 * 60000) }));
++    });
++
++    // Attendance an admin added by hand, and a couple of notes.
++    const paper = inProgress[8], paperWs = held.find((w) => !responses.some((r) => r.email === paper.email && r.answer === plain(w)));
++    responses.push({ ts: new Date(paperWs.date.getFullYear(), paperWs.date.getMonth(), paperWs.date.getDate(), 12), email: paper.email, first: paper.first, last: paper.last, answer: optionText(paperWs), source: 'Manual entries' });
++    paper.notes = 'Signed in on paper at the ' + paperWs.title + ' session; the form link was not working on their phone.';
++    inProgress[1].notes = 'Studying away in spring. Plans to finish every requirement this fall.';
++    finished[18].notes = 'Alternative Assignment approved in October (missed the last core session for a family event).';
++
++    // ---------- everything else the app keeps ----------
++    const admins = [
++      { email: 'marigold.ashby@example.edu', name: 'Marigold Ashby', addedOn: '' },
++      { email: 'corwin.vale@example.edu', name: 'Corwin Vale', addedOn: new Date(2026, 7, 24, 10, 5) },
++      { email: 'priya.lindqvist@example.edu', name: 'Priya Lindqvist', addedOn: new Date(2026, 8, 2, 15, 40) },
++    ];
++    const entry = (when, who, action, details) => ({ when: when, who: who, action: action, details: typeof details === 'string' ? details : JSON.stringify(details) });
++    const log = [
++      entry(new Date(2026, 10, 12, 16, 12), admins[1].email, 'add attendance', { year: YEAR, email: paper.email, workshop: paperWs.title }),
++      entry(new Date(2026, 10, 12, 16, 10), admins[1].email, 'edit notes', { year: YEAR, email: paper.email }),
++      entry(new Date(2026, 10, 4, 9, 31), admins[2].email, 'set reflection', { year: YEAR, email: finished[4].email, value: true }),
++      entry(new Date(2026, 9, 27, 14, 2), admins[0].email, 'add workshop', { year: YEAR, title: typo.title }),
++      entry(new Date(2026, 9, 12, 11, 48), admins[2].email, 'set alt', { year: YEAR, email: finished[18].email, value: true }),
++      entry(new Date(2026, 8, 3, 10, 20), admins[0].email, 'import students', { year: YEAR, rows: 60 }),
++      entry(new Date(2026, 7, 31, 13, 15), admins[0].email, 'import workshops', { year: YEAR, rows: 41 }),
++      entry(new Date(2026, 7, 24, 10, 0), admins[0].email, 'create year', YEAR),
++    ];
++    return {
++      years: [{ year: YEAR }],
++      workshops: workshops, roster: roster, rosterNoEmail: rosterNoEmail, responses: responses, dismissed: [],
++      forms: [{ year: YEAR, term: 'Fall', formId: 'sample-fall', deadline: null }, { year: YEAR, term: 'Spring', formId: 'sample-spring', deadline: null }],
++      accepting: { Fall: true, Spring: false },
++      settings: { 'Contact email': 'bsla@example.edu', 'Issues form URL': SAMPLE_URL + 'report-a-problem', 'Instructions URL': SAMPLE_URL + 'instructions' },
++      admins: admins, owner: admins[0].email, log: log,
++    };
++  }
++
++  // ---------- the stand-in backend ----------
++
++  const db = build();
++  const ME = db.owner;   // the viewer acts as the permanent admin
++  let version = 1;
++  const pack = (obj) => JSON.stringify(obj);
++  const iso = (d) => (d ? d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') : '');
++  const stamp = () => { db.fetchedAt = (version === 1 ? NOW : new Date()).toISOString(); db.signature = 'sample-' + version; };
++  stamp();
++
++  /** Make a change (in memory only) and record it under Recent changes. */
++  function write(action, details, fn) {
++    const result = fn();
++    db.log.unshift({ when: new Date(), who: ME, action: action, details: typeof details === 'string' ? details : JSON.stringify(details) });
++    version++;
++    stamp();
++    return result;
++  }
++  const unavailable = () => { throw new Error(UNAVAILABLE); };
++
++  // Forms: there are none. The Workshops tab shows a pretend one per term (title, open/closed, deadline).
++  const formFor = (term) => db.forms.find((f) => f.term === term);
++  const pastDeadline = (term) => { const dl = deadlineFor(db, YEAR, term); return !!dl && NOW > deadlineEnd(dl.date); };
++  const termCount = (term) => db.workshops.filter((w) => w.term === term).length;
++  function formStatus(term) {
++    const dl = deadlineFor(db, YEAR, term);
++    return {
++      term: term, exists: true, ok: true, label: termLabel(YEAR, term), title: 'BSLA Workshop Assessment | ' + termLabel(YEAR, term),
++      editUrl: SAMPLE_URL + 'form', liveUrl: SAMPLE_URL + 'form', accepting: !!db.accepting[term], count: termCount(term), inSync: true,
++      deadline: dl ? iso(dl.date) : '', deadlineAuto: !!(dl && dl.auto), pastDeadline: pastDeadline(term),
++    };
++  }
++  const allForms = () => ['Fall', 'Spring'].map(formStatus);
++  /** The pretend forms always list the current workshops, so a "sync" has nothing left to do. */
++  const synced = (terms) => terms.filter((t, i) => t && terms.indexOf(t) === i).map((t) => ({ term: t, count: termCount(t) }));
++
++  // ---------- student page (same shape as trackerData_ / studentModel_ in Code.js) ----------
++
++  const STUDENT_LABELS = { 'Communication': 'Communication', 'Conflict Resolution & Feedback': 'Conflict & Feedback', 'DEIB & Leadership': 'DEIB', 'Leadership Frameworks': 'Frameworks', 'Additional Workshops': 'Additional' };
++  const longYear = (y) => y.replace(/^AY(\d\d)-(\d\d)$/, '20$1–$2');
++
++  function studentModel(email) {
++    const view = studentView(computeYear(db, YEAR), email);
++    const s = view.student;
++    const term = termOf(NOW), dl = deadlineFor(db, YEAR, term);
++    const open = !!db.accepting[term];
++    const roles = {};
++    s.attended.forEach((a) => { roles[a.id] = a.role; });
++    return {
++      state: 'ok', preview: null, admin: false, year: YEAR, years: [{ year: YEAR, label: longYear(YEAR) }],
++      student: { firstName: s.first, lastName: s.last },
++      pending: s.pending,
++      programYear: longYear(YEAR),
++      updatedAt: db.fetchedAt,
++      reflectionSubmitted: s.reflection,
++      rules: { electivesNeeded: view.rules.electivesRequired },
++      alt: { has: s.alt, covers: s.altCovers },
++      semesters: view.terms.map((t) => ({ id: t.term.toLowerCase(), label: t.label })),
++      links: {
++        assessmentForm: open ? SAMPLE_URL + 'form' : '', assessmentDue: open && dl ? shortDate_(dl.date) : '',
++        instructionsDoc: db.settings['Instructions URL'] || '', issuesForm: db.settings['Issues form URL'] || '', contactEmail: db.settings['Contact email'],
++      },
++      categories: view.categories.map((c) => ({
++        id: c.name, name: c.name, short: STUDENT_LABELS[c.name] || c.short, core: c.type === 'Core', required: c.required,
++        workshops: view.workshops.filter((w) => w.category === c.name).map((w) => ({ id: w.id, semester: w.term.toLowerCase(), date: iso(w.date), title: w.title })),
++      })),
++      attended: s.attended.map((a) => a.id),
++      roles: roles,
++    };
++  }
++
++  // ---------- admin payloads (same shape as adminPayload_ / patch_ in Code.js) ----------
++
++  function adminPayload() {
++    const names = {};
++    db.admins.forEach((a) => { names[a.email] = a.name; });
++    return {
++      year: YEAR, current: YEAR, isPast: false, years: [YEAR],
++      result: computeYear(db, YEAR, NOW),
++      forms: ['Fall', 'Spring'].map((t) => ({ term: t, exists: true })),
++      settings: db.settings, names: names,
++      admins: db.admins.map((a) => ({ email: a.email, name: a.name || '', owner: a.email === db.owner, addedOn: a.addedOn || '' })),
++      log: db.log.slice(0, 100),
++      backendUrl: SAMPLE_URL + 'backend-sheet',
++      fetchedAt: db.fetchedAt, signature: db.signature,
++    };
++  }
++  const fresh = (extra) => pack(Object.assign(adminPayload(), extra || {}));
++
++  /** The small answer to a quick edit: the students it touched plus the numbers that may have moved. */
++  function patch(base, emails, extra) {
++    const result = computeYear(db, YEAR, NOW);
++    const want = new Set(emails.map(normalizeEmail_));
++    return pack(Object.assign({
++      patch: true, base: base, signature: db.signature, year: YEAR,
++      students: result.students.filter((st) => want.has(st.email)),
++      pending: result.pending, summary: result.summary, issues: result.issues,
++      attendance: result.workshops.map((w) => [w.id, w.attendance]),
++      log: db.log.slice(0, 100),
++    }, extra || {}));
++  }
++
++  // ---------- helpers for writes ----------
++
++  const VALID_EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
++  function rosterRow(email) {
++    const row = db.roster.find((r) => r.email === email);
++    if (!row) throw new Error(email + ' is not on the ' + YEAR + ' roster.');
++    return row;
++  }
++  function workshop(id) {
++    const w = db.workshops.find((x) => x.id === id);
++    if (!w) throw new Error('Workshop not found.');
++    return w;
++  }
++  function cleanStudent(s) {
++    const email = normalizeEmail_(s.email);
++    if (!VALID_EMAIL.test(email)) throw new Error('"' + (s.email || '') + '" isn\'t a valid email.');
++    return { first: String(s.first || '').trim(), last: String(s.last || '').trim(), email: email, sid: String(s.sid || '').replace(/\s/g, '') };
++  }
++  function cleanWorkshop(input) {
++    const date = toDate_(input.date);
++    if (!date) throw new Error('Every workshop needs a date.');
++    if (yearOf(date) !== YEAR) throw new Error(shortDate_(date) + ', ' + date.getFullYear() + ' is in ' + yearOf(date) + ', not ' + YEAR + '.');
++    const title = String(input.title || '').replace(/\s+/g, ' ').trim();
++    if (!title) throw new Error('Give the workshop a title.');
++    const category = categoryFor(input.category);
++    if (!category) throw new Error('"' + (input.category || '') + '" isn\'t a category. Use one of: ' + CATEGORIES.map((c) => c.name).join(', ') + '.');
++    return { date: date, title: title, category: category, term: termOf(date), year: YEAR };
++  }
++  const newId = () => 'w' + Math.random().toString(16).slice(2, 10).padEnd(8, '0');
++  const bothTexts = (w) => [optionText(w), '[' + w.category + '] ' + w.title];
++  const newRow = (s) => Object.assign({ year: YEAR, reflection: false, alt: false, notes: '' }, s);
++
++  // ---------- the calls the pages make (same names and arguments as API_ in Code.js) ----------
++
++  const API = {
++    apiMyPage() { return pack(studentModel(STUDENT.email)); },
++    apiGetYear() { return fresh(); },
++    apiRefresh() { return fresh(); },
++    apiVersion() { return pack({ signature: db.signature }); },
++    apiOnRoster() { return pack({ onRoster: false }); },
++    apiFormStatus() { return pack({ forms: allForms() }); },
++
++    // Years and forms
++    apiCreateYear: unavailable,
++    apiDeleteYear: unavailable,
++    apiCreateForm: unavailable,
++    apiSetAccepting(year, term, on) {
++      if (on && pastDeadline(term)) throw new Error('The ' + termLabel(YEAR, term) + ' deadline has passed. Move the deadline first, and the form reopens.');
++      write(on ? 'open form' : 'close form', termLabel(YEAR, term), () => { db.accepting[term] = !!on; });
++      return pack({ forms: allForms(), toast: termLabel(YEAR, term) + ' form ' + (on ? 'is accepting responses' : 'is closed') });
++    },
++    apiSetDeadline(year, term, value) {
++      const date = value ? toDate_(value) : null;
++      if (value && !date) throw new Error('That date doesn\'t look right.');
++      write('set deadline', termLabel(YEAR, term) + ': ' + (value || 'automatic'), () => { formFor(term).deadline = date; });
++      const dl = deadlineFor(db, YEAR, term);
++      return pack({ forms: allForms(), toast: termLabel(YEAR, term) + ' deadline: ' + (dl ? deadlineLine(YEAR, term, dl.date).replace(/^.* by /, '').replace(/ at .*$/, '') + (dl.auto ? ' (automatic)' : '') : 'none yet') });
++    },
++    apiSyncForms() { return pack({ synced: synced(['Fall', 'Spring']), forms: allForms() }); },
++
++    // Students
++    apiSetFlag(year, email, flag, value) {
++      const base = db.signature;
++      const key = { reflection: 'reflection', alt: 'alt' }[flag];
++      if (!key) throw new Error('Unknown checkbox.');
++      email = normalizeEmail_(email);
++      write('set ' + flag, { year: YEAR, email: email, value: !!value }, () => { rosterRow(email)[key] = !!value; });
++      return patch(base, [email]);
++    },
++    apiSetNotes(year, email, notes) {
++      const base = db.signature;
++      email = normalizeEmail_(email);
++      write('edit notes', { year: YEAR, email: email }, () => { rosterRow(email).notes = String(notes || ''); });
++      return patch(base, [email]);
++    },
++    apiSaveStudent(year, originalEmail, student) {
++      const s = cleanStudent(student);
++      const original = normalizeEmail_(originalEmail);
++      if (db.roster.some((r) => r.email === s.email && r.email !== original)) throw new Error(s.email + ' is already on the ' + YEAR + ' roster.');
++      write(original ? 'edit student' : 'add student', { year: YEAR, email: s.email, was: original || undefined }, () => {
++        if (original) Object.assign(rosterRow(original), s); else db.roster.push(newRow(s));
++      });
++      return fresh();
++    },
++    apiImportStudents(year, rows) {
++      const clean = rows.map(cleanStudent);
++      let added = 0, updated = 0;
++      write('import students', { year: YEAR, rows: clean.length }, () => {
++        const seen = {};
++        clean.forEach((s) => {
++          if (seen[s.email]) return;
++          seen[s.email] = true;
++          const row = db.roster.find((r) => r.email === s.email);
++          if (row) { Object.assign(row, s); updated++; } else { db.roster.push(newRow(s)); added++; }
++        });
++      });
++      return fresh({ toast: added + ' added, ' + updated + ' updated' });
++    },
++    apiRemoveStudent(year, email) {
++      email = normalizeEmail_(email);
++      write('remove student', { year: YEAR, email: email }, () => { db.roster.splice(db.roster.indexOf(rosterRow(email)), 1); });
++      return fresh();
++    },
++    apiAddManualEntry(year, email, workshopId, note) {
++      const base = db.signature;
++      email = normalizeEmail_(email);
++      const w = workshop(workshopId);
++      const person = db.roster.find((r) => r.email === email) || {};
++      const ts = new Date(w.date);
++      ts.setHours(12, 0, 0, 0);   // dated on the workshop's day so it lands in the right year and term
++      write('add attendance', { year: YEAR, email: email, workshop: w.title }, () => db.responses.push({
++        ts: ts, email: email, first: person.first || '', last: person.last || '', answer: optionText(w), source: 'Manual entries', addedBy: ME, note: String(note || ''),
++      }));
++      return patch(base, [email]);
++    },
++    apiRemoveManualEntry(year, email, workshopId) {
++      const base = db.signature;
++      email = normalizeEmail_(email);
++      const w = workshop(workshopId);
++      const texts = new Set(bothTexts(w).concat(w.aliases).map(textKey_));
++      const mine = (r) => r.source === 'Manual entries' && normalizeEmail_(r.email) === email && texts.has(textKey_(r.answer));
++      if (!db.responses.some(mine)) throw new Error('Only attendance added by hand can be removed here.');
++      write('remove attendance', { year: YEAR, email: email, workshop: w.title }, () => { db.responses = db.responses.filter((r) => !mine(r)); });
++      return patch(base, [email]);
++    },
++
++    // Workshops
++    apiSaveWorkshop(year, input) {
++      const next = cleanWorkshop(input);
++      const old = input.id ? workshop(input.id) : null;
++      const id = old ? old.id : newId();
++      const oldTerm = old && old.term;
++      write(old ? 'edit workshop' : 'add workshop', { year: YEAR, title: next.title }, () => {
++        if (old) {
++          // Answers already submitted under the old name (with or without its date) keep counting.
++          const before = bothTexts(old);
++          Object.assign(old, next, { dateGuessed: false });
++          const now = bothTexts(old).concat(old.aliases).map(textKey_);
++          before.forEach((t) => { if (now.indexOf(textKey_(t)) === -1) old.aliases.push(t); });
++        } else {
++          db.workshops.push(Object.assign({ id: id, aliases: (input.aliases || []).slice(), dateGuessed: false }, next));
++        }
++      });
++      return fresh({ synced: synced([next.term, oldTerm]), savedId: id });
++    },
++    apiImportWorkshops(year, rows) {
++      const clean = rows.map(cleanWorkshop);
++      const have = new Set(db.workshops.map((w) => textKey_(w.title) + '|' + w.date.toDateString()));
++      let added = 0;
++      write('import workshops', { year: YEAR, rows: clean.length }, () => clean.forEach((w) => {
++        const k = textKey_(w.title) + '|' + w.date.toDateString();
++        if (have.has(k)) return;
++        have.add(k);
++        db.workshops.push(Object.assign({ id: newId(), aliases: [], dateGuessed: false }, w));
++        added++;
++      }));
++      return fresh({ synced: synced(['Fall', 'Spring']), toast: added + ' workshop' + (added === 1 ? '' : 's') + ' added' + (clean.length > added ? ', ' + (clean.length - added) + ' already there' : '') });
++    },
++    apiMergeWorkshops(year, keepId, dropId) {
++      const keep = workshop(keepId), drop = workshop(dropId);
++      if (keep === drop) throw new Error('Pick two different workshops.');
++      write('merge workshops', { year: YEAR, keep: keep.title, merged: drop.title }, () => {
++        const aliases = keep.aliases.concat(bothTexts(drop), drop.aliases);
++        keep.aliases = aliases.filter((a, i) => aliases.map(textKey_).indexOf(textKey_(a)) === i);
++        db.workshops.splice(db.workshops.indexOf(drop), 1);
++      });
++      return fresh({ synced: synced([keep.term, drop.term]) });
++    },
++    apiDeleteWorkshop(year, id, force) {
++      const w = workshop(id);
++      const used = (computeYear(db, YEAR).workshops.find((x) => x.id === id) || {}).attendance || 0;
++      if (used && !force) throw new Error(used + ' student' + (used === 1 ? '' : 's') + ' attended ' + w.title + '. Confirm to delete it anyway.');
++      const keys = new Set(bothTexts(w).concat(w.aliases).map(textKey_));
++      write('delete workshop', { year: YEAR, title: w.title, attendance: used }, () => {
++        db.workshops.splice(db.workshops.indexOf(w), 1);
++        db.responses = db.responses.filter((r) => !(r.source === 'Manual entries' && keys.has(textKey_(r.answer))));
++        keys.forEach((k) => db.dismissed.push('unknown:' + YEAR + ':' + k));   // its old answers stay quiet
++      });
++      return fresh({ synced: synced([w.term]), toast: 'Deleted ' + w.title });
++    },
++    apiConfirmDates(year, ids) {
++      write('confirm dates', { year: YEAR, count: ids.length }, () => ids.forEach((id) => { workshop(id).dateGuessed = false; }));
++      return fresh();
++    },
++
++    // Needs attention
++    apiResolveUnknown(year, answer, mode, data) {
++      if (mode !== 'alias') return API.apiSaveWorkshop(year, Object.assign({}, data, { aliases: [answer] }));
++      const w = workshop(data.workshopId);
++      write('match answer to workshop', { year: YEAR, answer: answer, workshop: w.title }, () => { w.aliases.push(answer); });
++      return fresh();
++    },
++    apiSetRosterEmail(year, person, email) {
++      const base = db.signature;
++      email = normalizeEmail_(email);
++      if (!VALID_EMAIL.test(email)) throw new Error('"' + email + '" isn\'t a valid email.');
++      if (db.roster.some((r) => r.email === email)) throw new Error(email + ' is already on the ' + YEAR + ' roster.');
++      const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
++      const row = db.rosterNoEmail.find((r) => same(r.first, person.first) && same(r.last, person.last) && same(r.sid, person.sid));
++      if (!row) throw new Error('That roster row changed. Refresh and try again.');
++      write('add missing email', { year: YEAR, email: email }, () => {
++        db.rosterNoEmail.splice(db.rosterNoEmail.indexOf(row), 1);
++        row.email = email;
++        db.roster.push(row);
++      });
++      return patch(base, [email], { toast: 'Email added for ' + (person.first || email) });
++    },
++    apiSetSid(year, email, sid) {
++      const base = db.signature;
++      email = normalizeEmail_(email);
++      write('set student id', { year: YEAR, email: email }, () => { rosterRow(email).sid = String(sid || '').replace(/\s/g, ''); });
++      return patch(base, [email], { toast: 'Student ID saved' });
++    },
++    apiFixRosterEmail(year, rosterEmail, submittedEmail) {
++      rosterEmail = normalizeEmail_(rosterEmail); submittedEmail = normalizeEmail_(submittedEmail);
++      write('fix roster email', { year: YEAR, from: rosterEmail, to: submittedEmail }, () => { rosterRow(rosterEmail).email = submittedEmail; });
++      return fresh();
++    },
++    apiDismiss(year, key, undo) {
++      const base = db.signature;
++      write(undo ? 'restore item' : 'dismiss item', key, () => {
++        if (undo) db.dismissed = db.dismissed.filter((k) => k !== key); else db.dismissed.push(key);
++      });
++      return patch(base, []);
++    },
++
++    // Settings
++    apiSaveSettings(year, changes) {
++      const keys = Object.keys(changes).filter((k) => ['Contact email', 'Issues form URL', 'Instructions URL'].indexOf(k) !== -1);
++      write('edit settings', keys.join(', '), () => keys.forEach((k) => { db.settings[k] = String(changes[k] || '').trim(); }));
++      return fresh();
++    },
++    apiAddAdmin(year, email) {
++      email = normalizeEmail_(email);
++      if (!VALID_EMAIL.test(email)) throw new Error('"' + email + '" isn\'t a valid email.');
++      if (db.admins.some((a) => a.email === email)) throw new Error(email + ' is already an admin.');
++      write('add admin', email, () => db.admins.push({ email: email, name: '', addedOn: new Date() }));
++      return fresh({ toast: 'Added ' + email });
++    },
++    apiRemoveAdmin(year, email) {
++      email = normalizeEmail_(email);
++      if (email === db.owner) throw new Error(email + ' is a permanent admin and can\'t be removed.');
++      write('remove admin', email, () => { db.admins = db.admins.filter((a) => a.email !== email); });
++      return fresh();
++    },
++  };
++
++  /** Answers one call the way the server would (JSON text, after a short pause), without leaving the page. */
++  function call(name, args) {
++    return new Promise((resolve, reject) => setTimeout(() => {
++      try {
++        if (!Object.prototype.hasOwnProperty.call(API, name)) throw new Error('Unknown action: ' + name);
++        resolve(API[name].apply(null, JSON.parse(JSON.stringify(args || []))));   // arguments are copied, as they are on the way to the server
++      } catch (err) { reject(err); }
++    }, 140));
++  }
++
++  // ---------- on the page: who the viewer is, the notice, and links that lead nowhere ----------
++
++  if (typeof document !== 'undefined') {
++    const M = window.MODEL;
++    M.me = ME;
++    let timer;
++    const say = (text) => {
++      let t = document.querySelector('.demo-toast');
++      if (!t) { t = document.createElement('div'); t.className = 'demo-toast'; t.setAttribute('role', 'status'); }
++      (document.querySelector('dialog[open]') || document.body).append(t);   // an open drawer or modal sits above the page
++      t.textContent = text;
++      t.hidden = false;
++      clearTimeout(timer);
++      timer = setTimeout(() => { t.hidden = true; }, 3200);
++    };
++    // Links to a Form, Sheet or Doc, and links into the real app (anything but this page's own address), don't open.
++    const app = String(M.url || '').split('?')[0];
++    document.addEventListener('click', (e) => {
++      const a = e.target.closest && e.target.closest('a[href]');
++      if (!a) return;
++      const href = a.getAttribute('href');
++      if (href.indexOf(SAMPLE_URL) !== 0 && !(app && href.indexOf(app) === 0 && href !== M.url)) return;
++      e.preventDefault();
++      e.stopPropagation();
++      say(UNAVAILABLE);
++    }, true);
++    document.addEventListener('DOMContentLoaded', () => {
++      const note = document.createElement('div');
++      note.className = 'demo-note';
++      note.innerHTML = '<b>Sample data.</b> Every name, email and record on this page is invented. Changes reset when the page reloads.';
++      const slot = document.querySelector('[data-notice]');   // student page: where its notices go; dashboard: top of the page
++      if (slot) slot.before(note);
++      else { note.style.margin = '0 0 16px'; document.querySelector('main').prepend(note); }
++    });
++  }
++
++  return { call: call, db: db, NOW: NOW, YEAR: YEAR, STUDENT: STUDENT.email };
++})();
++</script>
+--- a/Student.html
++++ b/Student.html
+@@ -48,6 +48,7 @@
+ <script>
+   window.MODEL = <?!= modelJson ?>;
+ </script>
++<?!= demoHtml ?>
+   <header class="topbar">
+     <div class="wrap topbar-inner">
+       <a class="brand" href="#" aria-label="BSLA Workshop Tracker — home" data-home>
+@@ -493,6 +494,7 @@
+   (function boot() {
+     const done = (m) => { document.body.classList.remove('booting'); m.url = m.url || MODEL.url; showModel(m); };
+     if (!MODEL.boot) { done(MODEL); return; }
++    if (MODEL.demo) { DemoApi.call('apiMyPage', []).then((json) => done(JSON.parse(json))); return; }   // sample data: answered in the page (Demo.html), never by the server
+     if (!(window.google && google.script && google.script.run)) return;   // local preview: stay on the skeleton
+     const t0 = performance.now();
+     google.script.run
