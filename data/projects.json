@@ -54,7 +54,7 @@
   {
     "slug": "followcut",
     "name": "FollowCut",
-    "label": "Meta AI hackathon · live page",
+    "label": "Hackathon · Meta AI, Indie track",
     "hackathon": true,
     "media": {
       "kind": "image",
@@ -63,7 +63,7 @@
     },
     "one": "Type who the video is about and it cuts a beat-synced vertical edit that follows them.",
     "why": "Hours of trip footage hide a few moments worth reliving. I wanted an edit centred on the people I love, without scrubbing through all of it.",
-    "how": "SAM 3.1 segments the named person in every clip. A model scores 4, 6 and 8-beat moments, rejects look-alikes and returns a shot list on a 120 BPM grid. The renderer follows the subject with a smoothed crop and grades only them.",
+    "how": "SAM 3.1 segments the named person in every clip. Candidate 4, 6 and 8-beat moments are scored on how present, clear and large the subject is. A model then picks the shots, rejects look-alikes and returns a shot list on a 120 BPM grid. The renderer follows the subject with a smoothed crop and grades only them.",
     "stack": "Python · PyTorch · SAM 3.1 · OpenCV · ffmpeg · Next.js",
     "results": "0.42 s per frame on an M5 Pro; a full run segments about 1,200 frames. Meta Global AI Developer Hackathon 2026, Indie track.",
     "links": [
@@ -85,7 +85,7 @@
     "media": {
       "kind": "bars",
       "title": "Exact DSM-5 code accuracy",
-      "alt": "Bar chart: a local Llama-3.1-8B model scores 0.314 before fine-tuning and 0.543 after on 35 synthetic cases, and 0.300 before and 0.700 after on 10 held-out cases.",
+      "alt": "Bar chart: a local Llama-3.1-8B model scores 0.314 on exact DSM-5 codes before fine-tuning and 0.543 after, on 35 synthetic cases.",
       "min": 0,
       "max": 1,
       "ticks": [
@@ -95,33 +95,23 @@
       ],
       "rows": [
         [
-          "base, 35 cases",
+          "base model",
           0.314,
           ""
         ],
         [
-          "tuned, 35 cases",
+          "after LoRA tuning",
           0.543,
-          "hi"
-        ],
-        [
-          "base, 10 held out",
-          0.3,
-          ""
-        ],
-        [
-          "tuned, 10 held out",
-          0.7,
           "hi"
         ]
       ],
-      "note": "synthetic cases"
+      "note": "35 synthetic cases"
     },
-    "one": "Can a general-purpose LLM be trained into a domain expert? A cohort of five models learns from a curriculum and debates each case to consensus.",
+    "one": "Can a general-purpose LLM be trained into a domain expert? A five-seat cohort of models learns from a curriculum and debates each case to consensus.",
     "why": "A neuropsychological evaluation takes a clinician hours and leaves patients waiting weeks. I wanted to see whether a small team of models could learn a specialty the way a trainee does.",
-    "how": "Five models from different families draft a neuropsychology report, debate it in rounds and vote toward a consensus threshold, with retrieval over a knowledge graph and a full audit trail. Separately, a LoRA adapter fine-tunes a local Llama-3.1-8B on synthetic cases.",
+    "how": "Five seats, filled by three models from two vendors, draft a neuropsychology report, debate it in rounds and vote toward a consensus threshold, with retrieval over a knowledge graph and a full audit trail. Separately, a LoRA adapter fine-tunes a local Llama-3.1-8B on synthetic cases.",
     "stack": "Python · MLX · LoRA · ChromaDB · NetworkX · GPT-4o-mini · Claude Haiku",
-    "results": "A LoRA adapter that trains 0.13% of the weights, in 19 minutes on a laptop, raised exact DSM-5 code accuracy from 31% to 54% on 35 synthetic cases. A minimal setup matched the full five-model debate at under 1% of the cost. The samples are small, so these are early results.",
+    "results": "A LoRA adapter that trains 0.13% of the weights, in about 18 minutes on a laptop, raised exact DSM-5 code accuracy from 31% to 54% on 35 synthetic cases. A minimal setup matched the full five-seat debate at under 1% of the cost on five cases. The samples are small, so these are early results.",
     "links": [
       [
         "Rose Hills research page",
@@ -158,16 +148,16 @@
   {
     "slug": "assistify",
     "name": "Assistify",
-    "label": "Hackathon, 2nd place",
+    "label": "2nd place · Baidu ERNIE hackathon",
     "hackathon": true,
     "media": {
       "kind": "image",
       "src": "media/assistify-slide.jpg",
       "alt": "Assistify home screen beside its results: 92% task completion in beta, 2nd place at the Baidu ERNIE hackathon"
     },
-    "one": "A voice and visual guide that helps older people use smartphone apps safely and on their own.",
+    "one": "A voice guide that reads the screen and helps older people use smartphone apps safely and on their own.",
     "why": "Phones assume a familiarity many older people do not have, and dense, confusing interfaces lock them out.",
-    "how": "It reads the phone screen, identifies the interface elements and anything suspicious, and guides the user with spoken narration and on-screen highlights. It remembers past interactions.",
+    "how": "It reads the phone screen, identifies the interface elements and anything suspicious, and guides the user with spoken narration. It remembers past interactions.",
     "stack": "Flutter · ERNIE-4.5-VL · Supabase · pgvector",
     "results": "92% task completion in beta. 2nd place, Baidu Ernie hackathon.",
     "links": [
@@ -184,7 +174,7 @@
   {
     "slug": "cortex",
     "name": "Cortex",
-    "label": "Cal Hacks",
+    "label": "Hackathon · Cal Hacks",
     "hackathon": true,
     "media": {
       "kind": "image",
@@ -206,7 +196,7 @@
   {
     "slug": "tododachi",
     "name": "Tododachi",
-    "label": "macOS app",
+    "label": "macOS app · personal tool",
     "hackathon": false,
     "media": {
       "kind": "image",
@@ -215,9 +205,9 @@
     },
     "one": "A native to-do app for the Mac.",
     "why": "I wanted a to-do system shaped around how I work, synced with the Apple Reminders already on my phone. So I built one, and a few friends and family use it now too.",
-    "how": "A corner icon opens a task panel with cards, categories, and Today, Focus and Overdue views. It works with Apple Reminders.",
+    "how": "A corner icon opens a task panel with cards, categories, and Today, Focus and Overdue views. My own build syncs with Apple Reminders; the public release does not yet.",
     "stack": "Swift · AppKit · HTML panel",
-    "results": "Six public releases so far, notarized for macOS.",
+    "results": "Seven public releases so far, notarized for macOS.",
     "links": [
       [
         "GitHub",
