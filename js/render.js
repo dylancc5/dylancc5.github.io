@@ -137,7 +137,8 @@ export function fillWork(D, key, still) {
 export function fillTracks(D, i) {
   const p = D.spotify.playlists[i]; if (!p) return;
   $$('.pls .row').forEach((r, j) => r.setAttribute('aria-pressed', j === i));
-  const pc = $('.plc'); pc.textContent = `${p.name} · ${p.count} tracks`; pc.appendChild(link('Open in Spotify ↗', 'https://open.spotify.com/playlist/' + p.id));
+  // the playlist's name and count are already in the list beside this, so only the link goes here
+  const pc = $('.plc'); pc.textContent = ''; pc.appendChild(link(`Open ${p.name} in Spotify ↗`, 'https://open.spotify.com/playlist/' + p.id));
   const box = $('.tracks'); box.textContent = ''; box.scrollTop = 0; box.setAttribute('aria-label', `Tracks in ${p.name}`);
   // agents build the rows you can see; the rest are already there when you scroll
   p.tracks.forEach((t, n) => { const r = h('div', n < 9 ? 'row' : 'row in ruled'); if (n < 9) r.dataset.b = 'row'; r.append(h('span', 'rn', t.name), h('span', 'ro', t.artists), h('span', 'ry', mmss(t.ms))); box.appendChild(r); });

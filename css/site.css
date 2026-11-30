@@ -237,7 +237,7 @@ button.row:hover .rn { color: var(--hov); }
 .pls .row[aria-pressed="true"] .rn { color: transparent; -webkit-text-stroke-color: var(--accent); text-shadow: 0 0 20px var(--glow); }
 .eqbox { height: 64px; margin-bottom: 14px; }
 .eqbox canvas { width: 100%; height: 100%; display: block; }
-.plc a { color: var(--fg); border-bottom: 1px solid var(--accent); margin-left: 10px; transition: color 0.2s, border-color 0.2s; }
+.plc a { color: var(--fg); border-bottom: 1px solid var(--accent); transition: color 0.2s, border-color 0.2s; }
 .plc a:hover { color: var(--hov); border-bottom-color: var(--hov); }
 .tracks { max-height: 452px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; padding: 0 8px 44px 0; -webkit-mask-image: linear-gradient(#000 calc(100% - 52px), transparent); mask-image: linear-gradient(#000 calc(100% - 52px), transparent); }
 .tracks .row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; padding: 10px 2px; }

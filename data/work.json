@@ -7,11 +7,11 @@
     "media": {
       "kind": "image",
       "src": "media/aws-slide.jpg",
-      "alt": "Type the test. An agent makes the call. Two browser windows on a live call with audio flowing both ways, a PASS verdict computed from packets and jitter, and the numbers: about 90 seconds a run, 6,700+ runs a year, about half a cent per run"
+      "alt": "Type the test. An agent makes the call. Two browser windows on a live call with audio flowing both ways, and a PASS verdict computed from packets and jitter"
     },
     "kick": "Amazon AWS · SDE intern",
     "title": "A QA agent that runs the tests",
-    "desc": "Built on Bedrock AgentCore. It turns plain language into automated QA flows and gives deterministic verdicts from WebRTC stats.",
+    "desc": "Built on Bedrock AgentCore. It turns plain language into automated QA flows that drive real browsers through a live WebRTC call.",
     "facts": [
       [
         "10 min → 90 s",
@@ -56,7 +56,7 @@
       ]
     ],
     "contribution": [
-      "Trained a contrastive neural net on 2,000+ job logs using Drain3 parsing to find failure patterns in unlabeled data.",
+      "Trained a contrastive neural net on Drain3-parsed job logs to surface recurring failure patterns.",
       "Integrated clustering, semantic embeddings and attention mapping to keep the results interpretable."
     ],
     "stack": "PyTorch · Drain3 · contrastive learning",
@@ -104,8 +104,8 @@
       ]
     ],
     "contribution": [
-      "Designed a verification engine that finds policies agents lack, compiles executable contracts, and injects fixes to reduce misalignment.",
-      "Built counterexample search over isolated Postgres sandboxes that produces ledger states an agent cannot tell apart, exposing hallucination. An independent evaluator scores completed work, harmful writes and redundant review."
+      "Built counterexample search over isolated Postgres sandboxes that produces ledger states an agent cannot tell apart, exposing hallucination.",
+      "An independent evaluator scores completed work, harmful writes and redundant review."
     ],
     "stack": "Python · Postgres · DuckDB · Docker",
     "links": []
@@ -122,7 +122,7 @@
     },
     "kick": "LG NOVA · Software engineer, contract",
     "title": "One searchable workspace for project knowledge",
-    "desc": "An internal knowledge and project intelligence platform that brings scattered project data, documents and updates into one searchable workspace.",
+    "desc": "An internal knowledge and project intelligence platform for scattered project data, documents and updates.",
     "facts": [],
     "contribution": [
       "Built the frontend for an AI-assisted tool that drafts approval requests: a type-first flow, drafts saved on the server, and tests, wired to the backend API.",
@@ -201,7 +201,7 @@
     ],
     "contribution": [
       "Built the project's first predictive model, for self-reported diabetic retinopathy: six pre-declared nested models, 20x5 repeated cross-validation and paired bootstrap intervals. Duration and treatment carry the signal; glucose-monitor data adds nothing over HbA1c.",
-      "Rebuilt 30 exploratory analyses into a tested pipeline that reproduces each earlier number before correcting it. Caught a label leak in the features and a survey-parsing bug that had tripled the food-insecurity rate."
+      "Rebuilt the exploratory analyses into a tested pipeline that reproduces each earlier number before correcting it. Caught a label leak in the features and a survey-parsing bug that had tripled the food-insecurity rate."
     ],
     "stack": "Python · scikit-learn · pandas",
     "links": [
@@ -239,7 +239,7 @@
       ]
     ],
     "contribution": [
-      "Led a multidisciplinary team from idea to deployment across 4 UC campuses.",
+      "Led a multidisciplinary team from idea to deployment.",
       "Built the Flutter app with GPS geofencing, a Supabase backend and SQLite caching for offline play. The classifier is served with FastAPI on Hugging Face."
     ],
     "stack": "Flutter · Supabase · EfficientNetV2 · FastAPI",
@@ -274,7 +274,7 @@
       ],
       [
         "4",
-        "criteria the critic scores"
+        "criteria the critic scores each section on"
       ],
       [
         "13",
@@ -282,8 +282,8 @@
       ]
     ],
     "contribution": [
-      "Built the report pipeline: seven agents from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.",
-      "Engineered the CriticAgent layer, which scores every section on accuracy, completeness, consistency and clarity, and a case memory that stores high-confidence reports as precedent."
+      "Built the report pipeline from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.",
+      "Engineered the CriticAgent layer, which scores every section on accuracy, completeness, consistency and clarity, and the case memory behind it."
     ],
     "stack": "CrewAI · CAMEL-AI · Qdrant · FastAPI",
     "links": [
@@ -322,7 +322,7 @@
       ]
     ],
     "contribution": [
-      "Deployed a YOLOv8 ball and hoop detector feeding a 15-feature extractor into an LSTM, with cooldown-based NMS for clip-level shot detection.",
+      "Built the 15-feature trajectory extractor between the detector and the classifier, with cooldown-based NMS for clip-level shot detection.",
       "Trained ScoringLSTMMaxPool with weighted cross-entropy loss and attention max pooling."
     ],
     "stack": "YOLOv8 · PyTorch · LSTM",
