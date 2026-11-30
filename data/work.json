@@ -137,10 +137,10 @@
     "role": "Machine learning researcher",
     "year": "2025",
     "media": {
-      "kind": "bars",
-      "title": "Retinopathy: cross-validated AUC",
-      "alt": "Bar chart of cross-validated AUC for predicting diabetic retinopathy. Age and study site alone 0.522; adding disease duration and treatment 0.723; adding HbA1c 0.724; adding glucose-monitor data 0.723; both 0.726; adding comorbidities 0.748.",
-      "min": 0.5,
+      "kind": "steps",
+      "title": "Retinopathy: AUC as data is added",
+      "note": "n = 816, 94 events",
+      "min": 0.45,
       "max": 0.8,
       "ticks": [
         0.5,
@@ -150,37 +150,49 @@
       ],
       "rows": [
         [
-          "age, study site",
+          "age, site",
           0.522,
+          0.494,
+          0.541,
           ""
         ],
         [
-          "+ duration, treatment",
+          "+ duration",
           0.723,
+          0.712,
+          0.732,
           "hi"
         ],
         [
           "+ HbA1c",
           0.724,
+          0.71,
+          0.733,
           "lo"
         ],
         [
-          "+ glucose monitor",
+          "+ monitor",
           0.723,
+          0.704,
+          0.735,
           "lo"
         ],
         [
           "+ both",
           0.726,
+          0.707,
+          0.738,
           "lo"
         ],
         [
-          "+ comorbidities",
+          "+ comorbid.",
           0.748,
+          0.727,
+          0.759,
           ""
         ]
       ],
-      "note": "n = 816, 94 events"
+      "alt": "Line chart of cross-validated AUC for predicting diabetic retinopathy as blocks of data are added. Age and study site alone 0.522. Adding disease duration and treatment jumps to 0.723. Adding HbA1c 0.724, glucose-monitor data 0.723, both 0.726: the line stays flat. Adding comorbidities 0.748. Whiskers show the range across repeats."
     },
     "kick": "UCSF TECH Lab · Machine learning researcher",
     "title": "Does glucose-monitor data predict diabetes complications?",
@@ -219,7 +231,7 @@
     "media": {
       "kind": "image",
       "src": "media/citris-slide.jpg",
-      "alt": "CITRIS Quest: a blue pixel invader on a campus window sill beside its QR tag, with the app profile and achievements screens"
+      "alt": "CITRIS Quest: Find it. Scan it. Keep it. A blue pixel invader on a campus window sill beside its QR tag, with the app profile and achievements screens"
     },
     "kick": "CITRIS · Product and technical lead",
     "title": "A campus game that reads stickers",
@@ -345,7 +357,7 @@
     "media": {
       "kind": "image",
       "src": "media/ergonosis-slide.jpg",
-      "alt": "Ergonosis: a data review layer that tunes itself. 97% deterministic logic, about 99% F1 per failure mode, 6 specialised agents"
+      "alt": "Ergonosis: a data review layer that tunes itself. Four small sample tables, one per benchmark scenario: a missing value flagged, a duplicated row flagged, a record pointing at a customer that does not exist flagged, and a clean table that passes"
     },
     "kick": "Ergonosis · Data infrastructure engineer",
     "title": "A data review layer that tunes itself",

@@ -83,29 +83,12 @@
     "label": "Research · Rose Hills fellow, 2026",
     "hackathon": false,
     "media": {
-      "kind": "bars",
-      "title": "Exact DSM-5 code accuracy",
-      "alt": "Bar chart: a local Llama-3.1-8B model scores 0.314 on exact DSM-5 codes before fine-tuning and 0.543 after, on 35 synthetic cases.",
-      "min": 0,
-      "max": 1,
-      "ticks": [
-        0,
-        0.5,
-        1
-      ],
-      "rows": [
-        [
-          "base model",
-          0.314,
-          ""
-        ],
-        [
-          "after LoRA tuning",
-          0.543,
-          "hi"
-        ]
-      ],
-      "note": "35 synthetic cases"
+      "kind": "cases",
+      "title": "Exact DSM-5 code, case by case",
+      "note": "35 synthetic cases",
+      "base": "11111111000000000001110000000000000",
+      "tuned": "11111111111111111110000000000000000",
+      "alt": "35 test cases shown as two rows of dots, the base model above and the tuned model below. The base model gets 11 right. After LoRA tuning 19 are right: 8 right both times, 11 gained, 3 lost, 13 wrong both times."
     },
     "one": "Can a general-purpose LLM be trained into a domain expert? A five-seat cohort of models learns from a curriculum and debates each case to consensus.",
     "why": "A neuropsychological evaluation takes a clinician hours and leaves patients waiting weeks. I wanted to see whether a small team of models could learn a specialty the way a trainee does.",

@@ -1,7 +1,7 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
 // a project pop-up is #projects/<slug>.
 import * as E from './engine.js';
-import { COLS, ACC, setAccent, drawCloud, drawBars, drawEq, drawGrid, drawHours } from './draw.js';
+import { COLS, ACC, setAccent, drawCloud, drawSteps, drawCases, drawEq, drawGrid, drawHours } from './draw.js';
 import { loadData, renderStatic, fillWork, fillTracks, fillModal, placeRail } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
@@ -111,7 +111,7 @@ window.addEventListener('hashchange', route);
 window.addEventListener('resize', placeRail);
 
 // The small canvases inside the open page (or pop-up) are drawn only while on screen. Charts that do not move are
-// painted once, and again only when their size, the tab colour or the fonts change.
+// painted once, and again only when their size, the tab colour or the fonts change. The moving ones are passed 0 for time when motion is off.
 const onScreen = cv => { if (!cv.offsetParent) return false; const r = cv.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 const stale = cv => { const k = `${cv.clientWidth}x${cv.clientHeight}|${ACC}|${fontsIn}`; if (cv._k === k) return false; cv._k = k; return true; };
 function drawPageCanvases(t) {
@@ -121,8 +121,9 @@ function drawPageCanvases(t) {
     const k = cv.className;
     if (k === 'cloud') drawCloud(cv, t, D.andromeda);
     else if (k === 'eq') drawEq(cv, t);
+    else if (k === 'steps') drawSteps(cv, t, cv._m);
+    else if (k === 'cases') drawCases(cv, t, cv._m);
     else if (!stale(cv)) continue;
-    else if (k === 'bars') drawBars(cv, cv._m);
     else if (k === 'ccg') drawGrid(cv, D.claude.weeks, 1400);
     else if (k === 'ghc') drawGrid(cv, D.github.weeks, 8);
     else if (k === 'hrs') drawHours(cv, D.claude.hours);

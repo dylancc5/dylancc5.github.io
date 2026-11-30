@@ -31,7 +31,7 @@ Three short moments sit on top of the agents: the name lights up letter by lette
 
 ## Editing content
 
-- **A role:** `data/work.json`. Roles appear in file order, and the first one is selected when the page opens. `media` is `{ "kind": "image" | "video" | "bars" | "cloud", ... }`: an image or clip in `media/` (16:10), a bar chart drawn from `rows`, or the NASA point cloud from `data/andromeda.json`. `null` drops the frame and sets the text across the full width. Every number in `facts` must come from a source you can point to.
+- **A role:** `data/work.json`. Roles appear in file order, and the first one is selected when the page opens. `media` is `{ "kind": "image" | "video" | "steps" | "cases" | "cloud", ... }`: an image or clip in `media/` (16:10), a line of results drawn from `rows` (`steps`), a case-by-case before and after (`cases`), or the NASA point cloud from `data/andromeda.json`. `null` drops the frame and sets the text across the full width. Every number in `facts` must come from a source you can point to.
 - **A project:** `data/projects.json`. Leave `why` empty to hide the Inspiration section.
 - **Courses:** `data/courses.json`. Links go to the Berkeley undergraduate catalog.
 

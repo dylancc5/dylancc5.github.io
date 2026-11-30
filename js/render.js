@@ -47,7 +47,7 @@ export function setMedia(mb, m, still, { lazy = false, lead = false } = {}) {
       b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
       mb.appendChild(b);
     }
-  } else if (m.kind === 'bars' || m.kind === 'cloud') {
+  } else if (m.kind === 'steps' || m.kind === 'cases' || m.kind === 'cloud') {
     const c = h('canvas', m.kind); c._m = m; c.setAttribute('role', 'img'); c.setAttribute('aria-label', m.alt || m.title || 'Chart'); mb.appendChild(c);
   }
 }

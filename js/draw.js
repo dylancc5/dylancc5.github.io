@@ -100,29 +100,90 @@ export function sizeCanvas(cv) {
   return [c, w, h];
 }
 
-// A result as horizontal bars on one scale. m = { title, min, max, rows: [[label, value, 'hi' | 'lo' | '']], note }.
-// 'hi' rows take the accent, 'lo' rows are the ones that added nothing, the rest are neutral.
-export function drawBars(cv, m) {
+// UCSF: cross-validated AUC as each block of data is added, drawn as one line. It jumps once, then runs flat: the
+// flat stretch is the finding. m = { title, note, min, max, ticks, rows: [[label, mean, lo, hi, 'hi' | 'lo' | '']] }.
+// 'hi' is the step that carried the signal, 'lo' the steps that added nothing. Whiskers are the repeat-to-repeat range.
+export function drawSteps(cv, t, m) {
   const g = sizeCanvas(cv); if (!g || !m) return;
-  const [c, w, h] = g, small = w < 300, pad = small ? 10 : 14, top = small ? 30 : 36, foot = small ? 10 : 28, fs = 12;
-  c.font = fs + 'px ' + MONO;
-  const lw = small ? 0 : Math.ceil(Math.max(...m.rows.map(r => c.measureText(r[0]).width))) + 16, vw = 48;
-  const x0 = pad + lw, x1 = w - pad - vw, rh = (h - top - foot) / m.rows.length;
-  const X = v => x0 + (x1 - x0) * clamp((v - m.min) / (m.max - m.min));
-  c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = 'rgb(154,151,147)'; c.fillText(m.title, pad, small ? 9 : 12);
-  // the scale: a faint rule at each tick
-  c.strokeStyle = 'rgb(42,44,49)'; c.lineWidth = 1; c.textAlign = 'center'; c.textBaseline = 'bottom';
-  for (const tk of m.ticks) { const x = Math.round(X(tk)) + 0.5; c.beginPath(); c.moveTo(x, top); c.lineTo(x, h - foot + 2); c.stroke(); if (!small) { c.fillStyle = 'rgb(122,124,130)'; c.fillText(tk.toFixed(1), x, h - 8); } }
-  c.textBaseline = 'middle';
-  m.rows.forEach(([label, v, kind], i) => {
-    const y = top + i * rh + rh / 2, bh = Math.min(26, rh * 0.42), col = kind === 'hi' ? ACC : kind === 'lo' ? 'rgb(90,92,98)' : 'rgb(154,151,147)';
-    c.textAlign = 'left';
-    if (!small) { c.fillStyle = kind === 'hi' ? 'rgb(243,241,238)' : 'rgb(154,151,147)'; c.fillText(label, pad, y); }
-    c.fillStyle = col; c.globalAlpha = kind === 'hi' ? 1 : 0.7; c.shadowColor = ACC; c.shadowBlur = kind === 'hi' ? 8 : 0;
-    c.fillRect(x0, y - bh / 2, Math.max(2, X(v) - x0), bh); c.shadowBlur = 0; c.globalAlpha = 1;
-    c.fillStyle = kind === 'hi' ? ACC : 'rgb(154,151,147)'; c.fillText(v.toFixed(3), X(v) + 6, y);
+  const [c, w, h] = g, n = m.rows.length, small = w < 300;
+  const padL = small ? 14 : 46, padR = small ? 14 : 30, top = small ? 30 : 40, foot = small ? 12 : 46;
+  const x0 = padL + 14, x1 = w - padR - 8, X = i => x0 + (x1 - x0) * i / (n - 1);
+  const Y = v => top + (h - top - foot) * (1 - (v - m.min) / (m.max - m.min));
+  const DIM = 'rgb(154,151,147)', FAINT = 'rgb(122,124,130)', RULE = 'rgb(42,44,49)';
+  c.font = '12px ' + MONO; c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(m.title, 14, 12);
+  if (m.note && w >= 470) { c.textAlign = 'right'; c.fillStyle = FAINT; c.fillText(m.note, w - 14, 12); }
+  c.lineWidth = 1; c.strokeStyle = RULE; c.textBaseline = 'middle'; c.textAlign = 'right';
+  for (const tk of m.ticks) { const y = Math.round(Y(tk)) + 0.5; c.beginPath(); c.moveTo(padL, y); c.lineTo(w - padR + 12, y); c.stroke(); if (!small) { c.fillStyle = FAINT; c.fillText(tk.toFixed(1), padL - 8, y); } }
+  // how far the line has been drawn: 4.4 s to cross, then it rests. With motion off it is shown finished.
+  const u = t ? clamp((t % 8.5) / 4.4) : 1, at = u * (n - 1), k = Math.min(n - 2, Math.floor(at)), f = at - k;
+  const P = i => [X(i), Y(m.rows[i][1])], head = u >= 1 ? P(n - 1) : [lerp(P(k)[0], P(k + 1)[0], f), lerp(P(k)[1], P(k + 1)[1], f)];
+  // the level reached at the jump, carried across: later points that sit on it added nothing
+  const jump = m.rows.findIndex(r => r[4] === 'hi');
+  if (jump >= 0 && at >= jump) { c.strokeStyle = FAINT; c.setLineDash([3, 5]); c.beginPath(); c.moveTo(X(jump), Math.round(Y(m.rows[jump][1])) + 0.5); c.lineTo(Math.max(X(jump), head[0]), Math.round(Y(m.rows[jump][1])) + 0.5); c.stroke(); c.setLineDash([]); }
+  c.strokeStyle = ACC; c.lineWidth = 1.8; c.lineJoin = 'round'; c.shadowColor = ACC; c.shadowBlur = 10; c.beginPath(); c.moveTo(...P(0));
+  for (let i = 1; i <= k; i++) c.lineTo(...P(i));
+  c.lineTo(head[0], head[1]); c.stroke(); c.shadowBlur = 0;
+  if (u < 1) { const pts = []; for (let j = 9; j >= 0; j--) { const v = at - j * 0.045; if (v >= 0) { const q = Math.min(n - 2, Math.floor(v)), e = v - q; pts.push([lerp(P(q)[0], P(q + 1)[0], e), lerp(P(q)[1], P(q + 1)[1], e)]); } } trail(c, pts, CYAN, 2); }
+  m.rows.forEach(([label, v, lo, hi, kind], i) => {
+    const x = X(i), y = Y(v), on = at >= i - 0.02, col = kind === 'hi' ? ACC : kind === 'lo' ? FAINT : 'rgb(207,204,199)';
+    if (!small) {   // labels sit on two lines, alternating, so six of them fit a narrow frame
+      c.font = '12px ' + MONO; c.textBaseline = 'alphabetic'; c.textAlign = 'center'; c.fillStyle = on && kind === 'hi' ? 'rgb(243,241,238)' : DIM;
+      const tw = c.measureText(label).width; c.fillText(label, clamp((x - tw / 2 - 6) / (w - tw - 12)) * (w - tw - 12) + tw / 2 + 6, h - (i % 2 ? 8 : 24));
+      c.strokeStyle = RULE; c.lineWidth = 1; c.beginPath(); c.moveTo(Math.round(x) + 0.5, h - foot + 4); c.lineTo(Math.round(x) + 0.5, h - (i % 2 ? 21 : 37)); c.stroke();
+    }
+    if (!on) return;
+    c.strokeStyle = col; c.lineWidth = 1; c.globalAlpha = 0.8; c.beginPath(); c.moveTo(x, Y(hi)); c.lineTo(x, Y(lo)); c.moveTo(x - 3, Y(hi)); c.lineTo(x + 3, Y(hi)); c.moveTo(x - 3, Y(lo)); c.lineTo(x + 3, Y(lo)); c.stroke(); c.globalAlpha = 1;
+    c.beginPath(); c.arc(x, y, kind === 'hi' ? 4.5 : 3.5, 0, TAU);
+    if (kind === 'lo') { c.fillStyle = 'rgb(10,12,15)'; c.fill(); c.strokeStyle = DIM; c.lineWidth = 1.4; c.stroke(); }
+    else { c.fillStyle = col; c.shadowColor = col; c.shadowBlur = kind === 'hi' ? 12 : 0; c.fill(); c.shadowBlur = 0; }
+    c.font = (kind === 'hi' ? '700 13px ' : '12px ') + MONO; c.textAlign = 'center'; c.textBaseline = 'bottom'; c.fillStyle = kind === 'hi' ? ACC : kind === 'lo' ? DIM : 'rgb(207,204,199)';
+    c.fillText(v.toFixed(small ? 2 : 3), clamp((x - 24) / (w - 48)) * (w - 48) + 24, Y(hi) - 6);
   });
-  if (!small && m.note) { c.textAlign = 'right'; c.textBaseline = 'top'; c.fillStyle = 'rgb(122,124,130)'; c.fillText(m.note, w - pad, 12); }
+}
+
+// Specialization: every test case as one column, the base model's answer above and the tuned model's below.
+// A filled dot is the exact right code. m = { title, note, base: '1100…', tuned: '1110…' }, columns already grouped:
+// right both times, gained by tuning, lost by tuning, wrong both times. Losses are shown, not hidden.
+export function drawCases(cv, t, m) {
+  const g = sizeCanvas(cv); if (!g || !m) return;
+  const [c, w, h] = g, n = m.base.length, small = w < 300, pad = 14, labW = small ? 0 : 96, cntW = small ? 0 : 50;
+  const x0 = pad + labW, x1 = w - pad - cntW, pitch = (x1 - x0) / n, r = Math.max(2, Math.min(8, pitch * 0.34)), X = i => x0 + pitch * (i + 0.5);
+  const yA = Math.round(h * (small ? 0.44 : 0.4)), yB = Math.round(h * (small ? 0.7 : 0.62));
+  const DIM = 'rgb(154,151,147)', FAINT = 'rgb(122,124,130)', OFF = 'rgb(74,77,84)';
+  const B = i => m.base[i] === '1', T = i => m.tuned[i] === '1';
+  const u = t ? clamp((t % 8.5) / 3.8) : 1, pos = u * n;   // the tuned model's answers arrive left to right
+  c.font = '12px ' + MONO; c.textBaseline = 'top'; c.textAlign = 'left'; c.fillStyle = DIM; c.fillText(m.title, pad, 12);
+  if (m.note && w >= 440) { c.textAlign = 'right'; c.fillStyle = FAINT; c.fillText(m.note, w - pad, 12); }
+  let right = 0;
+  for (let i = 0; i < n; i++) {
+    const x = X(i), seen = i < pos;
+    if (seen && B(i) !== T(i)) { c.strokeStyle = T(i) ? ACC : OFF; c.globalAlpha = T(i) ? 0.55 : 1; c.lineWidth = 1; c.beginPath(); c.moveTo(x, yA + r + 2); c.lineTo(x, yB - r - 2); c.stroke(); c.globalAlpha = 1; }
+    c.beginPath(); c.arc(x, yA, r, 0, TAU);
+    if (B(i)) { c.fillStyle = 'rgb(207,204,199)'; c.fill(); } else { c.strokeStyle = OFF; c.lineWidth = 1.2; c.stroke(); }
+    c.beginPath(); c.arc(x, yB, seen ? r : r * 0.4, 0, TAU);
+    if (!seen) { c.fillStyle = OFF; c.fill(); }
+    else if (T(i)) { right++; c.fillStyle = ACC; c.shadowColor = ACC; c.shadowBlur = 10; c.fill(); c.shadowBlur = 0; }
+    else { c.strokeStyle = OFF; c.lineWidth = 1.2; c.stroke(); }
+  }
+  if (u < 1) { const pts = []; for (let j = 8; j >= 0; j--) { const v = pos - j * 0.5; if (v >= 0) pts.push([x0 + pitch * v, yB]); } trail(c, pts, CYAN, 2); }
+  if (small) return;
+  c.font = '12px ' + MONO; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.fillStyle = DIM; c.fillText('base model', pad, yA); c.fillStyle = 'rgb(243,241,238)'; c.fillText('after tuning', pad, yB);
+  c.textAlign = 'right'; c.fillStyle = DIM; c.fillText([...m.base].filter(v => v === '1').length + '/' + n, w - pad, yA);
+  c.font = '700 13px ' + MONO; c.fillStyle = ACC; c.fillText(right + '/' + n, w - pad, yB);
+  // name each group of columns under the rows, on two alternating lines so neighbours never collide
+  const wide = w >= 480, names = wide ? { '11': 'right both times', '01': 'gained', '10': 'lost', '00': 'wrong both times' } : { '11': 'kept', '01': 'gained', '10': 'lost', '00': 'missed' };
+  c.font = '12px ' + MONO; c.textAlign = 'center'; c.textBaseline = 'top';
+  for (let i = 0, gi = 0; i < n; gi++) {
+    let j = i; const key = m.base[i] + m.tuned[i]; while (j < n && m.base[j] + m.tuned[j] === key) j++;
+    if (j <= pos || u >= 1) {
+      const a = X(i) - r, b = X(j - 1) + r, text = (j - i) + ' ' + names[key], tw = c.measureText(text).width, y = yB + r + 9;
+      const mid = Math.max(x0 + tw / 2, Math.min(x1 - tw / 2, (a + b) / 2));
+      c.strokeStyle = key === '01' ? ACC : OFF; c.lineWidth = 1; c.beginPath(); c.moveTo(a, y + 0.5); c.lineTo(b, y + 0.5); c.stroke();
+      c.fillStyle = key === '01' ? ACC : DIM; c.fillText(text, mid, y + (gi % 2 ? 23 : 6));
+    }
+    i = j;
+  }
 }
 
 // NASA: failed supercomputer jobs as a turning 3D point cloud, one colour per failure cluster along the agents' gradient.
