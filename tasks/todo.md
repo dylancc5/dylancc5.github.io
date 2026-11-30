@@ -62,14 +62,13 @@ Each round: build in staging, show in the artifact, commit after Dylan approves.
 - [x] Redundancy pass: each fact once per screen (committed)
 - [x] Live charts for UCSF and the research project, CITRIS slide without repeats, Ergonosis slide showing the four benchmark scenarios (Dylan: keep for now)
 
-## Open after the polish pass
-- [ ] Research repo https://github.com/dylancc5/cohort-specialization is private. Fix its README ("five LLMs" should be five seats, three models), make it public, then add a GitHub link to the project on the site
-- [ ] Go-live: merge `redesign` to `main` and push (needs Dylan's go; nothing is pushed)
-- [ ] Set `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` as GitHub Actions secrets so the weekly refresh covers playlists
-- [ ] Photos tab still shows placeholders (waiting on Dylan's photos)
+- [x] Cleanup pass: American spelling throughout, filler wording trimmed, Momentous and Ergonosis no longer repeat their slides, Ergonosis slide without the repeated headline, Assistify image description corrected
+- [x] Research repo public at https://github.com/dylancc5/cohort-specialization and linked from the project
+- [x] Go-live: `redesign` merged to `main` and pushed (2026-11-29)
+
+## Open after go-live
+- [ ] Dylan: run `gh secret set SPOTIFY_CLIENT_ID` and `gh secret set SPOTIFY_CLIENT_SECRET` in this repo so the weekly refresh covers playlists (GitHub data refreshes without them)
+- [ ] Dylan: photos for the Photos tab (placeholders are live)
 - [ ] Never tested in Safari or on a real phone
-- [ ] Confirm numbers with no local source: Cairn 0.98 judge agreement on 120 items and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's user numbers; Assistify 92%
-- [ ] Inspiration lines Dylan has not confirmed in his own words: ATHANOR, Tododachi, Ping (drafts are live)
-- [ ] Slides that still repeat text beside them: Assistify (92%, 2nd place), Momentous (seven agents, four criteria), Ergonosis headline equals the role title
+- [ ] Dylan will revisit later: numbers with no local source (Cairn 0.98 and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's users; Assistify 92%) and the Inspiration lines for ATHANOR, Tododachi and Ping
 - [ ] The tracker's staff sample page is 15px too wide on a phone: fix in the app, then rerun `scripts/bsla-demo/build.py`
-- [ ] Remove the staging branch `stage-polish2` and its worktree once nothing else is in flight
