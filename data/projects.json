@@ -37,7 +37,7 @@
     },
     "one": "Relationship memory for iOS: it remembers who you met and nudges you to follow up.",
     "why": "Most of my internships, projects and opportunities came from meeting someone and following up. Most people never follow up, because keeping track of everyone is tiring.",
-    "how": "You capture a contact by voice or text and AI pulls out the name, company and notes. It nudges you when to reach out and drafts a follow-up in your own style, which you edit and send yourself.",
+    "how": "You capture a contact by voice or text and the app pulls out the name, company and notes. It nudges you when to reach out and drafts a follow-up in your own style, which you edit and send yourself.",
     "stack": "SwiftUI · Supabase · pgvector · Gemini embeddings",
     "results": "Won against 200+ builders. On TestFlight with 25 beta users, 50+ on the waitlist and 2,000+ contacts imported.",
     "links": [
@@ -62,7 +62,7 @@
       "alt": "FollowCut replay page"
     },
     "one": "Type who the video is about and it cuts a beat-synced vertical edit that follows them.",
-    "why": "Hours of trip footage hide a few moments worth reliving. I wanted an edit centred on the people I love, without scrubbing through all of it.",
+    "why": "Hours of trip footage hide a few moments worth reliving. I wanted an edit centered on the people I love, without scrubbing through all of it.",
     "how": "SAM 3.1 segments the named person in every clip. Candidate 4, 6 and 8-beat moments are scored on how present, clear and large the subject is. A model then picks the shots, rejects look-alikes and returns a shot list on a 120 BPM grid. The renderer follows the subject with a smoothed crop and grades only them.",
     "stack": "Python · PyTorch · SAM 3.1 · OpenCV · ffmpeg · Next.js",
     "results": "0.42 s per frame on an M5 Pro; a full run segments about 1,200 frames.",
@@ -97,6 +97,10 @@
     "results": "A LoRA adapter that trains 0.13% of the weights, in about 18 minutes on a laptop, raised exact DSM-5 code accuracy from 31% to 54% on 35 synthetic cases. A minimal setup matched the full five-seat debate at under 1% of the cost on five cases. The samples are small, so these are early results.",
     "links": [
       [
+        "GitHub",
+        "https://github.com/dylancc5/cohort-specialization"
+      ],
+      [
         "Rose Hills research page",
         "https://research.berkeley.edu/rose-hills/dylan-chen/"
       ]
@@ -112,7 +116,7 @@
       "src": "media/bsla-tracker.jpg",
       "alt": "The BSLA Workshop Tracker with sample data: the staff view of a cohort of 60 with progress out of seven requirements, and one student's own page showing 5 of 7 met"
     },
-    "one": "Shows each student in the Berkeley Student Leadership Academy how close they are to finishing the programme, and shows staff the whole cohort at a glance.",
+    "one": "Shows each student in the Berkeley Student Leadership Academy how close they are to finishing the program, and shows staff the whole cohort at a glance.",
     "why": "The original tracker was a spreadsheet full of 0s and 1s. I wanted students to open something that looked good and told them where they stood.",
     "how": "Students fill in a form after each workshop. The tracker matches answers to the roster by email, works out progress against four core workshops, three electives and a reflection, and flags data problems, such as a mistyped email or an unknown workshop, for staff to fix.",
     "stack": "Google Apps Script · Google Sheets · Google Forms · JavaScript",
@@ -136,7 +140,7 @@
     "media": {
       "kind": "image",
       "src": "media/assistify-slide.jpg",
-      "alt": "Assistify home screen beside its results: 92% task completion in beta, 2nd place at the Baidu ERNIE hackathon"
+      "alt": "Assistify on iOS: hands-free help that knows what's on your screen. Ask out loud in any app, it reads the screen and speaks the next step, and it warns when something looks like a scam. Beside it, the app's home screen"
     },
     "one": "A voice guide that reads the screen and helps older people use smartphone apps safely and on their own.",
     "why": "Phones assume a familiarity many older people do not have, and dense, confusing interfaces lock them out.",
@@ -166,7 +170,7 @@
     },
     "one": "A documentation copilot that turns a neuropsychology visit into a structured report.",
     "why": "Most neuropsychologists spend at least three hours writing each report, and some spend up to twenty.",
-    "how": "Visit audio is transcribed with Deepgram. Five Claude agents combine the transcript, test scores and patient history, draft the report sections and flag what they are unsure of. Drafts are finalised in the app.",
+    "how": "Visit audio is transcribed with Deepgram. Five Claude agents combine the transcript, test scores and patient history, draft the report sections and flag what they are unsure of. Drafts are finalized in the app.",
     "stack": "Next.js · TypeScript · Claude · Deepgram · Redis · Firebase",
     "results": "Built with a teammate. Tested on synthetic patients only.",
     "links": [

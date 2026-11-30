@@ -44,7 +44,7 @@
     },
     "kick": "NASA Ames · ML engineer intern",
     "title": "ANDROMEDA: why did the job fail?",
-    "desc": "An NLP-powered root cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.",
+    "desc": "A root-cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.",
     "facts": [
       [
         "2+ h → min",
@@ -279,23 +279,10 @@
     "kick": "Momentous Health · Agentic AI developer",
     "title": "Agents that draft clinical reports",
     "desc": "A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports. Seven agents write the sections, a critic scores them, and confident reports are kept as precedent.",
-    "facts": [
-      [
-        "7",
-        "agents in the report crew"
-      ],
-      [
-        "4",
-        "criteria the critic scores each section on"
-      ],
-      [
-        "13",
-        "pipeline steps, intake to stored precedent"
-      ]
-    ],
+    "facts": [],
     "contribution": [
       "Built the report pipeline from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.",
-      "Engineered the CriticAgent layer, which scores every section on accuracy, completeness, consistency and clarity, and the case memory behind it."
+      "Engineered the CriticAgent layer, which scores every section and sends weak ones back, and the case memory behind it."
     ],
     "stack": "CrewAI · CAMEL-AI · Qdrant · FastAPI",
     "links": [
@@ -357,11 +344,11 @@
     "media": {
       "kind": "image",
       "src": "media/ergonosis-slide.jpg",
-      "alt": "Ergonosis: a data review layer that tunes itself. Four small sample tables, one per benchmark scenario: a missing value flagged, a duplicated row flagged, a record pointing at a customer that does not exist flagged, and a clean table that passes"
+      "alt": "Ergonosis data infrastructure. Four small sample tables, one per benchmark scenario: a missing value flagged, a duplicated row flagged, a record pointing at a customer that does not exist flagged, and a clean table that passes"
     },
     "kick": "Ergonosis · Data infrastructure engineer",
     "title": "A data review layer that tunes itself",
-    "desc": "Six specialised CrewAI agents give continuous, automated audit coverage.",
+    "desc": "Six specialized CrewAI agents give continuous, automated audit coverage.",
     "facts": [
       [
         "97%",
@@ -370,14 +357,10 @@
       [
         "~99%",
         "F1 per failure mode"
-      ],
-      [
-        "6",
-        "specialised agents"
       ]
     ],
     "contribution": [
-      "Built a tool-first, LLM-light architecture to cut inference cost while keeping perfect recall at scale.",
+      "Built a tool-first, LLM-light architecture that cuts inference cost without giving up recall.",
       "Validated detection with a four-scenario benchmark harness: missing data, duplicates, orphans and clean."
     ],
     "stack": "CrewAI · SQL",
