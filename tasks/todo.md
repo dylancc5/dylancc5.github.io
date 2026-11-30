@@ -59,8 +59,17 @@ Each round: build in staging, show in the artifact, commit after Dylan approves.
 - [x] Committed to `redesign` (not pushed)
 - [x] Verify: re-audit, after screenshots, keyboard and console checks, Lighthouse, repo verify skill
 
-## Still needed from Dylan (polish pass)
-- Sources for numbers with no local source: Cairn 0.98 judge agreement on 120 items and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's user numbers; Assistify 92%
-- Specialization repo name (the local repo's remote is an organisation repo, `BrainHealthcare/mh-agentic-research`; confirm a public copy is fine). Atlas, the Cairn framing and the Goplai clip are settled as they are.
-- Whether the AWS and Ergonosis slides drop the numbers they repeat
-- The tracker's staff page is 15px too wide on a phone (the year picker in its top bar): a fix belongs in the app, then rerun `scripts/bsla-demo/build.py`
+- [x] Redundancy pass: each fact once per screen (committed)
+- [x] Live charts for UCSF and the research project, CITRIS slide without repeats, Ergonosis slide showing the four benchmark scenarios (Dylan: keep for now)
+
+## Open after the polish pass
+- [ ] Research repo https://github.com/dylancc5/cohort-specialization is private. Fix its README ("five LLMs" should be five seats, three models), make it public, then add a GitHub link to the project on the site
+- [ ] Go-live: merge `redesign` to `main` and push (needs Dylan's go; nothing is pushed)
+- [ ] Set `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` as GitHub Actions secrets so the weekly refresh covers playlists
+- [ ] Photos tab still shows placeholders (waiting on Dylan's photos)
+- [ ] Never tested in Safari or on a real phone
+- [ ] Confirm numbers with no local source: Cairn 0.98 judge agreement on 120 items and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's user numbers; Assistify 92%
+- [ ] Inspiration lines Dylan has not confirmed in his own words: ATHANOR, Tododachi, Ping (drafts are live)
+- [ ] Slides that still repeat text beside them: Assistify (92%, 2nd place), Momentous (seven agents, four criteria), Ergonosis headline equals the role title
+- [ ] The tracker's staff sample page is 15px too wide on a phone: fix in the app, then rerun `scripts/bsla-demo/build.py`
+- [ ] Remove the staging branch `stage-polish2` and its worktree once nothing else is in flight
