@@ -9,12 +9,12 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 - [x] Refresh workflow on current action versions and Node LTS
 - [x] Old 8081 server, leftover scratchpad copy and the `stage-photos` worktree removed
 - [x] Resume PDF checked against the site (findings below)
-- [ ] Push Round A (everything after Photos) to `main`, then run the workflow once by hand
+- [x] Round A pushed to `main`; workflow run by hand, green on Node 26
 
 ## Round B: verify as the outside judge
 - [x] Photos coverage in `.claude/skills/verify/check.js`
-- [ ] WebKit runs (desktop, iPhone 15 profile, 375 and 430 widths)
-- [ ] Fix what WebKit finds
+- [x] WebKit runs (desktop, iPhone 15 profile at 393, 375 and 430): `node .claude/skills/verify/run.mjs`
+- [x] Fixed what WebKit found: Photos columns painted wrong in Safari (was live), focus return after a click
 - [ ] iPhone checklist for Dylan (real Safari)
 
 ## Round C: phone reading and cleanup (review in the artifact)
