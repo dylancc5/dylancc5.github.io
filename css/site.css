@@ -285,6 +285,7 @@ button.row:hover .rn { color: var(--hov); }
 }
 @media (max-width: 720px) {
   :root { --bar: 84px; }
+  .links { display: grid; grid-template-columns: repeat(2, max-content); }
   /* the dock: two rows of three, each ring beside its label, clear of the mark */
   .top { padding-inline: max(10px, env(safe-area-inset-left)) calc(70px + env(safe-area-inset-right)); }
   .dock { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 8px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }

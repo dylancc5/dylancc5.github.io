@@ -52,12 +52,6 @@ export function setMedia(mb, m, still, { lazy = false, lead = false } = {}) {
   }
 }
 
-function contributionsIn(github, year) {
-  const start = new Date(github.start + 'T00:00:00Z'); let n = 0;
-  github.weeks.forEach((wk, i) => wk.forEach((c, j) => { const d = new Date(start.getTime() + (i * 7 + j) * 864e5); if (d.getUTCFullYear() === year) n += c; }));
-  return n;
-}
-
 // Build everything that is listed rather than written by hand in index.html.
 export function renderStatic(D, still) {
   const rows = $('#p-work .rows');
@@ -107,10 +101,10 @@ export function renderStatic(D, still) {
   set('.s-tokens', (c.tokens / 1e9).toFixed(1) + 'B');
   set('.s-projects', D.projects.length);
   set('.s-hacks', D.projects.filter(p => p.hackathon).length);
-  set('.s-gh', contributionsIn(D.github, 2026));
+  set('.s-gh', D.github.total);
   set('.s-skills', c.skills);
   set('.s-busy', `Messages per day, one column per week. The busiest week had ${c.busiestWeekSessions} sessions.`);
-  set('.s-ghnote', `${D.github.total} contributions in the last 12 months, as of ${D.github.updated}`);
+  set('.s-ghnote', `As of ${D.github.updated}`);
   // the Build log numbers count up as each one is placed
   if (!still) $$('#p-build-log .facts.big > div').forEach(f => { const dt = f.firstElementChild, text = dt.textContent; f._onIn = () => countUp(dt, text); });
   // the three charts, in words
