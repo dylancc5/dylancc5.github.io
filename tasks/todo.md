@@ -18,10 +18,11 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 - [ ] iPhone checklist for Dylan (real Safari)
 
 ## Round C: phone reading and cleanup (review in the artifact)
-- [ ] Portrait variants of the Amazon, Momentous and Atlas slides for phones
-- [ ] Momentous slide without "seven agents" and the four criteria; Amazon slide without "50+ test plans"; render scripts for Amazon and Atlas
-- [ ] Phone performance from 81 toward 95+
-- [ ] Tracker staff sample page 15px too wide at 390: fix in the app locally, rebuild with `scripts/bsla-demo/build.py`
+Built on branch `stage-roundc` (worktree in the session scratchpad), published to the artifact, awaiting Dylan's review. Not committed to `redesign`.
+- [ ] Review: 4:5 phone versions of the Amazon, Momentous and Atlas slides
+- [ ] Review: Amazon slide without "50+ test plans"; Momentous slide without its stack line, and the text beside it no longer says "seven agents"
+- [ ] Decide: "Name first" (the name shows at once, the intro draws beside it). Measured phone performance 84 to 100, largest paint 4.5 s to 0.9 s. Off keeps the approved intro.
+- [ ] Review: tracker staff sample page fits a phone (one CSS line in `~/projects/bsla-tracker/AdminStyles.html`, not deployed to the live app)
 
 ## Round D: stand-out pass
 - [ ] Taste and direction skills, motion skills, Apple design re-evaluation, audit; one ranked list for Dylan to pick from
