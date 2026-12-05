@@ -44,7 +44,7 @@ function openModal(s, from) {
   const p = tab === 5 ? fillPhoto(D, s) : fillModal(D, s, E.st.lite);
   if (!p) { history.replaceState(null, '', '#' + TABS[tab]); return; }
   const a = from && !E.st.lite ? $('.media', from).getBoundingClientRect() : null;
-  slug = s; lastFocus = document.activeElement;
+  slug = s; lastFocus = from || document.activeElement;   // Safari does not focus a link when it is clicked
   modal.hidden = false; modal.scrollTop = 0; root.classList.add('locked'); E.st.modalOpen = true;
   behind.forEach(el => { el.inert = true; });   // keyboard and screen readers stay inside the pop-up
   document.title = `${p.name || p.title} · Dylan Chen`;

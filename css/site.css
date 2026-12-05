@@ -245,8 +245,9 @@ button.row:hover .rn { color: var(--hov); }
 .tracks .row .ro { font-size: var(--t-sm); }
 
 /* Photos: columns of pictures at their own shapes, each with a title and one quiet line */
-.ph { columns: 3; column-gap: var(--s5); }
-.shot { display: block; width: auto; break-inside: avoid; margin-bottom: var(--s6); }
+.ph { display: flex; align-items: flex-start; gap: var(--s5); }
+.phc { flex: 1; min-width: 0; }
+.shot { display: block; width: auto; margin-bottom: var(--s6); }
 .shot .media, .modal.photo .media { aspect-ratio: var(--ar); }
 /* Instagram, in the same voice as the header links: one cyan glyph, then the two handles */
 .phhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6); }
@@ -303,7 +304,7 @@ button.row:hover .rn { color: var(--hov); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
   .tile, .tile.half { grid-column: span 1; }
   .tile.top1 { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
-  .ph { columns: 2; column-gap: var(--s4); }
+  .ph { gap: var(--s4); }
   .modal.photo .media { justify-self: center; width: min(100%, calc(64vh * var(--ar))); }
   .feat .facts { gap: var(--s4) var(--s6); }
   .feat .facts dt { font-size: var(--t-num); }

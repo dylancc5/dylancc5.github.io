@@ -77,7 +77,7 @@ export function renderStatic(D, still) {
   });
 
   // Photos: each one a link to its own pop-up, at its own shape, with a title and one quiet line under it
-  const ph = $('.ph');
+  const shots = [];
   D.photos.forEach((p, n) => {
     const a = h('a', 'tile shot'); a.href = '#photos/' + p.id; a.dataset.slug = p.id;
     const media = h('div', 'media'); media.dataset.b = 'box'; media.style.setProperty('--ar', p.w / p.h);
@@ -85,8 +85,23 @@ export function renderStatic(D, still) {
     i.srcset = `${p.small} 800w, ${p.src} 1600w`; i.sizes = '(max-width: 720px) 50vw, 380px'; i.src = p.small; mb.appendChild(i); media.appendChild(mb);
     const name = h('h3', '', p.title); name.dataset.b = 'type';
     const meta = h('p', 'note', [p.place, p.date].filter(Boolean).join(' · ')); meta.dataset.b = 'pop';
-    a.append(media, name, meta); ph.appendChild(a);
+    a.append(media, name, meta); a._h = p.h / p.w + 0.3; shots.push(a);
   });
+  // Photos stay in order and fill real columns, split where the tallest column comes out shortest
+  // (CSS multi-column paints positioned pictures in the wrong column in Safari).
+  const ph = $('.ph'), narrow = matchMedia('(max-width: 720px)');
+  const split = (items, n) => {
+    if (n === 1) return [items];
+    let best = null;
+    for (let k = 1; k <= items.length - n + 1; k++) {
+      const rest = split(items.slice(k), n - 1), cols = [items.slice(0, k), ...rest];
+      const tall = Math.max(...cols.map(c => c.reduce((t, x) => t + x._h, 0)));
+      if (!best || tall < best.tall) best = { tall, cols };
+    }
+    return best.cols;
+  };
+  const lay = () => ph.replaceChildren(...split(shots, Math.min(shots.length, narrow.matches ? 2 : 3)).map(c => { const d = h('div', 'phc'); d.append(...c); return d; }));
+  lay(); narrow.addEventListener('change', lay);
 
   const courses = $('.courses');
   D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; a.append(h('b', '', c.code), h('em', '', c.name), h('span', '', 'description ↗')); courses.appendChild(a); });
