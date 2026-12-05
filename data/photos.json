@@ -1,0 +1,137 @@
+[
+  {
+    "id": "highway-1",
+    "file": "IMG_5489.heic",
+    "title": "Highway 1",
+    "place": "Big Sur, California",
+    "alt": "A pickup on Highway 1 curving between dark hills in Big Sur, with a bridge in the foreground",
+    "src": "media/photos/highway-1-1600.jpg",
+    "small": "media/photos/highway-1-800.jpg",
+    "w": 1200,
+    "h": 1600,
+    "details": {
+      "camera": "iPhone 17 Pro",
+      "focal": "100 mm equivalent",
+      "aperture": "f/2.8",
+      "shutter": "1/638 s",
+      "iso": "ISO 25"
+    },
+    "date": "May 2026"
+  },
+  {
+    "id": "neon-clock",
+    "file": "2026-05-03-0253.jpg",
+    "title": "Neon clock",
+    "place": "Golden Gate Bridge toll plaza, San Francisco",
+    "alt": "A round neon clock lit red at dusk beside the Golden Gate Bridge toll plaza, with a bridge tower behind it",
+    "src": "media/photos/neon-clock-1600.jpg",
+    "small": "media/photos/neon-clock-800.jpg",
+    "w": 1066,
+    "h": 1600,
+    "details": {
+      "camera": "Canon EOS Rebel T8i",
+      "lens": "Canon EF-S 18-200mm f/3.5-5.6 IS",
+      "focal": "140 mm",
+      "aperture": "f/11",
+      "shutter": "1/80 s",
+      "iso": "ISO 6400"
+    },
+    "date": "May 2026"
+  },
+  {
+    "id": "pagoda",
+    "file": "IMG_7235.HEIC",
+    "title": "Pagoda",
+    "place": "Japanese Tea Garden, Golden Gate Park, San Francisco",
+    "alt": "A red five-tier pagoda framed by dark trees and yellow-green leaves",
+    "src": "media/photos/pagoda-1600.jpg",
+    "small": "media/photos/pagoda-800.jpg",
+    "w": 1200,
+    "h": 1600,
+    "details": {
+      "camera": "iPhone 17 Pro",
+      "focal": "100 mm equivalent",
+      "aperture": "f/2.8",
+      "shutter": "1/227 s",
+      "iso": "ISO 50"
+    },
+    "date": "Sep 2026"
+  },
+  {
+    "id": "finch",
+    "file": "2026-05-05-0337.jpg",
+    "title": "House finch",
+    "place": "UC Berkeley",
+    "alt": "A red-headed finch perched on a black street lamp, with the Campanile blurred behind it",
+    "src": "media/photos/finch-1600.jpg",
+    "small": "media/photos/finch-800.jpg",
+    "w": 1066,
+    "h": 1600,
+    "details": {
+      "camera": "Canon EOS Rebel T8i",
+      "lens": "Canon EF-S 18-200mm f/3.5-5.6 IS",
+      "focal": "187 mm",
+      "aperture": "f/11",
+      "shutter": "1/640 s",
+      "iso": "ISO 1600"
+    },
+    "date": "May 2026"
+  },
+  {
+    "id": "ducklings",
+    "file": "IMG_8786.HEIC",
+    "title": "Mallard and ducklings",
+    "place": "Lincoln Memorial Reflecting Pool, Washington, DC",
+    "alt": "A mallard standing over a huddle of ducklings on the edge of the Reflecting Pool, the Lincoln Memorial behind",
+    "src": "media/photos/ducklings-1600.jpg",
+    "small": "media/photos/ducklings-800.jpg",
+    "w": 1200,
+    "h": 1600,
+    "details": {
+      "camera": "iPhone 17 Pro",
+      "focal": "200 mm equivalent",
+      "aperture": "f/2.8",
+      "shutter": "1/121 s",
+      "iso": "ISO 50"
+    },
+    "date": "Nov 2026"
+  },
+  {
+    "id": "succulents",
+    "file": "IMG_6784.HEIC",
+    "title": "Succulent wall",
+    "place": "Ruth Bancroft Garden, Walnut Creek",
+    "alt": "A wall of green and blue-grey succulents in black planting trays, seen straight on",
+    "src": "media/photos/succulents-1600.jpg",
+    "small": "media/photos/succulents-800.jpg",
+    "w": 1600,
+    "h": 1200,
+    "details": {
+      "camera": "iPhone 17 Pro",
+      "focal": "48 mm equivalent",
+      "aperture": "f/1.8",
+      "shutter": "1/566 s",
+      "iso": "ISO 64"
+    },
+    "date": "Aug 2026"
+  },
+  {
+    "id": "olive-walk",
+    "file": "IMG_6672.HEIC",
+    "title": "Olive trees",
+    "place": "Apple Park Visitor Center, Cupertino",
+    "alt": "A row of olive trees beside a long glass building with a wide flat roof, under a clear sky",
+    "src": "media/photos/olive-walk-1600.jpg",
+    "small": "media/photos/olive-walk-800.jpg",
+    "w": 1200,
+    "h": 1600,
+    "details": {
+      "camera": "iPhone 17 Pro",
+      "focal": "24 mm equivalent",
+      "aperture": "f/1.8",
+      "shutter": "1/589 s",
+      "iso": "ISO 100"
+    },
+    "date": "Aug 2026"
+  }
+]

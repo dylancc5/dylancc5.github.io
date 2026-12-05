@@ -7,7 +7,7 @@ const link = (label, url) => { const a = h('a', '', label); a.href = url; a.targ
 const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 export async function loadData() {
-  const names = ['work', 'projects', 'courses', 'spotify', 'github', 'claude', 'andromeda'];
+  const names = ['work', 'projects', 'courses', 'spotify', 'github', 'claude', 'andromeda', 'photos'];
   const got = await Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(`data/${n}.json: ${r.status}`); return r.json(); })));
   return Object.fromEntries(names.map((n, i) => [n, got[i]]));
 }
@@ -82,6 +82,18 @@ export function renderStatic(D, still) {
     a.append(media, tx); tiles.appendChild(a);
   });
 
+  // Photos: each one a link to its own pop-up, at its own shape, with a title and one quiet line under it
+  const ph = $('.ph');
+  D.photos.forEach((p, n) => {
+    const a = h('a', 'tile shot'); a.href = '#photos/' + p.id; a.dataset.slug = p.id;
+    const media = h('div', 'media'); media.dataset.b = 'box'; media.style.setProperty('--ar', p.w / p.h);
+    const mb = h('div', 'mbody'), i = h('img'); i.width = p.w; i.height = p.h; i.alt = p.alt || p.title; i.decoding = 'async'; if (n > 2) i.loading = 'lazy';
+    i.srcset = `${p.small} 800w, ${p.src} 1600w`; i.sizes = '(max-width: 720px) 50vw, 380px'; i.src = p.small; mb.appendChild(i); media.appendChild(mb);
+    const name = h('h3', '', p.title); name.dataset.b = 'type';
+    const meta = h('p', 'note', [p.place, p.date].filter(Boolean).join(' · ')); meta.dataset.b = 'pop';
+    a.append(media, name, meta); ph.appendChild(a);
+  });
+
   const courses = $('.courses');
   D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; a.append(h('b', '', c.code), h('em', '', c.name), h('span', '', 'description ↗')); courses.appendChild(a); });
 
@@ -146,12 +158,32 @@ export function fillTracks(D, i) {
 
 export function fillModal(D, slug, still) {
   const p = D.projects.find(x => x.slug === slug); if (!p) return null;
-  const m = $('.modal');
+  const m = $('.modal'), frame = $('.media', m);
+  m.classList.remove('photo'); frame.style.removeProperty('--ar'); $('.mbody', m).style.background = '';
+  $('.mone', m).hidden = $('.mlinks', m).hidden = $('.minfo', m).hidden = false; $('.pfacts', m).hidden = true;
   setMedia($('.mbody', m), p.media, still);
   $('.mlbl', m).textContent = p.label;
   $('.mname', m)._t = p.name; $('.mone', m)._t = p.one; $('.mhow', m)._t = p.how; $('.mstack', m)._t = p.stack; $('.mres', m)._t = p.results;
   $('.mwhy', m)._t = p.why || ''; $('.mwhy', m).hidden = $('.mwhyl', m).hidden = !p.why;
   const ml = $('.mlinks', m); ml.textContent = ''; p.links.forEach(([l, u]) => ml.appendChild(link(l, u)));
   m.setAttribute('aria-label', p.name);
+  return p;
+}
+
+// The same pop-up, laid out for one photo: the picture at its own shape, where and when, and how it was taken.
+export function fillPhoto(D, id) {
+  const p = D.photos.find(x => x.id === id); if (!p) return null;
+  const m = $('.modal'), frame = $('.media', m), mb = $('.mbody', m);
+  m.classList.add('photo'); frame.style.setProperty('--ar', p.w / p.h);
+  // the small copy is already loaded from the grid, so it shows at once while the large one arrives over it
+  mb.className = 'mbody'; mb.style.clipPath = ''; mb.textContent = ''; mb.style.background = `center / cover no-repeat url("${p.small}")`;
+  const i = h('img'); i.width = p.w; i.height = p.h; i.alt = p.alt || p.title; i.decoding = 'async'; i.src = p.src; mb.appendChild(i);
+  $('.mlbl', m).textContent = [p.place, p.date].filter(Boolean).join(' · ') || 'Photo';
+  $('.mname', m)._t = p.title;
+  $('.mone', m).hidden = $('.mlinks', m).hidden = $('.mwhy', m).hidden = $('.mwhyl', m).hidden = $('.minfo', m).hidden = true;
+  const names = { camera: 'Camera', lens: 'Lens', focal: 'Focal length', aperture: 'Aperture', shutter: 'Shutter', iso: 'ISO' };
+  const dl = $('.pfacts', m); dl.textContent = ''; dl.hidden = !Object.keys(p.details || {}).length;
+  for (const k of Object.keys(names)) if (p.details && p.details[k]) { const row = h('div'); row.dataset.b = 'pop'; row.append(h('dt', '', names[k]), h('dd', '', p.details[k].replace(/^ISO /, ''))); dl.appendChild(row); }
+  m.setAttribute('aria-label', p.title);
   return p;
 }

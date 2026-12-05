@@ -1,8 +1,8 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
-// a project pop-up is #projects/<slug>.
+// a project pop-up is #projects/<slug> and a photo pop-up is #photos/<id>.
 import * as E from './engine.js';
 import { COLS, ACC, setAccent, drawCloud, drawSteps, drawCases, drawEq, drawGrid, drawHours } from './draw.js';
-import { loadData, renderStatic, fillWork, fillTracks, fillModal, placeRail } from './render.js';
+import { loadData, renderStatic, fillWork, fillTracks, fillModal, fillPhoto, placeRail } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
 const TITLES = ['Work', 'Projects', 'Academics', 'Build log', 'Music', 'Photos'];
@@ -21,7 +21,7 @@ tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 function parse() {
   const [t, s] = location.hash.replace(/^#/, '').split('/');
   const i = TABS.indexOf(t);
-  return { tab: i < 0 ? 0 : i, slug: i === 1 && s ? s : null };
+  return { tab: i < 0 ? 0 : i, slug: (i === 1 || i === 5) && s ? s : null };
 }
 
 function openTab(i, focus) {
@@ -38,16 +38,16 @@ function openTab(i, focus) {
   if (focus) pages[i].focus({ preventScroll: true });   // so the next Tab press starts inside the new page
 }
 
-// Open a project. When it was opened from its tile, the tile's picture grows into the pop-up's frame and the agents build the rest.
+// Open a project or a photo. When it was opened from its tile, the tile's picture grows into the pop-up's frame and the agents build the rest.
 function openModal(s, from) {
   if (endClose) endClose();
-  const p = fillModal(D, s, E.st.lite);
-  if (!p) { history.replaceState(null, '', '#projects'); return; }
+  const p = tab === 5 ? fillPhoto(D, s) : fillModal(D, s, E.st.lite);
+  if (!p) { history.replaceState(null, '', '#' + TABS[tab]); return; }
   const a = from && !E.st.lite ? $('.media', from).getBoundingClientRect() : null;
   slug = s; lastFocus = document.activeElement;
   modal.hidden = false; modal.scrollTop = 0; root.classList.add('locked'); E.st.modalOpen = true;
   behind.forEach(el => { el.inert = true; });   // keyboard and screen readers stay inside the pop-up
-  document.title = `${p.name} · Dylan Chen`;
+  document.title = `${p.name || p.title} · Dylan Chen`;
   const media = $('.media', modal);
   E.drop('modal'); E.buildScope(modal, 'modal', a ? media : null);
   if (a) {
@@ -60,7 +60,7 @@ function openModal(s, from) {
 }
 function closeModal(instant) {
   if (modal.hidden || endClose) return;
-  const tile = $(`.tile[data-slug="${slug}"]`), media = $('.media', modal);
+  const tile = $(`.tile[data-slug="${slug}"]`, pages[tab]), media = $('.media', modal);
   E.drop('modal');
   let anim = null;
   const done = () => {
@@ -72,7 +72,7 @@ function closeModal(instant) {
     E.wake();
   };
   // the picture shrinks back into its tile, unless motion is off or the tile is not on this page
-  if (instant || E.st.lite || !tile || tab !== 1) return done();
+  if (instant || E.st.lite || !tile) return done();
   const a = $('.media', tile).getBoundingClientRect(), b = media.getBoundingClientRect();
   modal.classList.add('closing'); endClose = done;
   anim = media.animate([{ transform: 'none' }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 260, easing: EASE, fill: 'forwards' });
@@ -91,7 +91,7 @@ function route(e) {
 document.addEventListener('click', e => {
   if (!ready) return;
   const row = e.target.closest('#p-work .rows .row'), pl = e.target.closest('.pls .row'), tile = e.target.closest('.tile');
-  if (e.target.closest('.mclose')) location.hash = '#projects';
+  if (e.target.closest('.mclose')) location.hash = '#' + TABS[tab];
   else if (tile) fromTile = tile;   // the link itself changes the address; remember which tile to grow from
   else if (row && row.dataset.k !== role) {
     role = fillWork(D, row.dataset.k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature');
@@ -104,7 +104,7 @@ document.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!ready || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape' && !modal.hidden) location.hash = '#projects';
+  if (e.key === 'Escape' && !modal.hidden) location.hash = '#' + TABS[tab];
   else if (modal.hidden && e.key >= '1' && e.key <= '6') location.hash = '#' + TABS[+e.key - 1];
 });
 window.addEventListener('hashchange', route);

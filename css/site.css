@@ -244,10 +244,27 @@ button.row:hover .rn { color: var(--hov); }
 .tracks .row .rn { font-size: var(--t-body); }
 .tracks .row .ro { font-size: var(--t-sm); }
 
-/* Photos */
-.ph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.ph .media { aspect-ratio: auto; height: clamp(120px, 20vw, 210px); }
-.ph .media:nth-child(3), .ph .media:nth-child(4) { height: clamp(150px, 26vw, 280px); }
+/* Photos: columns of pictures at their own shapes, each with a title and one quiet line */
+.ph { columns: 3; column-gap: var(--s5); }
+.shot { display: block; width: auto; break-inside: avoid; margin-bottom: var(--s6); }
+.shot .media, .modal.photo .media { aspect-ratio: var(--ar); }
+/* Instagram, in the same voice as the header links: one cyan glyph, then the two handles */
+.phhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6); }
+.iglinks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding-bottom: 6px; }
+.iglinks svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--cyan); stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--cyan) 80%, transparent)); }
+.iglinks a { font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.04em; color: var(--fg); transition: color 0.2s; }
+.iglinks a span { border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: border-color 0.2s; }
+.iglinks a:hover { color: var(--hov); }
+.iglinks a:hover span { border-bottom-color: var(--hov); }
+.shot h3 { font-size: var(--t-body); font-weight: 500; letter-spacing: -0.01em; margin: 0 0 2px; }
+/* a photo in the pop-up: the picture as large as the screen allows, details beside it */
+.modal.photo .mgrid { align-items: center; }
+.modal.photo .media { width: min(100%, calc(80vh * var(--ar))); justify-self: end; }
+.modal.photo .ftitle { margin-bottom: var(--s5); }
+.pfacts { display: grid; margin: 0; border-top: 1px solid var(--line); }
+.pfacts > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.pfacts dt { font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); align-self: center; }
+.pfacts dd { color: var(--text); font-variant-numeric: tabular-nums; }
 
 .plain { max-width: 70ch; margin: 0 auto; padding: 24px var(--gutter); color: var(--text); }
 .plain a { color: var(--fg); border-bottom: 1px solid var(--gold); }
@@ -285,6 +302,8 @@ button.row:hover .rn { color: var(--hov); }
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s4); }
   .tile, .tile.half { grid-column: span 1; }
   .tile.top1 { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .ph { columns: 2; column-gap: var(--s4); }
+  .modal.photo .media { justify-self: center; width: min(100%, calc(64vh * var(--ar))); }
   .feat .facts { gap: var(--s4) var(--s6); }
   .feat .facts dt { font-size: var(--t-num); }
   .courses { grid-template-columns: minmax(0, 1fr); }

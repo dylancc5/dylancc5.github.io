@@ -33,6 +33,7 @@ Three short moments sit on top of the agents: the name lights up letter by lette
 
 - **A role:** `data/work.json`. Roles appear in file order, and the first one is selected when the page opens. `media` is `{ "kind": "image" | "video" | "steps" | "cases" | "cloud", ... }`: an image or clip in `media/` (16:10), a line of results drawn from `rows` (`steps`), a case-by-case before and after (`cases`), or the NASA point cloud from `data/andromeda.json`. `null` drops the frame and sets the text across the full width. Every number in `facts` must come from a source you can point to.
 - **A project:** `data/projects.json`. Leave `why` empty to hide the Inspiration section.
+- **A photo:** drop the original into `photos-src/` (ignored by git), run `npm run photos`, then give the new entry in `data/photos.json` a `title`, `place` and `alt`. The script writes two sizes to `media/photos/` with all metadata removed (phone photos carry GPS), and records camera details as text. The order of entries is the order on the page.
 - **Courses:** `data/courses.json`. Links go to the Berkeley undergraduate catalog.
 
 ## Refreshing data
