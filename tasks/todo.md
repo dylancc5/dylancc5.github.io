@@ -24,7 +24,10 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 - [x] Build log stats refreshed to 2026-12-09, published as Claude Code reports them
 
 ## Round D: stand-out pass
-- [ ] Taste and direction skills, motion skills, Apple design re-evaluation, audit; one ranked list for Dylan to pick from
+Four reviews ran 2026-12-10 (taste, motion, Apple and phone, break-it audit). Reports are in the session transcript; scripts and screenshots were in the session scratchpad.
+- [x] Defect fixes built on `stage-roundd` (d1d6c06), all three browser profiles pass, published to the artifact. Awaiting Dylan's OK to commit and push:
+  phone tap targets 44px, dock readable over scrolling content and fits 320px, honors rows, track rows, Close stays in reach, hover only where a pointer hovers, press feedback, interrupted builds no longer overlap, pop-up backdrop fades on close, instant tab scroll, count-up without flash, stuck pop-up routes, plain summary when data or JavaScript fails, refresh script refuses empty or halved playlists and writes atomically.
+- [ ] Dylan picks which taste calls to build as switches: label style; Build log hours scale, lead numbers, captions; Music bars from track lengths; tile crops; photos without the neon frame; "Photos I have taken." heading; swipe between photos; build only the first screen; spring on the pop-up; track list flowing in the page; number-key shortcuts; Back after Close.
 
 ## Needs Dylan
 - [ ] iPhone check on real Safari
