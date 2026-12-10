@@ -39,10 +39,10 @@ async function spotify() {
     const meta = await get(`https://api.spotify.com/v1/playlists/${p.id}?fields=name,public`);
     if (meta.public === false) { console.log(`spotify: ${meta.name} is private, dropped`); continue; }
     const tracks = [];
-    let url = `https://api.spotify.com/v1/playlists/${p.id}/tracks?limit=100&fields=next,items(track(name,duration_ms,artists(name)))`;
+    let url = `https://api.spotify.com/v1/playlists/${p.id}/items?limit=100&fields=next,items(item(name,duration_ms,artists(name)))`;
     while (url) {
       const page = await get(url);
-      for (const it of page.items) if (it.track) tracks.push({ name: it.track.name, artists: it.track.artists.map(a => a.name).join(', '), ms: it.track.duration_ms });
+      for (const { item } of page.items) if (item && item.artists) tracks.push({ name: item.name, artists: item.artists.map(a => a.name).join(', '), ms: item.duration_ms });
       url = page.next;
     }
     playlists.push({ id: p.id, name: meta.name, count: tracks.length, tracks });
