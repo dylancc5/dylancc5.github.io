@@ -7,6 +7,7 @@
     "media": {
       "kind": "image",
       "src": "media/aws-slide.jpg",
+      "tall": "media/aws-slide-tall.jpg",
       "alt": "Type the test. An agent makes the call. Two browser windows on a live call with audio flowing both ways, and a PASS verdict computed from packets and jitter"
     },
     "kick": "Amazon AWS · SDE intern",
@@ -123,6 +124,7 @@
     "media": {
       "kind": "image",
       "src": "media/atlas-slide.jpg",
+      "tall": "media/atlas-slide-tall.jpg",
       "alt": "Atlas for LG NOVA: the project board by stage and vertical, and the approval-request drafting tool with its checklist"
     },
     "kick": "LG NOVA · Software engineer, contract",
@@ -279,11 +281,12 @@
     "media": {
       "kind": "image",
       "src": "media/momentous-slide.jpg",
+      "tall": "media/momentous-slide-tall.jpg",
       "alt": "Seven agents draft the report. An eighth grades it. A report page with seven sections, each signed by the agent that wrote it, a critic checklist of four criteria, and a case-memory folder"
     },
     "kick": "Momentous Health · Agentic AI developer",
     "title": "Agents that draft clinical reports",
-    "desc": "A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports. Seven agents write the sections, a critic scores them, and confident reports are kept as precedent.",
+    "desc": "A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports section by section and keeps the confident ones as precedent.",
     "facts": [],
     "contribution": [
       "Built the report pipeline from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.",

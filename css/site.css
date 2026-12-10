@@ -122,6 +122,7 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .mbody { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
 .mbody.in { opacity: 1; }
 .mbody img, .mbody video { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.mbody picture { display: contents; }
 .mbody.contain img { object-fit: contain; object-position: center; }
 .mbody canvas { width: 100%; height: 100%; display: block; }
 /* pause and play for a looping clip: an icon button in the corner of the frame */
@@ -287,6 +288,7 @@ button.row:hover .rn { color: var(--hov); }
 @media (max-width: 720px) {
   :root { --bar: 84px; }
   .links { display: grid; grid-template-columns: repeat(2, max-content); }
+  .media.tall { aspect-ratio: 4 / 5; }
   /* the dock: two rows of three, each ring beside its label, clear of the mark */
   .top { padding-inline: max(10px, env(safe-area-inset-left)) calc(70px + env(safe-area-inset-right)); }
   .dock { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2px 8px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; }

@@ -145,9 +145,10 @@ async function boot() {
   try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (_) { /* private mode */ }
   const first = parse();
 
+  const playIntro = !seen && first.tab === 0 && !first.slug;
   E.start({
     canvas: $('#fx'), tabEls: tabs,
-    playIntro: !seen && first.tab === 0 && !first.slug,
+    playIntro,
     onIntroDone() {
       ['.name', '.pitch', '.links', '.dock'].forEach(q => $(q).classList.add('in'));
       ready = true;

@@ -26,15 +26,19 @@ export function countUp(el, text, ms = 500) {
   requestAnimationFrame(step);
 }
 
-// Put one piece of media into a .mbody frame. Every frame is 16:10, so images carry that size and never shift the page.
+// Put one piece of media into a .mbody frame. Every frame is 16:10 (4:5 on phones for a slide with a tall version), so images carry that size and never shift the page.
 export function setMedia(mb, m, still, { lazy = false, lead = false } = {}) {
   mb.className = 'mbody' + (m && m.contain ? ' contain' : '');
   mb.style.clipPath = ''; mb.textContent = '';
+  mb.parentElement.classList.toggle('tall', !!(m && m.tall));
   if (!m) return;
   if (m.kind === 'image') {
     const i = h('img'); i.width = 1600; i.height = 1000; i.alt = m.alt || ''; i.decoding = 'async';
     if (lazy) i.loading = 'lazy'; if (lead) i.fetchPriority = 'high';
-    i.src = m.src; mb.appendChild(i);
+    i.src = m.src;
+    // a dense slide has a 4:5 version drawn for phones
+    if (m.tall) { const pic = h('picture'), src = h('source'); src.media = '(max-width: 720px)'; src.srcset = m.tall; src.width = 1000; src.height = 1250; pic.append(src, i); mb.appendChild(pic); }
+    else mb.appendChild(i);
   } else if (m.kind === 'video') {
     const v = h('video'); v.src = m.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; if (m.poster) v.poster = m.poster;
     v.setAttribute('aria-label', m.alt || 'Demo video'); mb.appendChild(v);

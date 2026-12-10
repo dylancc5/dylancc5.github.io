@@ -17,20 +17,17 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 - [x] Fixed what WebKit found: Photos columns painted wrong in Safari (was live), focus return after a click
 - [ ] iPhone checklist for Dylan (real Safari)
 
-## Round C: phone reading and cleanup (review in the artifact)
-Built on branch `stage-roundc` (worktree in the session scratchpad), published to the artifact, awaiting Dylan's review. Not committed to `redesign`.
-- [ ] Review: 4:5 phone versions of the Amazon, Momentous and Atlas slides
-- [ ] Review: Amazon slide without "50+ test plans"; Momentous slide without its stack line, and the text beside it no longer says "seven agents"
-- [ ] Decide: "Name first" (the name shows at once, the intro draws beside it). Measured phone performance 84 to 100, largest paint 4.5 s to 0.9 s. Off keeps the approved intro.
-- [ ] Review: tracker staff sample page fits a phone (one CSS line in `~/projects/bsla-tracker/AdminStyles.html`, not deployed to the live app)
+## Round C: phone reading and cleanup (approved 2026-12-10, live)
+- [x] 4:5 phone versions of the Amazon, Momentous and Atlas slides; repeats removed
+- [x] Tracker staff sample page fits a phone
+- [x] "Name first" declined: the approved intro stays (phone performance about 84)
+- [x] Build log stats refreshed to 2026-12-09, published as Claude Code reports them
 
 ## Round D: stand-out pass
 - [ ] Taste and direction skills, motion skills, Apple design re-evaluation, audit; one ranked list for Dylan to pick from
 
 ## Needs Dylan
-- [ ] Review Round C in the artifact (phone slides, repeats, "Name first", tracker page)
 - [ ] iPhone check on real Safari
-- [ ] Type `/stats` in Claude Code once so the local stats cache moves past 2026-11-18; then `npm run stats`
 - [ ] Resume PDF contents (his to edit; the link on the site is the one he confirmed 2026-12-10)
 - [ ] Later, at his pace: numbers with no local source; Inspiration lines for ATHANOR, Tododachi and Ping; more photos
 
