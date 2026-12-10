@@ -30,12 +30,12 @@ Built on branch `stage-roundc` (worktree in the session scratchpad), published t
 ## Needs Dylan
 - [ ] Review Round C in the artifact (phone slides, repeats, "Name first", tracker page)
 - [ ] iPhone check on real Safari
-- [ ] Cairn demo link: no video is in the Drive "Cairn Master Folder"; the finished 1:52 narrated demo is local (`~/projects/cairn/outputs/demo_v2/cairn_demo_v2_vo_music_4k.mp4`). Waiting on his OK to make it public. The benchmark report lives in a private repo (Cairn-2026/Phase-1), so it has no public URL.
 - [ ] Type `/stats` in Claude Code once so the local stats cache moves past 2026-11-18; then `npm run stats`
 - [ ] Resume PDF contents (his to edit; the link on the site is the one he confirmed 2026-12-10)
 - [ ] Later, at his pace: numbers with no local source; Inspiration lines for ATHANOR, Tododachi and Ping; more photos
 
 ## Decided 2026-12-10
+- Cairn links to its demo on YouTube (https://youtu.be/W8XhAFyxdD8, "Cairn PearX Demo"); no benchmark report link (private repo).
 - Ping: keep the landing page links; the TestFlight link is down, so no app link.
 - No license on the research repo.
 - Spotify secrets are set; the refresh reads playlists through `/items` (the old `/tracks` endpoint answers 403). First full refresh: 5 playlists, 139 tracks.

@@ -108,7 +108,12 @@
       "An independent evaluator scores completed work, harmful writes and redundant review."
     ],
     "stack": "Python · Postgres · DuckDB · Docker",
-    "links": []
+    "links": [
+      [
+        "Demo video",
+        "https://youtu.be/W8XhAFyxdD8"
+      ]
+    ]
   },
   {
     "key": "lgnova",
