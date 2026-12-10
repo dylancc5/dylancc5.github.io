@@ -28,14 +28,17 @@ Built on branch `stage-roundc` (worktree in the session scratchpad), published t
 - [ ] Taste and direction skills, motion skills, Apple design re-evaluation, audit; one ranked list for Dylan to pick from
 
 ## Needs Dylan
-- [ ] Resume PDF (last changed 2026-11-19): it has no Cairn, LG NOVA, Momentous or UCSF; CITRIS says "Present"; the Specialization project still says five foundation models (GPT-4, Claude, Gemini, LLaMA, Mixtral) where the site says five seats, three models, two vendors
-- [ ] Cairn demo-video and benchmark-report URLs; whether Amazon and LG NOVA get a public link
-- [ ] Ping app link (TestFlight or App Store)
-- [ ] `gh secret set SPOTIFY_CLIENT_ID` and `gh secret set SPOTIFY_CLIENT_SECRET`
-- [ ] License for the research repo (MIT proposed)
-- [ ] Numbers with no local source (Cairn 0.98 and the $10K grant; CITRIS 96%, 1,000+ players, 15,000+ scans, 4 campuses; Ping's users; Assistify 92%); Inspiration lines for ATHANOR, Tododachi and Ping
-- [ ] Claude Code stats stop at 2026-11-18 because the local stats cache stopped there
-- [ ] More photos, when he has them (`npm run photos`)
+- [ ] Review Round C in the artifact (phone slides, repeats, "Name first", tracker page)
+- [ ] iPhone check on real Safari
+- [ ] Cairn demo link: no video is in the Drive "Cairn Master Folder"; the finished 1:52 narrated demo is local (`~/projects/cairn/outputs/demo_v2/cairn_demo_v2_vo_music_4k.mp4`). Waiting on his OK to make it public. The benchmark report lives in a private repo (Cairn-2026/Phase-1), so it has no public URL.
+- [ ] Type `/stats` in Claude Code once so the local stats cache moves past 2026-11-18; then `npm run stats`
+- [ ] Resume PDF contents (his to edit; the link on the site is the one he confirmed 2026-12-10)
+- [ ] Later, at his pace: numbers with no local source; Inspiration lines for ATHANOR, Tododachi and Ping; more photos
+
+## Decided 2026-12-10
+- Ping: keep the landing page links; the TestFlight link is down, so no app link.
+- No license on the research repo.
+- Spotify secrets are set; the refresh reads playlists through `/items` (the old `/tracks` endpoint answers 403). First full refresh: 5 playlists, 139 tracks.
 
 ## Done earlier
 - Redesign built on `redesign` and went live 2026-11-29 (migration, polish rounds 1 to 4, redundancy pass, live charts, cleanup pass). History is in `.claude/project-context.md` and git.
