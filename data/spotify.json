@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "playlists": [
     {
       "id": "2KYFqqHMKcG2RBfXneqbiV",
@@ -81,7 +81,7 @@
     {
       "id": "39GZhxozS5G560kK3FtKUP",
       "name": "explore",
-      "count": 17,
+      "count": 19,
       "tracks": [
         {
           "name": "Not Crying Anymore",
@@ -167,6 +167,16 @@
           "name": "No Shame",
           "artists": "5 Seconds of Summer",
           "ms": 192736
+        },
+        {
+          "name": "At My Worst",
+          "artists": "Pink Sweat$",
+          "ms": 170344
+        },
+        {
+          "name": "Folded",
+          "artists": "Kehlani",
+          "ms": 238120
         }
       ]
     },
