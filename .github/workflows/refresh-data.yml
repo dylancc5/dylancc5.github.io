@@ -24,6 +24,8 @@ jobs:
           SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
           SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
         run: node scripts/refresh-data.mjs
+      - name: Check the files still parse
+        run: node --input-type=module -e "import { readFileSync } from 'node:fs'; for (const f of ['github', 'spotify']) JSON.parse(readFileSync('data/' + f + '.json', 'utf8'));"
       - name: Commit if changed
         run: |
           if git diff --quiet -- data; then

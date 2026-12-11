@@ -8,22 +8,32 @@ const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) 
 
 export async function loadData() {
   const names = ['work', 'projects', 'courses', 'spotify', 'github', 'claude', 'andromeda', 'photos'];
-  const got = await Promise.all(names.map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(`data/${n}.json: ${r.status}`); return r.json(); })));
-  return Object.fromEntries(names.map((n, i) => [n, got[i]]));
+  const got = await Promise.allSettled(names.map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(`data/${n}.json: ${r.status}`); return r.json(); })));
+  // the site cannot stand without its roles, projects and courses; the rest come from weekly refreshes and may be missing for a while
+  const spare = { spotify: { playlists: [] }, github: { total: 0, updated: '', weeks: [] }, andromeda: null, photos: [],
+    claude: { sessions: 0, sessionsPerWeek: 0, longestStreakDays: 0, tokens: 0, skills: 0, busiestWeekSessions: 0, messages: 0, activeDays: 0, first: '', weeks: [], hours: Array(24).fill(0) } };
+  return Object.fromEntries(names.map((n, i) => {
+    const g = got[i];
+    if (g.status === 'fulfilled' && (n in spare || g.value.length)) return [n, g.value];
+    if (g.status === 'fulfilled') throw new Error(`data/${n}.json is empty`);
+    if (!(n in spare)) throw g.reason;
+    console.error(g.reason); return [n, spare[n]];
+  }));
 }
 
 // Count a figure up to its final text: only the numbers move, and it always ends on the exact source string.
 const NUM = /\d[\d,]*(?:\.\d+)?/g;
 export function countUp(el, text, ms = 500) {
   if (!/\d/.test(text)) return;
-  const t0 = performance.now(); el._cu = t0;
+  const t0 = performance.now(), cut = text.lastIndexOf('→') + 1, head = text.slice(0, cut), tail = text.slice(cut); el._cu = t0;
+  el.style.minWidth = el.offsetWidth + 'px';   // neighbours hold still while the digits change
   const step = now => {
     if (el._cu !== t0) return;   // the figure was replaced while counting
     const p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 3);
-    el.textContent = p >= 1 ? text : text.replace(NUM, s => { const v = parseFloat(s.replace(/,/g, '')) * e; return s.includes(',') ? Math.round(v).toLocaleString('en-US') : v.toFixed((s.split('.')[1] || '').length); });
-    if (p < 1) requestAnimationFrame(step);
+    el.textContent = p >= 1 ? text : head + tail.replace(NUM, s => { const v = parseFloat(s.replace(/,/g, '')) * e; return s.includes(',') ? Math.round(v).toLocaleString('en-US') : v.toFixed((s.split('.')[1] || '').length); });
+    if (p < 1) requestAnimationFrame(step); else el.style.minWidth = '';
   };
-  requestAnimationFrame(step);
+  step(t0);
 }
 
 // Put one piece of media into a .mbody frame. Every frame is 16:10 (4:5 on phones for a slide with a tall version), so images carry that size and never shift the page.
@@ -95,7 +105,7 @@ export function renderStatic(D, still) {
   // (CSS multi-column paints positioned pictures in the wrong column in Safari).
   const ph = $('.ph'), narrow = matchMedia('(max-width: 720px)');
   const split = (items, n) => {
-    if (n === 1) return [items];
+    if (n <= 1) return [items];
     let best = null;
     for (let k = 1; k <= items.length - n + 1; k++) {
       const rest = split(items.slice(k), n - 1), cols = [items.slice(0, k), ...rest];
@@ -104,23 +114,23 @@ export function renderStatic(D, still) {
     }
     return best.cols;
   };
-  const lay = () => ph.replaceChildren(...split(shots, Math.min(shots.length, narrow.matches ? 2 : 3)).map(c => { const d = h('div', 'phc'); d.append(...c); return d; }));
+  const lay = () => ph.replaceChildren(...(shots.length ? split(shots, Math.min(shots.length, narrow.matches ? 2 : 3)) : []).map(c => { const d = h('div', 'phc'); d.append(...c); return d; }));
   lay(); narrow.addEventListener('change', lay);
 
   const courses = $('.courses');
   D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; a.append(h('b', '', c.code), h('em', '', c.name), h('span', '', 'description ↗')); courses.appendChild(a); });
 
   const pls = $('.pls');
-  D.spotify.playlists.forEach((p, i) => { const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.pl = i; b.append(h('span', 'rn', p.name), h('span', 'ry', p.count + ' tracks')); pls.appendChild(b); });
+  D.spotify.playlists.forEach((p, i) => { const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.pl = i; b.append(h('span', 'rn', p.name), h('span', 'ry', p.count + (p.count === 1 ? ' track' : ' tracks'))); pls.appendChild(b); });
 
   const c = D.claude, set = (q, v) => { $(q).textContent = v; };
   set('.s-sessions', c.sessions.toLocaleString('en-US'));
   set('.s-week', c.sessionsPerWeek);
-  set('.s-streak', c.longestStreakDays + ' days');
-  set('.s-tokens', (c.tokens / 1e9).toFixed(1) + 'B');
+  set('.s-streak', c.longestStreakDays + (c.longestStreakDays === 1 ? ' day' : ' days'));
+  set('.s-tokens', c.tokens >= 1e9 ? (c.tokens / 1e9).toFixed(1) + 'B' : Math.round(c.tokens / 1e6) + 'M');
   set('.s-projects', D.projects.length);
   set('.s-hacks', D.projects.filter(p => p.hackathon).length);
-  set('.s-gh', D.github.total);
+  set('.s-gh', D.github.total.toLocaleString('en-US'));
   set('.s-skills', c.skills);
   set('.s-busy', `Messages per day, one column per week. The busiest week had ${c.busiestWeekSessions} sessions.`);
   set('.s-ghnote', `As of ${D.github.updated}`);
@@ -178,7 +188,7 @@ export function fillModal(D, slug, still) {
   $('.mlbl', m).textContent = p.label;
   $('.mname', m)._t = p.name; $('.mone', m)._t = p.one; $('.mhow', m)._t = p.how; $('.mstack', m)._t = p.stack; $('.mres', m)._t = p.results;
   $('.mwhy', m)._t = p.why || ''; $('.mwhy', m).hidden = $('.mwhyl', m).hidden = !p.why;
-  const ml = $('.mlinks', m); ml.textContent = ''; p.links.forEach(([l, u]) => ml.appendChild(link(l, u)));
+  const ml = $('.mlinks', m); ml.textContent = ''; (p.links || []).forEach(([l, u]) => ml.appendChild(link(l, u)));
   m.setAttribute('aria-label', p.name);
   return p;
 }

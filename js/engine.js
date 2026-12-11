@@ -127,6 +127,9 @@ export function captureText(root) { root.querySelectorAll('[data-b="type"]').for
 
 // Queue build tasks for everything inside root, in document order, then a check of each [data-v] block.
 export function buildScope(root, group = 'page', skip = null) {
+  // whatever was still being built in here (or has left the page) is abandoned first, so two builds never overlap
+  const old = k => k.el !== document.body && (root.contains(k.el) || !k.el.isConnected) && (k.done = true);
+  AG.forEach(a => { if (a.cur && old(a.cur)) a.cur = null; a.q = a.q.filter(k => !old(k)); });
   const made = [];
   root.querySelectorAll('[data-b]').forEach(el => {
     const k = el.dataset.b; el.classList.remove('in', 'ruled');
@@ -156,7 +159,7 @@ export function pullGuides(pairs) { guides = []; pairs.forEach(([axis, el, edge]
 /* ---------- positions ---------- */
 const slot = i => { const r = rect(tabs[i].firstElementChild); return [r.x + r.w / 2, r.y + r.h / 2]; };
 function markPos() {
-  const big = st.W > 720, bar = big ? 104 : 84;
+  const big = st.W > 720, bar = big ? 104 : 92;
   markSize += ((big ? 44 : 27) - markSize) * 0.2;
   return [st.W - (big ? Math.max(24, Math.min(40, st.W * 0.034)) : 12) - markSize, bar / 2];
 }
@@ -187,7 +190,7 @@ function frame(t, dt, raw) {
     if (intro(dt, t)) { st.phase = 'build'; if (hooks.onIntroDone) hooks.onIntroDone(); }
   } else if (st.phase === 'build') {
     guideAlpha += ((busy() ? 0.16 : 0) - guideAlpha) * Math.min(1, dt * 4);
-    if (guideAlpha > 0.004) guides.forEach(g => { const v = g.val(); ctx.strokeStyle = CYAN; ctx.globalAlpha = guideAlpha; ctx.lineWidth = 1; ctx.beginPath(); if (g.axis === 'v') { ctx.moveTo(v + 0.5, 0); ctx.lineTo(v + 0.5, st.H * g.p); } else { ctx.moveTo(0, v + 0.5); ctx.lineTo(st.W * g.p, v + 0.5); } ctx.stroke(); });
+    if (guideAlpha > 0.004 && !st.modalOpen) guides.forEach(g => { const v = g.val(); ctx.strokeStyle = CYAN; ctx.globalAlpha = guideAlpha; ctx.lineWidth = 1; ctx.beginPath(); if (g.axis === 'v') { ctx.moveTo(v + 0.5, 0); ctx.lineTo(v + 0.5, st.H * g.p); } else { ctx.moveTo(0, v + 0.5); ctx.lineTo(st.W * g.p, v + 0.5); } ctx.stroke(); });
     flashes = flashes.filter(f => { f.a -= dt * 2.2; if (f.a <= 0 || !f.el.offsetParent) return false; const r = rect(f.el); ctx.globalAlpha = f.a * 0.6; ctx.strokeStyle = f.col; ctx.lineWidth = 1; ctx.strokeRect(r.x - 4.5, r.y - 4.5, r.w + 9, r.h + 9); return true; });
     ctx.globalAlpha = 1;
     const m = markPos();

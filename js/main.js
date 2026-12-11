@@ -14,7 +14,7 @@ const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 
 const tabs = $$('.tab'), pages = TABS.map(t => $('#p-' + t)), modal = $('.modal'), behind = [$('.skip'), $('.top'), $('.stage')];
 let D, tab = -1, role = null, playlist = 0, slug = null, ready = false, lastFocus = null;
-let fromTile = null, endClose = null, fontsIn = false;
+let fromTile = null, endClose = null, opening = null, fontsIn = false;
 
 tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 
@@ -31,7 +31,7 @@ function openTab(i, focus) {
   root.classList.toggle('sub', i !== 0);
   pages.forEach((p, j) => { p.hidden = j !== i; });
   document.title = i === 0 ? 'Dylan Chen' : `${TITLES[i]} · Dylan Chen`;
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
   if (i === 0) role = fillWork(D, role, E.st.lite);
   if (i === 4) fillTracks(D, playlist);
   E.buildScope(pages[i], 'page');
@@ -42,18 +42,19 @@ function openTab(i, focus) {
 function openModal(s, from) {
   if (endClose) endClose();
   const p = tab === 5 ? fillPhoto(D, s) : fillModal(D, s, E.st.lite);
-  if (!p) { history.replaceState(null, '', '#' + TABS[tab]); return; }
+  if (!p) { closeModal(true); history.replaceState(null, '', '#' + TABS[tab]); return; }
   const a = from && !E.st.lite ? $('.media', from).getBoundingClientRect() : null;
   slug = s; lastFocus = from || document.activeElement;   // Safari does not focus a link when it is clicked
   modal.hidden = false; modal.scrollTop = 0; root.classList.add('locked'); E.st.modalOpen = true;
   behind.forEach(el => { el.inert = true; });   // keyboard and screen readers stay inside the pop-up
   document.title = `${p.name || p.title} · Dylan Chen`;
   const media = $('.media', modal);
-  E.drop('modal'); E.buildScope(modal, 'modal', a ? media : null);
+  E.drop('modal'); E.flushAll();   // the page behind is finished at once, so its build never runs over the pop-up
+  E.buildScope(modal, 'modal', a ? media : null);
   if (a) {
     from.classList.add('lent');
     const b = media.getBoundingClientRect();
-    media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 380, easing: EASE });
+    opening = media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 380, easing: EASE });
     modal.classList.remove('grow'); void modal.offsetWidth; modal.classList.add('grow');
   }
   $('.mclose').focus({ preventScroll: true, focusVisible: false });
@@ -73,9 +74,11 @@ function closeModal(instant) {
   };
   // the picture shrinks back into its tile, unless motion is off or the tile is not on this page
   if (instant || E.st.lite || !tile) return done();
+  // closed while still growing: shrink from where the picture is now
+  const now = getComputedStyle(media).transform; if (opening) opening.cancel();
   const a = $('.media', tile).getBoundingClientRect(), b = media.getBoundingClientRect();
   modal.classList.add('closing'); endClose = done;
-  anim = media.animate([{ transform: 'none' }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 260, easing: EASE, fill: 'forwards' });
+  anim = media.animate([{ transform: now }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 260, easing: EASE, fill: 'forwards' });
   anim.onfinish = () => { if (endClose === done) done(); };
 }
 
@@ -84,14 +87,17 @@ function route(e) {
   if (!ready) return;
   const r = parse(), from = fromTile; fromTile = null;
   if (r.tab !== tab) { closeModal(true); if (endClose) endClose(); openTab(r.tab, !!e && !r.slug); }
-  if (r.slug && r.slug !== slug) openModal(r.slug, from && from.dataset.slug === r.slug ? from : null);
+  if (r.slug && (r.slug !== slug || endClose)) openModal(r.slug, from && from.dataset.slug === r.slug ? from : null);
   else if (!r.slug) closeModal();
 }
+
+// Close the pop-up. Normally the address changes and route() follows it; if the address already names the tab, close directly.
+function leave() { const home = '#' + TABS[tab]; if (location.hash === home) closeModal(); else location.hash = home; }
 
 document.addEventListener('click', e => {
   if (!ready) return;
   const row = e.target.closest('#p-work .rows .row'), pl = e.target.closest('.pls .row'), tile = e.target.closest('.tile');
-  if (e.target.closest('.mclose')) location.hash = '#' + TABS[tab];
+  if (e.target.closest('.mclose')) leave();
   else if (tile) fromTile = tile;   // the link itself changes the address; remember which tile to grow from
   else if (row && row.dataset.k !== role) {
     role = fillWork(D, row.dataset.k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature');
@@ -104,7 +110,7 @@ document.addEventListener('click', e => {
 
 document.addEventListener('keydown', e => {
   if (!ready || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape' && !modal.hidden) location.hash = '#' + TABS[tab];
+  if (e.key === 'Escape' && !modal.hidden) leave();
   else if (modal.hidden && e.key >= '1' && e.key <= '6') location.hash = '#' + TABS[+e.key - 1];
 });
 window.addEventListener('hashchange', route);
@@ -119,7 +125,7 @@ function drawPageCanvases(t) {
   for (const cv of scope.querySelectorAll('canvas')) {
     if (!onScreen(cv)) continue;
     const k = cv.className;
-    if (k === 'cloud') drawCloud(cv, t, D.andromeda);
+    if (k === 'cloud') { if (D.andromeda) drawCloud(cv, t, D.andromeda); }
     else if (k === 'eq') drawEq(cv, t);
     else if (k === 'steps') drawSteps(cv, t, cv._m);
     else if (k === 'cases') drawCases(cv, t, cv._m);

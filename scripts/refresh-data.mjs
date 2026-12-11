@@ -7,11 +7,13 @@
 // Run locally:  GITHUB_TOKEN=$(gh auth token) node scripts/refresh-data.mjs
 // If a source fails, its existing file is left untouched and the script still exits 0,
 // so a bad day at one API never blanks the site.
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename } from 'node:fs/promises';
 
 const USER = 'dylancc5';
 const today = new Date().toISOString().slice(0, 10);
 const here = p => new URL(`../${p}`, import.meta.url);
+// a run that dies mid-write must not leave half a file for the site to load
+const save = async (p, data) => { await writeFile(here(p + '.tmp'), data); await rename(here(p + '.tmp'), here(p)); };
 
 async function github() {
   const token = process.env.GITHUB_TOKEN;
@@ -21,7 +23,8 @@ async function github() {
   if (!res.ok) throw new Error(`github ${res.status}`);
   const cal = (await res.json()).data.user.contributionsCollection.contributionCalendar;
   const out = { updated: today, total: cal.totalContributions, start: cal.weeks[0].contributionDays[0].date, weeks: cal.weeks.map(w => w.contributionDays.map(d => d.contributionCount)) };
-  await writeFile(here('data/github.json'), JSON.stringify(out) + '\n');
+  if (out.weeks.length < 52) throw new Error(`github: only ${out.weeks.length} weeks came back`);
+  await save('data/github.json', JSON.stringify(out) + '\n');
   console.log(`github: ${out.total} contributions`);
 }
 
@@ -48,7 +51,10 @@ async function spotify() {
     playlists.push({ id: p.id, name: meta.name, count: tracks.length, tracks });
   }
   if (!playlists.length) throw new Error('spotify: no public playlists came back');
-  await writeFile(here('data/spotify.json'), JSON.stringify({ updated: today, playlists }, null, 2) + '\n');
+  const empty = playlists.filter(p => !p.count).map(p => p.name), was = current.playlists.reduce((n, p) => n + p.count, 0), now = playlists.reduce((n, p) => n + p.count, 0);
+  if (empty.length) throw new Error(`spotify: no tracks came back for ${empty.join(', ')}`);
+  if (now < was / 2) throw new Error(`spotify: ${now} tracks, down from ${was}`);
+  await save('data/spotify.json', JSON.stringify({ updated: today, playlists }, null, 2) + '\n');
   console.log(`spotify: ${playlists.length} playlists, ${playlists.reduce((n, p) => n + p.count, 0)} tracks`);
 }
 
