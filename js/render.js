@@ -63,8 +63,10 @@ export function setMedia(mb, m, still, { lazy = false, lead = false } = {}) {
       const ICON = { pause: 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z', play: 'M4 2l10 6-10 6z' };
       const sync = () => { const k = v.paused ? 'play' : 'pause'; b.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${ICON[k]}"/></svg>`; b.setAttribute('aria-label', (v.paused ? 'Play' : 'Pause') + ' the demo clip'); };
       v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
-      b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+      b.addEventListener('click', () => { v._held = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); });
       mb.appendChild(b);
+      // a looping clip stops while it is off screen or its tab is closed, and picks up again unless the visitor paused it
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!v._held && v.closest('.mbody.in')) v.play().catch(() => {}); }).observe(v);
     }
   } else if (m.kind === 'steps' || m.kind === 'cases' || m.kind === 'cloud') {
     const c = h('canvas', m.kind); c._m = m; c.setAttribute('role', 'img'); c.setAttribute('aria-label', m.alt || m.title || 'Chart'); mb.appendChild(c);
@@ -125,7 +127,7 @@ export function renderStatic(D, still) {
   lay(); narrow.addEventListener('change', lay);
 
   const courses = $('.courses');
-  D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; const hint = h('span', 'hint', 'description ↗'); hint.setAttribute('aria-hidden', 'true'); a.append(h('b', '', c.code), h('em', '', c.name), hint, h('span', 'vh', ', description (opens in a new tab)')); courses.appendChild(a); });
+  D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; const hint = h('span', 'hint', 'description ↗'); hint.setAttribute('aria-hidden', 'true'); a.append(h('b', '', c.code), h('em', '', c.name), hint, h('span', 'vh', ', description (opens in a new tab)')); const li = h('div', 'li'); li.setAttribute('role', 'listitem'); li.appendChild(a); courses.appendChild(li); });
 
   const pls = $('.pls');
   D.spotify.playlists.forEach((p, i) => { const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.pl = i; b.append(h('span', 'rn', p.name), h('span', 'ry', p.count + (p.count === 1 ? ' track' : ' tracks'))); pls.appendChild(b); });
@@ -185,7 +187,7 @@ export function fillTracks(D, i) {
   const pc = $('.plc'); pc.textContent = ''; pc.appendChild(link(`Open ${p.name} in Spotify ↗`, 'https://open.spotify.com/playlist/' + p.id));
   const box = $('.tracks'); box.textContent = ''; box.scrollTop = 0; box.setAttribute('aria-label', `Tracks in ${p.name}`);
   // agents build the rows you can see; the rest are already there when you scroll
-  p.tracks.forEach((t, n) => { const r = h('div', n < 9 ? 'row' : 'row in ruled'); if (n < 9) r.dataset.b = 'row'; r.append(h('span', 'rn', t.name), h('span', 'ro', t.artists), h('span', 'ry', mmss(t.ms))); box.appendChild(r); });
+  p.tracks.forEach((t, n) => { const r = h('div', n < 9 ? 'row' : 'row in ruled'); r.setAttribute('role', 'listitem'); if (n < 9) r.dataset.b = 'row'; r.append(h('span', 'rn', t.name), h('span', 'ro', t.artists), h('span', 'ry', mmss(t.ms))); box.appendChild(r); });
 }
 
 export function fillModal(D, slug, still) {
