@@ -5,6 +5,7 @@ import { ACC, CYAN, COLS, TAU, clamp, ease, lerp, trail, drawMark, markPoints, m
 const PI = Math.PI;
 const SPEED = 2.3;          // how fast tasks run
 const TRAVEL = 3600;        // px per second between tasks
+const UNSEEN = 4;           // work nobody is watching runs this much faster: same tasks, same order, no pause for an audience
 const MONO = '12px "JetBrains Mono", ui-monospace, monospace';
 const IDLE = 20;             // seconds without input before the canvas stops redrawing
 
@@ -87,7 +88,8 @@ const T = {
     return {
       dur: 0.42, pos(p) { return pt(rect(el), p); },
       mark(c, p, col) { const r = rect(el); c.strokeStyle = col; c.lineWidth = 1; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(r.x, r.y); for (let k = 1; k <= 24 && k / 24 <= p; k++) { const q = pt(r, k / 24); c.lineTo(q[0], q[1]); } const q = pt(r, p); c.lineTo(q[0], q[1]); c.stroke(); c.globalAlpha = 1; },
-      end() { if (!st.lite) flashes.push({ el, a: 1, col: this.col || CYAN }); },
+      // a block checked while nobody was looking keeps its outline longer, so arriving just after still shows it was checked
+      end() { if (!st.lite) flashes.push({ el, a: 1, col: this.col || CYAN, fade: seen(el) ? 2.2 : 0.67 }); },
     };
   },
 };
@@ -97,8 +99,15 @@ export const AG = COLS.map(col => ({ col, x: 0, y: 0, q: [], cur: null, tr: [] }
 const workers = () => AG.filter((a, i) => i !== st.home);
 const ready = tk => !tk.after || tk.after.every(x => x.done);
 const load = a => a.q.reduce((s, k) => s + k.dur + 0.08, a.cur ? a.cur.dur * (1 - (a.cur.p || 0)) : 0);
+// Is any of this element on screen? Guides and other whole-page tasks count as seen.
+const seen = el => { if (el === document.body) return true; const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < st.H && r.width > 0; };
+// Agents work where you are looking first: a ready task on screen is taken before one that is not, from any agent's queue.
 function takeNext(a) {
-  let k = a.q.findIndex(ready);
+  const want = t => ready(t) && seen(t.el);
+  let k = a.q.findIndex(want);
+  if (k >= 0) return a.q.splice(k, 1)[0];
+  for (const o of workers()) if (o !== a && o.q.length > (o.cur ? 0 : 1) && (k = o.q.findIndex(want)) >= 0) return o.q.splice(k, 1)[0];
+  k = a.q.findIndex(ready);
   if (k >= 0) return a.q.splice(k, 1)[0];
   let best = null;
   workers().forEach(o => { if (o !== a && o.q.length > (o.cur ? 0 : 1) && o.q.some(ready) && (!best || load(o) > load(best))) best = o; });
@@ -191,7 +200,7 @@ function frame(t, dt, raw) {
   } else if (st.phase === 'build') {
     guideAlpha += ((busy() ? 0.16 : 0) - guideAlpha) * Math.min(1, dt * 4);
     if (guideAlpha > 0.004 && !st.modalOpen) guides.forEach(g => { const v = g.val(); ctx.strokeStyle = CYAN; ctx.globalAlpha = guideAlpha; ctx.lineWidth = 1; ctx.beginPath(); if (g.axis === 'v') { ctx.moveTo(v + 0.5, 0); ctx.lineTo(v + 0.5, st.H * g.p); } else { ctx.moveTo(0, v + 0.5); ctx.lineTo(st.W * g.p, v + 0.5); } ctx.stroke(); });
-    flashes = flashes.filter(f => { f.a -= dt * 2.2; if (f.a <= 0 || !f.el.offsetParent) return false; const r = rect(f.el); ctx.globalAlpha = f.a * 0.6; ctx.strokeStyle = f.col; ctx.lineWidth = 1; ctx.strokeRect(r.x - 4.5, r.y - 4.5, r.w + 9, r.h + 9); return true; });
+    flashes = flashes.filter(f => { f.a -= dt * f.fade; if (f.a <= 0 || !f.el.offsetParent) return false; const r = rect(f.el); ctx.globalAlpha = f.a * 0.6; ctx.strokeStyle = f.col; ctx.lineWidth = 1; ctx.strokeRect(r.x - 4.5, r.y - 4.5, r.w + 9, r.h + 9); return true; });
     ctx.globalAlpha = 1;
     const m = markPos();
     if (!st.modalOpen) drawMark(ctx, m[0], m[1], markSize, 1, 1, st.lite ? 0 : t);
@@ -202,11 +211,12 @@ function frame(t, dt, raw) {
       if (!a.cur) a.cur = takeNext(a);
       const tk = a.cur;
       if (tk && ready(tk)) {
+        const watched = seen(tk.el);
         if (tk.st === 0) {
-          const p = tk.pos(0), d = Math.hypot(p[0] - a.x, p[1] - a.y), step = TRAVEL * dt;
+          const p = tk.pos(0), d = Math.hypot(p[0] - a.x, p[1] - a.y), step = TRAVEL * dt * (watched ? 1 : UNSEEN);
           if (d <= step) { a.x = p[0]; a.y = p[1]; tk.st = 1; tk.p = 0; if (tk.start) tk.start(); } else { a.x += (p[0] - a.x) / d * step; a.y += (p[1] - a.y) / d * step; }
         } else {
-          tk.p = Math.min(1, tk.p + dt * SPEED / tk.dur); if (tk.tick) tk.tick(tk.p);
+          tk.p = Math.min(1, tk.p + dt * SPEED * (watched ? 1 : UNSEEN) / tk.dur); if (tk.tick) tk.tick(tk.p);
           const p = tk.pos(tk.p); a.x = p[0]; a.y = p[1]; tk.col = a.col;
           if (tk.mark) tk.mark(ctx, tk.p, a.col);
           if (tk.p >= 1) { if (tk.end) tk.end(); tk.done = true; a.cur = null; }
