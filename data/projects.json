@@ -59,6 +59,7 @@
     "media": {
       "kind": "image",
       "src": "media/followcut.jpg",
+      "focus": { "scale": 1.6, "at": "0% 0%" },
       "alt": "FollowCut replay page"
     },
     "one": "Type who the video is about and it cuts a beat-synced vertical edit that follows them.",
@@ -114,6 +115,7 @@
     "media": {
       "kind": "image",
       "src": "media/bsla-tracker.jpg",
+      "focus": { "scale": 1.8, "at": "100% 90%" },
       "alt": "The BSLA Workshop Tracker with sample data: the staff view of a cohort of 60 with progress out of seven requirements, and one student's own page showing 5 of 7 met"
     },
     "one": "Shows each student in the Berkeley Student Leadership Academy how close they are to finishing the program, and shows staff the whole cohort at a glance.",
@@ -166,6 +168,7 @@
     "media": {
       "kind": "image",
       "src": "media/cortex.jpg",
+      "focus": { "scale": 1.7, "at": "55% 22%" },
       "alt": "Cortex report editor: a drafted neuropsychological evaluation with three items flagged for review"
     },
     "one": "A documentation copilot that turns a neuropsychology visit into a structured report.",

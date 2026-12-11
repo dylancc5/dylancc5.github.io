@@ -88,6 +88,8 @@ export function renderStatic(D, still) {
     const one = h('p', 'td', p.one); one.dataset.b = 'type';
     const tx = h('div', 'tx'); tx.append(lbl, name, one);
     if (!n) { const res = h('p', 'tr', p.results); res.dataset.b = 'type'; tx.appendChild(res); }
+    // a screenshot of a whole app is unreadable at tile size, so its tile shows one region of it; the pop-up shows it all
+    const f = p.media && p.media.focus; if (f && n) { a._focus = f; a.style.setProperty('--fs', f.scale); a.style.setProperty('--fo', f.at); }
     a.append(media, tx); tiles.appendChild(a);
   });
 

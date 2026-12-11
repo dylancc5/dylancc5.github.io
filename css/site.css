@@ -191,8 +191,8 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .tile.top1 h3 { font-size: var(--t-h1); line-height: 1.05; margin: var(--s3) 0 var(--s4); }
 .tile.top1 .td { font-size: var(--t-body); max-width: 40ch; }
 .tile .tr { margin-top: var(--s4); padding-top: var(--s4); border-top: 1px solid var(--line); color: var(--fg); font-weight: 500; max-width: 40ch; }
-.tile .mbody img { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-@media (hover: hover) and (pointer: fine) { .tile:hover .mbody img { transform: scale(1.03); } }
+.tile .mbody img { transform: scale(var(--fs, 1)); transform-origin: var(--fo, center); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) and (pointer: fine) { .tile:hover .mbody img { transform: scale(calc(var(--fs, 1) * 1.03)); } }
 .tile .media { margin-bottom: var(--s3); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 38%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 8%, transparent); transition: box-shadow 0.3s; }
 @media (hover: hover) and (pointer: fine) { .tile:hover .media { box-shadow: 0 0 0 1px var(--hov), 0 0 34px color-mix(in srgb, var(--hov) 24%, transparent); } }
 .tile h3 { font-size: var(--t-h3); font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 4px; transition: color 0.2s; }
@@ -302,7 +302,7 @@ html:not(.js) .dock, html:not(.js) .pages { display: none; }
 button.row:active .rn { color: var(--hov); }
 .pls button.row:active .rn { color: transparent; -webkit-text-stroke-color: var(--hov); }
 .tile:active .media { box-shadow: 0 0 0 1px var(--hov), 0 0 34px color-mix(in srgb, var(--hov) 24%, transparent); }
-.tile:active .mbody img { transform: scale(0.985); transition-duration: 0.1s; }
+.tile:active .mbody img { transform: scale(calc(var(--fs, 1) * 0.985)); transition-duration: 0.1s; }
 .links a:active span, .dlinks a:active, .plc a:active, .iglinks a:active, .iglinks a:active span, .mclose:active { color: var(--hov); border-bottom-color: var(--hov); }
 .vbtn:active { transform: scale(0.94); }
 /* Small text links keep their size and get a finger-sized target */

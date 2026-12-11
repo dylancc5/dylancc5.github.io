@@ -58,6 +58,8 @@ function openModal(s, from) {
     from.classList.add('lent');
     const b = media.getBoundingClientRect();
     opening = media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 400, easing: SPRING });
+    // a tile that shows one region of its picture: the picture pulls back to the whole as it grows
+    if (from._focus) $('.mbody img', modal).animate([{ transform: `scale(${from._focus.scale})`, transformOrigin: from._focus.at }, { transform: 'none', transformOrigin: from._focus.at }], { duration: 400, easing: SPRING });
     modal.classList.remove('grow'); void modal.offsetWidth; modal.classList.add('grow');
   }
   $('.mclose').focus({ preventScroll: true, focusVisible: false });
@@ -82,6 +84,7 @@ function closeModal(instant) {
   const a = $('.media', tile).getBoundingClientRect(), b = media.getBoundingClientRect();
   modal.classList.add('closing'); endClose = done;
   anim = media.animate([{ transform: now }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 300, easing: SPRING, fill: 'forwards' });
+  if (tile._focus) $('.mbody img', modal).animate([{ transform: 'none', transformOrigin: tile._focus.at }, { transform: `scale(${tile._focus.scale})`, transformOrigin: tile._focus.at }], { duration: 300, easing: SPRING, fill: 'forwards' });
   anim.onfinish = () => { if (endClose === done) done(); };
 }
 
