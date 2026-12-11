@@ -240,14 +240,18 @@ export function drawCloud(cv, t, d) {
 }
 
 // Music: an equaliser. Decorative; it does not read real audio.
-export function drawEq(cv, t) {
-  const g = sizeCanvas(cv); if (!g) return;
-  const [c, w, h] = g, n = Math.max(10, Math.round(w / 16)), bw = w / n;
+// The open playlist as bars: one per track, as tall as the track is long, breathing slightly. The track under the
+// pointer is lit. A long playlist shares bars between neighbouring tracks so no bar gets thinner than 3px.
+export function drawEq(cv, t, tracks, hot = -1) {
+  const g = sizeCanvas(cv); if (!g || !tracks || !tracks.length) return;
+  const [c, w, h] = g, per = Math.ceil(tracks.length / Math.floor(w / 6)), n = Math.ceil(tracks.length / per), bw = w / n;
+  const ms = tracks.map(x => x.ms), lo = Math.min(...ms), span = Math.max(...ms) - lo || 1;
   for (let i = 0; i < n; i++) {
-    const v = 0.18 + 0.7 * Math.abs(Math.sin(t * (1.3 + (i % 5) * 0.35) + i * 1.9)) * (0.55 + 0.45 * Math.sin(i * 0.7 + t * 0.4) ** 2);
-    const col = i === Math.floor(n * 0.62) ? CYAN : ACC;
-    c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 8;
-    c.fillRect(i * bw + bw * 0.3, h * (0.5 - v * 0.42), Math.max(1.5, bw * 0.16), h * v * 0.84);
+    const mine = ms.slice(i * per, (i + 1) * per), len = mine.reduce((a, b) => a + b, 0) / mine.length;
+    const v = (0.3 + 0.7 * (len - lo) / span) * (1 + 0.05 * Math.sin(t * 0.9 + i * 0.8)), bar = Math.min(4, Math.max(3, bw * 0.16));
+    const col = hot >= i * per && hot < (i + 1) * per ? CYAN : ACC;
+    c.fillStyle = col; c.shadowColor = col; c.shadowBlur = col === CYAN ? 12 : 8;
+    c.fillRect(i * bw + (bw - bar) / 2, h * (0.5 - v * 0.42), bar, h * v * 0.84);
   }
   c.shadowBlur = 0;
 }

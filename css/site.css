@@ -204,7 +204,7 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .modal .media { transform-origin: 0 0; }
 .modal.grow::before { animation: ground 0.3s ease-out backwards; }
 @keyframes ground { from { opacity: 0; } }
-.modal.closing::before { opacity: 0; transition: opacity 0.26s ease-out; }
+.modal.closing::before { opacity: 0; transition: opacity 0.3s ease-out; }
 .modal.closing .mclose, .modal.closing .mgrid > :not(.media), .modal.closing .minfo { opacity: 0; transition: opacity 0.12s; }
 .minner { min-height: 100%; max-width: 1180px; margin: 0 auto; padding: var(--gutter); display: grid; align-content: center; gap: var(--s5); }
 .mclose { justify-self: end; font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: color 0.2s; }
@@ -261,6 +261,8 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .phc { flex: 1; min-width: 0; }
 .shot { display: block; width: auto; margin-bottom: var(--s6); }
 .shot .media, .modal.photo .media { aspect-ratio: var(--ar); }
+/* photographs sit bare; the frame shows only when one is pointed at or pressed */
+.shot .media { box-shadow: none; }
 /* Instagram, in the same voice as the header links: one cyan glyph, then the two handles */
 .phhead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s4) var(--s6); }
 .iglinks { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); padding-bottom: 6px; }
@@ -272,6 +274,7 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .shot h3 { font-size: var(--t-body); font-weight: 500; letter-spacing: -0.01em; margin: 0 0 2px; }
 /* a photo in the pop-up: the picture as large as the screen allows, details beside it */
 .modal.photo .mgrid { align-items: center; }
+.modal.photo .media { touch-action: pan-y; }
 .modal.photo .media { width: min(100%, calc(80svh * var(--ar))); justify-self: end; }
 .modal.photo .ftitle { margin-bottom: var(--s5); }
 .pfacts { display: grid; margin: 0; border-top: 1px solid var(--line); }
@@ -349,6 +352,8 @@ button.row:active .rn { color: var(--hov); }
   .courses span { position: static; padding: 0; background: none; opacity: 1; }
   .row, .acad .row, .tracks .row { grid-template-columns: minmax(0, 1fr) auto; }
   .tracks .row .ro { display: none; }
+  /* the list runs in the page, so a thumb scrolls the page and not a box inside it */
+  .tracks { max-height: none; overflow: visible; padding: 0; -webkit-mask-image: none; mask-image: none; }
   /* an honor: name and year on one line, where it is from underneath */
   .acad .row .rn { grid-area: 1 / 1; }
   .acad .row .ry { grid-area: 1 / 2; }

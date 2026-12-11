@@ -11,10 +11,13 @@ const $$ = q => [...document.querySelectorAll(q)];
 const root = document.documentElement;
 const phone = matchMedia('(max-width: 720px)');
 const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+// the pop-up's picture moves on a critically damped spring: quick off the mark, a soft landing, no overshoot
+const spring = Array.from({ length: 16 }, (_, i) => i === 15 ? 1 : +(1 - (1 + 7.4 * i / 15) * Math.exp(-7.4 * i / 15)).toFixed(4));
+const SPRING = CSS.supports('transition-timing-function', 'linear(0, 1)') ? `linear(${spring.join(', ')})` : EASE;
 
 const tabs = $$('.tab'), pages = TABS.map(t => $('#p-' + t)), modal = $('.modal'), behind = [$('.skip'), $('.top'), $('.stage')];
 let D, tab = -1, role = null, playlist = 0, slug = null, ready = false, lastFocus = null;
-let fromTile = null, endClose = null, opening = null, fontsIn = false;
+let fromTile = null, endClose = null, opening = null, fontsIn = false, hotTrack = -1, viaTile = false;
 
 tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 
@@ -54,7 +57,7 @@ function openModal(s, from) {
   if (a) {
     from.classList.add('lent');
     const b = media.getBoundingClientRect();
-    opening = media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 380, easing: EASE });
+    opening = media.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }, { transform: 'none' }], { duration: 400, easing: SPRING });
     modal.classList.remove('grow'); void modal.offsetWidth; modal.classList.add('grow');
   }
   $('.mclose').focus({ preventScroll: true, focusVisible: false });
@@ -66,7 +69,7 @@ function closeModal(instant) {
   let anim = null;
   const done = () => {
     endClose = null; if (anim) anim.cancel();
-    modal.hidden = true; modal.classList.remove('closing', 'grow'); if (tile) tile.classList.remove('lent'); root.classList.remove('locked'); E.st.modalOpen = false; slug = null;
+    modal.hidden = true; modal.classList.remove('closing', 'grow'); if (tile) tile.classList.remove('lent'); root.classList.remove('locked'); E.st.modalOpen = false; slug = null; viaTile = false;
     behind.forEach(el => { el.inert = false; });
     document.title = `${TITLES[tab]} · Dylan Chen`;
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -78,21 +81,58 @@ function closeModal(instant) {
   const now = getComputedStyle(media).transform; if (opening) opening.cancel();
   const a = $('.media', tile).getBoundingClientRect(), b = media.getBoundingClientRect();
   modal.classList.add('closing'); endClose = done;
-  anim = media.animate([{ transform: now }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 260, easing: EASE, fill: 'forwards' });
+  anim = media.animate([{ transform: now }, { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})` }], { duration: 300, easing: SPRING, fill: 'forwards' });
   anim.onfinish = () => { if (endClose === done) done(); };
 }
+
+// Inside the photo pop-up, step to the photo before or after. `from` is where the new picture slides in from (px), 0 for no slide.
+function stepPhoto(dir, from = 0) {
+  if (tab !== 5 || modal.hidden || endClose || !modal.classList.contains('photo')) return false;
+  const next = D.photos[D.photos.findIndex(p => p.id === slug) + dir]; if (!next) return false;
+  const tileOf = id => $(`.tile[data-slug="${id}"]`, pages[5]), was = tileOf(slug), tile = tileOf(next.id), media = $('.media', modal);
+  if (opening) opening.cancel();
+  if (was) was.classList.remove('lent');
+  if (tile && !E.st.lite) tile.classList.add('lent');   // closing shrinks into the photo you ended on
+  fillPhoto(D, next.id); slug = next.id; lastFocus = tile || lastFocus;
+  history.replaceState(null, '', '#photos/' + next.id); document.title = `${next.title} · Dylan Chen`;
+  E.drop('modal'); E.buildScope(modal, 'modal', media);
+  if (from && !E.st.lite) media.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' });
+  return true;
+}
+// On touch, the picture follows a sideways drag; past 40% of its width, or with a flick, it gives way to the next photo.
+let drag = null;
+modal.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !drag && modal.classList.contains('photo') && e.target.closest('.media')) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp, dx: 0, on: false }; });
+modal.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y, media = $('.media', modal);
+  if (!drag.on) { if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy) * 1.2) return; drag.on = true; try { media.setPointerCapture(e.pointerId); } catch (_) { /* the pointer is already gone */ } }
+  const i = D.photos.findIndex(p => p.id === slug);
+  drag.end = !D.photos[i + (dx < 0 ? 1 : -1)]; drag.dx = drag.end ? dx * 0.2 : dx;   // nothing further that way: it resists
+  media.style.transform = `translateX(${drag.dx}px)`;
+});
+const letGo = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag, media = $('.media', modal), w = media.offsetWidth; drag = null;
+  if (!d.on) return;
+  media.style.transform = '';
+  const go = e.type === 'pointerup' && !d.end && (Math.abs(d.dx) > w * 0.4 || Math.abs(d.dx) / Math.max(1, e.timeStamp - d.t) > 0.11);
+  if (go && stepPhoto(d.dx < 0 ? 1 : -1, d.dx < 0 ? w * 0.5 : -w * 0.5)) return;
+  if (!E.st.lite) media.animate([{ transform: `translateX(${d.dx}px)` }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+};
+modal.addEventListener('pointerup', letGo); modal.addEventListener('pointercancel', letGo);
 
 // Bring the page in line with the address bar.
 function route(e) {
   if (!ready) return;
   const r = parse(), from = fromTile; fromTile = null;
   if (r.tab !== tab) { closeModal(true); if (endClose) endClose(); openTab(r.tab, !!e && !r.slug); }
-  if (r.slug && (r.slug !== slug || endClose)) openModal(r.slug, from && from.dataset.slug === r.slug ? from : null);
+  if (r.slug && (r.slug !== slug || endClose)) { viaTile = !!from && from.dataset.slug === r.slug; openModal(r.slug, viaTile ? from : null); }
   else if (!r.slug) closeModal();
 }
 
-// Close the pop-up. Normally the address changes and route() follows it; if the address already names the tab, close directly.
-function leave() { const home = '#' + TABS[tab]; if (location.hash === home) closeModal(); else location.hash = home; }
+// Close the pop-up. One opened from its tile goes back in history, so Back does not reopen it; otherwise the address changes
+// and route() follows it, or, if the address already names the tab, it closes directly.
+function leave() { const home = '#' + TABS[tab]; if (viaTile) history.back(); else if (location.hash === home) closeModal(); else location.hash = home; }
 
 document.addEventListener('click', e => {
   if (!ready) return;
@@ -105,14 +145,18 @@ document.addEventListener('click', e => {
     const list = row.parentElement;
     if (phone.matches && list.scrollWidth > list.clientWidth) list.scrollTo({ left: row.offsetLeft - (list.clientWidth - row.offsetWidth) / 2, behavior: E.st.lite ? 'auto' : 'smooth' });
   }
-  else if (pl && +pl.dataset.pl !== playlist) { playlist = +pl.dataset.pl; fillTracks(D, playlist); E.drop('tracks'); E.buildScope($('.tracks'), 'tracks'); }
+  else if (pl && +pl.dataset.pl !== playlist) { playlist = +pl.dataset.pl; hotTrack = -1; fillTracks(D, playlist); E.drop('tracks'); E.buildScope($('.tracks'), 'tracks'); }
 });
 
 document.addEventListener('keydown', e => {
   if (!ready || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape' && !modal.hidden) leave();
-  else if (modal.hidden && e.key >= '1' && e.key <= '6') location.hash = '#' + TABS[+e.key - 1];
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') stepPhoto(e.key === 'ArrowRight' ? 1 : -1);
 });
+// the track under the pointer (or the last one touched) lights its bar above the list
+const trackList = $('.tracks'), point = e => { const r = e.target.closest('.tracks .row'), n = r ? [...trackList.children].indexOf(r) : -1; if (n !== hotTrack) { hotTrack = n; E.wake(); } };
+trackList.addEventListener('pointerover', point); trackList.addEventListener('pointerdown', point);
+trackList.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hotTrack = -1; E.wake(); } });
 window.addEventListener('hashchange', route);
 window.addEventListener('resize', placeRail);
 
@@ -126,7 +170,7 @@ function drawPageCanvases(t) {
     if (!onScreen(cv)) continue;
     const k = cv.className;
     if (k === 'cloud') { if (D.andromeda) drawCloud(cv, t, D.andromeda); }
-    else if (k === 'eq') drawEq(cv, t);
+    else if (k === 'eq') drawEq(cv, t, (D.spotify.playlists[playlist] || {}).tracks, hotTrack);
     else if (k === 'steps') drawSteps(cv, t, cv._m);
     else if (k === 'cases') drawCases(cv, t, cv._m);
     else if (!stale(cv)) continue;
