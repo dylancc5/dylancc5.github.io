@@ -4,7 +4,9 @@ import { hourScale } from './draw.js';
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const link = (label, url) => { const a = h('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+// a link that leaves the site says so to a screen reader; the underline says it to the eye
+const newTab = () => h('span', 'vh', ' (opens in a new tab)');
+const link = (label, url) => { const a = h('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; if (label) a.appendChild(newTab()); return a; };
 // a two-part label, "lead · rest": the lead in the tab colour, the rest stepped back
 const pair = (el, text) => { const [lead, ...rest] = String(text || '').split(' · '); el.replaceChildren(lead, ...(rest.length ? [h('span', 'lr', rest.join(' · '))] : [])); return el; };
 const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -84,7 +86,7 @@ export function renderStatic(D, still) {
   D.projects.forEach((p, n) => {
     // a tile is a link to its pop-up, so it can be opened in a new tab and its heading is announced
     const a = h('a', !n ? 'tile top1' : n <= halves ? 'tile half' : 'tile'); a.href = '#projects/' + p.slug; a.dataset.slug = p.slug;   // the first project is the feature
-    const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still, { lazy: n > 0 });
+    const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still, { lazy: n > 0 }); media.hidden = !p.media;
     const lbl = pair(h('p', 'lbl'), p.label); lbl.dataset.b = 'pop';
     const name = h('h3', '', p.name); name.dataset.b = 'type';
     const one = h('p', 'td', p.one); one.dataset.b = 'type';
@@ -123,7 +125,7 @@ export function renderStatic(D, still) {
   lay(); narrow.addEventListener('change', lay);
 
   const courses = $('.courses');
-  D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; a.append(h('b', '', c.code), h('em', '', c.name), h('span', '', 'description ↗')); courses.appendChild(a); });
+  D.courses.forEach(c => { const a = link('', c.url); a.dataset.b = 'pop'; const hint = h('span', 'hint', 'description ↗'); hint.setAttribute('aria-hidden', 'true'); a.append(h('b', '', c.code), h('em', '', c.name), hint, h('span', 'vh', ', description (opens in a new tab)')); courses.appendChild(a); });
 
   const pls = $('.pls');
   D.spotify.playlists.forEach((p, i) => { const b = h('button', 'row'); b.type = 'button'; b.dataset.b = 'row'; b.dataset.pl = i; b.append(h('span', 'rn', p.name), h('span', 'ry', p.count + (p.count === 1 ? ' track' : ' tracks'))); pls.appendChild(b); });
@@ -137,15 +139,18 @@ export function renderStatic(D, still) {
   set('.s-hacks', D.projects.filter(p => p.hackathon).length);
   set('.s-gh', D.github.total.toLocaleString('en-US'));
   set('.s-skills', c.skills);
-  set('.s-ghnote', `As of ${D.github.updated}`);
+  const asOf = $('.s-ghnote'), day = D.github.updated; asOf.hidden = !day;
+  if (day) { const tm = h('time', '', new Date(day + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })); tm.dateTime = day; asOf.replaceChildren('As of ', tm); }
   // the Build log numbers count up as each one is placed
   if (!still) $$('#p-build-log .facts.big > div').forEach(f => { const dt = f.firstElementChild, text = dt.textContent; f._onIn = () => countUp(dt, text); });
   // the three charts, in words
   const { peak, off } = hourScale(c.hours), hour = n => (n % 12 || 12) + (n < 12 ? 'am' : 'pm');
   const say = (q, text) => { const cv = $(q); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', text); };
   say('.ccg', `Calendar grid of Claude Code use since ${c.first}: ${c.messages.toLocaleString('en-US')} messages across ${c.activeDays} active days.`);
-  say('.hrs', `Bar chart of sessions started in each hour of the day. The busiest hour usually starts at ${hour(peak)}.` + (off < 0 ? '' : ` One hour, ${hour(off)}, is off the scale.`));
+  say('.hrs', 'Bar chart of sessions started in each hour of the day.' + (Math.max(...c.hours) ? ` The busiest hour usually starts at ${hour(peak)}.` : '') + (off < 0 ? '' : ` One hour, ${hour(off)}, is off the scale.`));
   say('.ghc', `Calendar grid of GitHub contributions: ${D.github.total} in the last 12 months.`);
+  // a refresh that has not arrived yet leaves no empty chart behind
+  $('.ghc').closest('[data-v]').hidden = !D.github.weeks.length;
 }
 
 // Slide the rule to the selected role (the list is the positioning box).
@@ -188,7 +193,7 @@ export function fillModal(D, slug, still) {
   const m = $('.modal'), frame = $('.media', m);
   m.classList.remove('photo'); frame.style.removeProperty('--ar'); $('.mbody', m).style.background = '';
   $('.mone', m).hidden = $('.mlinks', m).hidden = $('.minfo', m).hidden = false; $('.pfacts', m).hidden = true;
-  setMedia($('.mbody', m), p.media, still);
+  setMedia($('.mbody', m), p.media, still); frame.hidden = !p.media;
   pair($('.mlbl', m), p.label);
   $('.mname', m)._t = p.name; $('.mone', m)._t = p.one; $('.mhow', m)._t = p.how; $('.mstack', m)._t = p.stack; $('.mres', m)._t = p.results;
   $('.mwhy', m)._t = p.why || ''; $('.mwhy', m).hidden = $('.mwhyl', m).hidden = !p.why;
@@ -201,7 +206,7 @@ export function fillModal(D, slug, still) {
 export function fillPhoto(D, id) {
   const p = D.photos.find(x => x.id === id); if (!p) return null;
   const m = $('.modal'), frame = $('.media', m), mb = $('.mbody', m);
-  m.classList.add('photo'); frame.style.setProperty('--ar', p.w / p.h);
+  m.classList.add('photo'); frame.hidden = false; frame.style.setProperty('--ar', p.w / p.h);
   // the small copy is already loaded from the grid, so it shows at once while the large one arrives over it
   mb.className = 'mbody'; mb.style.clipPath = ''; mb.textContent = ''; mb.style.background = `center / cover no-repeat url("${p.small}")`;
   const i = h('img'); i.width = p.w; i.height = p.h; i.alt = p.alt || p.title; i.decoding = 'async'; i.src = p.src; mb.appendChild(i);

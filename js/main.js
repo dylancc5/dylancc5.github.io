@@ -28,6 +28,7 @@ function parse() {
 }
 
 function openTab(i, focus) {
+  root.classList.toggle('back', i === 0 && tab > 0);
   tab = i; E.setHome(i); E.drop();
   tabs.forEach((t, j) => { if (j === i) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   root.style.setProperty('--accent', COLS[i]); setAccent(COLS[i]);
@@ -46,7 +47,7 @@ function openModal(s, from) {
   if (endClose) endClose();
   const p = tab === 5 ? fillPhoto(D, s) : fillModal(D, s, E.st.lite);
   if (!p) { closeModal(true); history.replaceState(null, '', '#' + TABS[tab]); return; }
-  const a = from && !E.st.lite ? $('.media', from).getBoundingClientRect() : null;
+  const a = from && !E.st.lite && $('.media', from).offsetParent ? $('.media', from).getBoundingClientRect() : null;
   slug = s; lastFocus = from || document.activeElement;   // Safari does not focus a link when it is clicked
   modal.hidden = false; modal.scrollTop = 0; root.classList.add('locked'); E.st.modalOpen = true;
   behind.forEach(el => { el.inert = true; });   // keyboard and screen readers stay inside the pop-up
