@@ -74,7 +74,10 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .js [data-b].in, .js [data-b="row"], .js [data-b="line"] { opacity: 1; }
 .off { visibility: hidden; }
 
-.lbl { font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+/* labels speak in the text face; mono is kept for data (codes, times, counts) and for the things you click to move (dock, links) */
+.lbl { font-size: var(--t-sm); font-weight: 500; color: var(--accent); }
+/* a label in two parts (company and role, placement and event): the second part steps back */
+.lbl .lr { margin-left: 0.6em; font-weight: 400; color: var(--dim); }
 .note { font-family: var(--mono); font-size: var(--t-meta); color: var(--dim); }
 
 /* top bar: dock centred, mark drawn top-right on the canvas */
@@ -279,7 +282,7 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 .modal.photo .ftitle { margin-bottom: var(--s5); }
 .pfacts { display: grid; margin: 0; border-top: 1px solid var(--line); }
 .pfacts > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s3); padding: 10px 0; border-bottom: 1px solid var(--line); }
-.pfacts dt { font-family: var(--mono); font-size: var(--t-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); align-self: center; }
+.pfacts dt { font-size: var(--t-sm); color: var(--dim); align-self: center; }
 .pfacts dd { color: var(--text); font-variant-numeric: tabular-nums; }
 
 html:not(.js) .dock, html:not(.js) .pages { display: none; }

@@ -5,6 +5,8 @@ const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const link = (label, url) => { const a = h('a', '', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+// a two-part label, "lead · rest": the lead in the tab colour, the rest stepped back
+const pair = (el, text) => { const [lead, ...rest] = String(text || '').split(' · '); el.replaceChildren(lead, ...(rest.length ? [h('span', 'lr', rest.join(' · '))] : [])); return el; };
 const mmss = ms => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
 export async function loadData() {
@@ -83,7 +85,7 @@ export function renderStatic(D, still) {
     // a tile is a link to its pop-up, so it can be opened in a new tab and its heading is announced
     const a = h('a', !n ? 'tile top1' : n <= halves ? 'tile half' : 'tile'); a.href = '#projects/' + p.slug; a.dataset.slug = p.slug;   // the first project is the feature
     const media = h('div', 'media'); media.dataset.b = 'box'; const mb = h('div', 'mbody'); media.appendChild(mb); setMedia(mb, p.media, still, { lazy: n > 0 });
-    const lbl = h('p', 'lbl', p.label); lbl.dataset.b = 'pop';
+    const lbl = pair(h('p', 'lbl'), p.label); lbl.dataset.b = 'pop';
     const name = h('h3', '', p.name); name.dataset.b = 'type';
     const one = h('p', 'td', p.one); one.dataset.b = 'type';
     const tx = h('div', 'tx'); tx.append(lbl, name, one);
@@ -159,7 +161,7 @@ export function fillWork(D, key, still) {
   const feat = $('#p-work .feat');
   feat.classList.toggle('nomedia', !d.media); $('.media', feat).hidden = !d.media; $('.facts', feat).hidden = !d.facts.length;
   setMedia($('.mbody', feat), d.media, still, { lead: true });
-  $('.kick')._t = d.kick; $('#p-work .ftitle')._t = d.title; $('#p-work .feat .fdesc')._t = d.desc;
+  pair($('.kick'), d.kick); $('#p-work .ftitle')._t = d.title; $('#p-work .feat .fdesc')._t = d.desc;
   $$('#p-work .feat .facts > div').forEach((f, i) => {
     const v = d.facts[i], dt = f.firstElementChild; f.hidden = !v; dt._cu = 0; f._onIn = null;
     if (v) { dt.textContent = v[0]; f.lastElementChild.textContent = v[1]; if (!still) f._onIn = () => countUp(dt, v[0]); }
@@ -187,7 +189,7 @@ export function fillModal(D, slug, still) {
   m.classList.remove('photo'); frame.style.removeProperty('--ar'); $('.mbody', m).style.background = '';
   $('.mone', m).hidden = $('.mlinks', m).hidden = $('.minfo', m).hidden = false; $('.pfacts', m).hidden = true;
   setMedia($('.mbody', m), p.media, still);
-  $('.mlbl', m).textContent = p.label;
+  pair($('.mlbl', m), p.label);
   $('.mname', m)._t = p.name; $('.mone', m)._t = p.one; $('.mhow', m)._t = p.how; $('.mstack', m)._t = p.stack; $('.mres', m)._t = p.results;
   $('.mwhy', m)._t = p.why || ''; $('.mwhy', m).hidden = $('.mwhyl', m).hidden = !p.why;
   const ml = $('.mlinks', m); ml.textContent = ''; (p.links || []).forEach(([l, u]) => ml.appendChild(link(l, u)));
@@ -203,7 +205,7 @@ export function fillPhoto(D, id) {
   // the small copy is already loaded from the grid, so it shows at once while the large one arrives over it
   mb.className = 'mbody'; mb.style.clipPath = ''; mb.textContent = ''; mb.style.background = `center / cover no-repeat url("${p.small}")`;
   const i = h('img'); i.width = p.w; i.height = p.h; i.alt = p.alt || p.title; i.decoding = 'async'; i.src = p.src; mb.appendChild(i);
-  $('.mlbl', m).textContent = [p.place, p.date].filter(Boolean).join(' · ') || 'Photo';
+  pair($('.mlbl', m), [p.place, p.date].filter(Boolean).join(' · ') || 'Photo');
   $('.mname', m)._t = p.title;
   $('.mone', m).hidden = $('.mlinks', m).hidden = $('.mwhy', m).hidden = $('.mwhyl', m).hidden = $('.minfo', m).hidden = true;
   const names = { camera: 'Camera', lens: 'Lens', focal: 'Focal length', aperture: 'Aperture', shutter: 'Shutter', iso: 'ISO' };
