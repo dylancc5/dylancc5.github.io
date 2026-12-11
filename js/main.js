@@ -23,7 +23,7 @@ tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 
 function parse() {
   const [t, s] = location.hash.replace(/^#/, '').split('/');
-  const i = TABS.indexOf(t);
+  const i = TABS.indexOf(t.toLowerCase());
   return { tab: i < 0 ? 0 : i, slug: (i === 1 || i === 5) && s ? s : null };
 }
 

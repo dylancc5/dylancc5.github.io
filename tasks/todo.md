@@ -26,7 +26,8 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 ## Round D: stand-out pass (live 2026-12-10)
 - [x] Defect fixes from four reviews (taste, motion, Apple and phone, break-it audit): 0eda786
 - [x] Taste edits, one commit each so any can be reverted alone: Build log (lead figures, hours chart past its outlier, no captions); Music bars from track lengths, track list flows on phones; photos without the frame, heading for screen readers only, swipe and arrow keys between photos; tile crops for Cortex, the tracker and FollowCut; spring on the pop-up, Back after Close, number keys removed; labels in the text face; agents work on screen first and unwatched work runs 4x, never skipped (Projects builds in about 1.5 s, was 3.3 s)
-- [ ] Not built: a "gentler, not zero" reduced-motion mode; forced-colours visual check; meta nits (canonical, apple-touch-icon); 200% text size on phones
+- [x] Meta: canonical link, touch icon, favicon.ico, social image size and alt text; the 404 page shows its message for 4 s; upper-case hashes work
+- [ ] Not built: a "gentler, not zero" reduced-motion mode; forced-colours visual check; 200% text size on phones; semantic nits (honors as a list, section labels as headings); new-tab hint on external links
 
 ## Needs Dylan
 - [ ] iPhone check on real Safari
