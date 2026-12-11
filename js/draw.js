@@ -269,13 +269,23 @@ export function drawGrid(cv, weeks, cap) {
 }
 
 // Sessions by hour of day; the busiest hour is cyan.
+// One hour far above the rest (a batch run) would set the scale and flatten every other bar. When the highest is more
+// than 1.5 times the next, the chart is scaled to the next one and that bar is drawn running off the top.
+export function hourScale(hours) {
+  const order = hours.map((n, i) => [n, i]).sort((a, b) => b[0] - a[0]), out = order[0][0] > order[1][0] * 1.5 && order[1][0] > 0;
+  return { top: Math.max(out ? order[1][0] : order[0][0], 1), peak: out ? order[1][1] : order[0][1], off: out ? order[0][1] : -1 };
+}
 export function drawHours(cv, hours) {
   const g = sizeCanvas(cv); if (!g) return;
-  const [c, w, h] = g, top = Math.max(...hours, 1), bw = w / 24, base = h - 19, peak = hours.indexOf(top);
+  const [c, w, h] = g, { top, peak, off } = hourScale(hours), bw = w / 24, base = h - 19;
   hours.forEach((n, i) => {
-    const col = i === peak ? CYAN : ACC, bh = (base - 4) * n / top;
-    c.fillStyle = col; c.shadowColor = col; c.shadowBlur = i === peak ? 10 : 4; c.globalAlpha = 0.35 + 0.65 * n / top;
-    c.fillRect(i * bw + bw * 0.22, base - bh, bw * 0.56, Math.max(1, bh));
+    const k = Math.min(1, n / top), col = i === peak ? CYAN : ACC, bh = i === off ? base - 1 : (base - 4) * k, x = i * bw + bw * 0.22, bwid = bw * 0.56;
+    c.fillStyle = col; c.shadowColor = col; c.shadowBlur = i === peak ? 10 : 4; c.globalAlpha = 0.35 + 0.65 * k;
+    c.fillRect(x, base - bh, bwid, Math.max(1, bh));
+    if (i === off) {   // a break near the top: this bar goes on past the chart
+      c.shadowBlur = 0; c.globalAlpha = 1; c.strokeStyle = '#050607'; c.lineWidth = 3;
+      for (const y of [9, 15]) { c.beginPath(); c.moveTo(x - 3, y + 3); c.lineTo(x + bwid + 3, y - 3); c.stroke(); }
+    }
   });
   c.globalAlpha = 1; c.shadowBlur = 0; c.font = `12px ${MONO}`; c.fillStyle = 'rgb(154,151,147)'; c.textBaseline = 'bottom'; c.textAlign = 'center';
   [[0, '12am'], [6, '6am'], [12, 'noon'], [18, '6pm'], [23, '11pm']].forEach(([i, l]) => c.fillText(l, Math.min(w - 18, Math.max(16, i * bw + bw / 2)), h));

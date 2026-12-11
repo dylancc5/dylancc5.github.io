@@ -231,8 +231,11 @@ p, h1, h2, h3, dl, dd, pre { margin: 0; }
 
 /* Build log */
 .io { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--col); }
-.facts.big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: var(--s4) 0 0; gap: var(--s5) var(--s5); }
-.facts.big dt { font-size: var(--t-h2); }
+/* one figure leads each column in the tube lettering; the other three sit in a quiet row under it */
+.facts.big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: var(--s3) 0 0; gap: var(--s5) var(--s5); }
+.facts.big > div:first-child { grid-column: 1 / -1; }
+.facts.big > div:first-child dt { font-family: var(--name); font-size: clamp(3.4rem, 8.5vw, 6rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; color: transparent; -webkit-text-stroke: 1.5px var(--accent); text-shadow: 0 0 26px var(--glow); }
+.facts.big > div:first-child dd { margin-top: var(--s2); }
 .two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--col); align-items: start; }
 .ccg, .ghc { width: 100%; display: block; }
 .hrs { width: 100%; height: 120px; display: block; }

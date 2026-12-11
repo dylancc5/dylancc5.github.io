@@ -1,4 +1,5 @@
 // Turns the JSON in /data into page elements. Nothing here drives the agents; the engine builds what this creates.
+import { hourScale } from './draw.js';
 
 const $ = (q, root = document) => root.querySelector(q);
 const $$ = (q, root = document) => [...root.querySelectorAll(q)];
@@ -132,15 +133,14 @@ export function renderStatic(D, still) {
   set('.s-hacks', D.projects.filter(p => p.hackathon).length);
   set('.s-gh', D.github.total.toLocaleString('en-US'));
   set('.s-skills', c.skills);
-  set('.s-busy', `Messages per day, one column per week. The busiest week had ${c.busiestWeekSessions} sessions.`);
   set('.s-ghnote', `As of ${D.github.updated}`);
   // the Build log numbers count up as each one is placed
   if (!still) $$('#p-build-log .facts.big > div').forEach(f => { const dt = f.firstElementChild, text = dt.textContent; f._onIn = () => countUp(dt, text); });
   // the three charts, in words
-  const peak = c.hours.indexOf(Math.max(...c.hours)), hour = n => (n % 12 || 12) + (n < 12 ? 'am' : 'pm');
+  const { peak, off } = hourScale(c.hours), hour = n => (n % 12 || 12) + (n < 12 ? 'am' : 'pm');
   const say = (q, text) => { const cv = $(q); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', text); };
   say('.ccg', `Calendar grid of Claude Code use since ${c.first}: ${c.messages.toLocaleString('en-US')} messages across ${c.activeDays} active days.`);
-  say('.hrs', `Bar chart of sessions started in each hour of the day. The busiest hour starts at ${hour(peak)}.`);
+  say('.hrs', `Bar chart of sessions started in each hour of the day. The busiest hour usually starts at ${hour(peak)}.` + (off < 0 ? '' : ` One hour, ${hour(off)}, is off the scale.`));
   say('.ghc', `Calendar grid of GitHub contributions: ${D.github.total} in the last 12 months.`);
 }
 
