@@ -23,11 +23,10 @@ Plan for the current pass (2026-12-04): `~/.claude/plans/not-live-yet-1-validate
 - [x] "Name first" declined: the approved intro stays (phone performance about 84)
 - [x] Build log stats refreshed to 2026-12-09, published as Claude Code reports them
 
-## Round D: stand-out pass
-Four reviews ran 2026-12-10 (taste, motion, Apple and phone, break-it audit). Reports are in the session transcript; scripts and screenshots were in the session scratchpad.
-- [x] Defect fixes built on `stage-roundd` (d1d6c06), all three browser profiles pass, published to the artifact. Awaiting Dylan's OK to commit and push:
-  phone tap targets 44px, dock readable over scrolling content and fits 320px, honors rows, track rows, Close stays in reach, hover only where a pointer hovers, press feedback, interrupted builds no longer overlap, pop-up backdrop fades on close, instant tab scroll, count-up without flash, stuck pop-up routes, plain summary when data or JavaScript fails, refresh script refuses empty or halved playlists and writes atomically.
-- [ ] Dylan picks which taste calls to build as switches: label style; Build log hours scale, lead numbers, captions; Music bars from track lengths; tile crops; photos without the neon frame; "Photos I have taken." heading; swipe between photos; build only the first screen; spring on the pop-up; track list flowing in the page; number-key shortcuts; Back after Close.
+## Round D: stand-out pass (live 2026-12-10)
+- [x] Defect fixes from four reviews (taste, motion, Apple and phone, break-it audit): 0eda786
+- [x] Taste edits, one commit each so any can be reverted alone: Build log (lead figures, hours chart past its outlier, no captions); Music bars from track lengths, track list flows on phones; photos without the frame, heading for screen readers only, swipe and arrow keys between photos; tile crops for Cortex, the tracker and FollowCut; spring on the pop-up, Back after Close, number keys removed; labels in the text face; agents work on screen first and unwatched work runs 4x, never skipped (Projects builds in about 1.5 s, was 3.3 s)
+- [ ] Not built: a "gentler, not zero" reduced-motion mode; forced-colours visual check; meta nits (canonical, apple-touch-icon); 200% text size on phones
 
 ## Needs Dylan
 - [ ] iPhone check on real Safari
