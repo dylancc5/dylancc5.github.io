@@ -18,6 +18,7 @@ export const st = {
 };
 
 let cv, ctx, tabs = [], hooks = {};
+const after = [];
 let guides = [], flashes = [], guideAlpha = 0, introT = 0, markSize = 46;
 let px = 0, py = 0, hasPtr = false, slowFrames = 0, frames = 0;
 let running = false, lastInput = 0, lastFrame = 0, clock = 0;
@@ -198,6 +199,9 @@ function frame(t, dt, raw) {
   if (st.phase === 'intro') {
     if (intro(dt, t)) { st.phase = 'build'; if (hooks.onIntroDone) hooks.onIntroDone(); }
   } else if (st.phase === 'build') {
+    // Each frame writes to the page, then reads positions, then writes again, so the browser lays the page out once per frame
+    // rather than once per agent. First the writes: every task in progress moves on and updates its element.
+    AG.forEach((a, i) => { const tk = a.cur; if (i !== st.home && tk && tk.st === 1) { tk.p = Math.min(1, tk.p + dt * SPEED * (tk.w === false ? UNSEEN : 1) / tk.dur); if (tk.tick) tk.tick(tk.p); } });
     guideAlpha += ((busy() ? 0.16 : 0) - guideAlpha) * Math.min(1, dt * 4);
     if (guideAlpha > 0.004 && !st.modalOpen) guides.forEach(g => { const v = g.val(); ctx.strokeStyle = CYAN; ctx.globalAlpha = guideAlpha; ctx.lineWidth = 1; ctx.beginPath(); if (g.axis === 'v') { ctx.moveTo(v + 0.5, 0); ctx.lineTo(v + 0.5, st.H * g.p); } else { ctx.moveTo(0, v + 0.5); ctx.lineTo(st.W * g.p, v + 0.5); } ctx.stroke(); });
     flashes = flashes.filter(f => { f.a -= dt * f.fade; if (f.a <= 0 || !f.el.offsetParent) return false; const r = rect(f.el); ctx.globalAlpha = f.a * 0.6; ctx.strokeStyle = f.col; ctx.lineWidth = 1; ctx.strokeRect(r.x - 4.5, r.y - 4.5, r.w + 9, r.h + 9); return true; });
@@ -211,15 +215,14 @@ function frame(t, dt, raw) {
       if (!a.cur) a.cur = takeNext(a);
       const tk = a.cur;
       if (tk && ready(tk)) {
-        const watched = seen(tk.el);
+        const watched = tk.w = seen(tk.el);
         if (tk.st === 0) {
           const p = tk.pos(0), d = Math.hypot(p[0] - a.x, p[1] - a.y), step = TRAVEL * dt * (watched ? 1 : UNSEEN);
-          if (d <= step) { a.x = p[0]; a.y = p[1]; tk.st = 1; tk.p = 0; if (tk.start) tk.start(); } else { a.x += (p[0] - a.x) / d * step; a.y += (p[1] - a.y) / d * step; }
+          if (d <= step) { a.x = p[0]; a.y = p[1]; tk.st = 1; tk.p = 0; if (tk.start) after.push(() => tk.start()); } else { a.x += (p[0] - a.x) / d * step; a.y += (p[1] - a.y) / d * step; }
         } else {
-          tk.p = Math.min(1, tk.p + dt * SPEED * (watched ? 1 : UNSEEN) / tk.dur); if (tk.tick) tk.tick(tk.p);
           const p = tk.pos(tk.p); a.x = p[0]; a.y = p[1]; tk.col = a.col;
           if (tk.mark) tk.mark(ctx, tk.p, a.col);
-          if (tk.p >= 1) { if (tk.end) tk.end(); tk.done = true; a.cur = null; }
+          if (tk.p >= 1) { if (tk.end) after.push(() => tk.end()); tk.done = true; a.cur = null; }
         }
       } else {
         // nothing to do: circle the cursor (counterclockwise), or drift slowly
@@ -239,6 +242,8 @@ function frame(t, dt, raw) {
     if (isHome) { ctx.fillStyle = a.col; ctx.shadowColor = a.col; ctx.shadowBlur = st.lite ? 12 : 14 + 4 * Math.sin(t * 2); ctx.beginPath(); ctx.arc(a.x, a.y, 4.2, 0, TAU); ctx.fill(); ctx.shadowBlur = 0; }
   });
   if (hooks.onFrame) hooks.onFrame(st.lite ? 0 : t);
+  // the reads are done: now the tasks that started or finished this frame change the page
+  after.forEach(f => f()); after.length = 0;
 
   // if this device cannot keep up, stop animating and just show the finished pages
   if (!st.lite && st.phase === 'build' && frames < 240) {
