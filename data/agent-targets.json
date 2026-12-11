@@ -1,0 +1,172 @@
+[
+ {
+  "id": "tab:work",
+  "label": "Work",
+  "hash": "#work"
+ },
+ {
+  "id": "tab:projects",
+  "label": "Projects",
+  "hash": "#projects"
+ },
+ {
+  "id": "tab:academics",
+  "label": "Academics",
+  "hash": "#academics"
+ },
+ {
+  "id": "tab:build-log",
+  "label": "Build log",
+  "hash": "#build-log"
+ },
+ {
+  "id": "tab:music",
+  "label": "Music",
+  "hash": "#music"
+ },
+ {
+  "id": "tab:photos",
+  "label": "Photos",
+  "hash": "#photos"
+ },
+ {
+  "id": "role:aws",
+  "label": "Amazon AWS",
+  "hash": "#work/aws"
+ },
+ {
+  "id": "role:nasa",
+  "label": "NASA Ames",
+  "hash": "#work/nasa"
+ },
+ {
+  "id": "role:cairn",
+  "label": "Cairn",
+  "hash": "#work/cairn"
+ },
+ {
+  "id": "role:lgnova",
+  "label": "LG NOVA",
+  "hash": "#work/lgnova"
+ },
+ {
+  "id": "role:ucsf",
+  "label": "UCSF TECH Lab",
+  "hash": "#work/ucsf"
+ },
+ {
+  "id": "role:citris",
+  "label": "CITRIS Quest",
+  "hash": "#work/citris"
+ },
+ {
+  "id": "role:momentous",
+  "label": "Momentous Health",
+  "hash": "#work/momentous"
+ },
+ {
+  "id": "role:goplai",
+  "label": "Goplai",
+  "hash": "#work/goplai"
+ },
+ {
+  "id": "role:ergonosis",
+  "label": "Ergonosis",
+  "hash": "#work/ergonosis"
+ },
+ {
+  "id": "project:athanor",
+  "label": "ATHANOR",
+  "hash": "#projects/athanor"
+ },
+ {
+  "id": "project:ping",
+  "label": "Ping",
+  "hash": "#projects/ping"
+ },
+ {
+  "id": "project:followcut",
+  "label": "FollowCut",
+  "hash": "#projects/followcut"
+ },
+ {
+  "id": "project:specialization",
+  "label": "Specialization pipeline",
+  "hash": "#projects/specialization"
+ },
+ {
+  "id": "project:bsla-tracker",
+  "label": "BSLA Workshop Tracker",
+  "hash": "#projects/bsla-tracker"
+ },
+ {
+  "id": "project:assistify",
+  "label": "Assistify",
+  "hash": "#projects/assistify"
+ },
+ {
+  "id": "project:cortex",
+  "label": "Cortex",
+  "hash": "#projects/cortex"
+ },
+ {
+  "id": "project:tododachi",
+  "label": "Tododachi",
+  "hash": "#projects/tododachi"
+ },
+ {
+  "id": "photo:highway-1",
+  "label": "Highway 1",
+  "hash": "#photos/highway-1"
+ },
+ {
+  "id": "photo:neon-clock",
+  "label": "Neon clock",
+  "hash": "#photos/neon-clock"
+ },
+ {
+  "id": "photo:pagoda",
+  "label": "Pagoda",
+  "hash": "#photos/pagoda"
+ },
+ {
+  "id": "photo:finch",
+  "label": "House finch",
+  "hash": "#photos/finch"
+ },
+ {
+  "id": "photo:ducklings",
+  "label": "Mallard and ducklings",
+  "hash": "#photos/ducklings"
+ },
+ {
+  "id": "photo:succulents",
+  "label": "Succulent wall",
+  "hash": "#photos/succulents"
+ },
+ {
+  "id": "photo:olive-walk",
+  "label": "Olive trees",
+  "hash": "#photos/olive-walk"
+ },
+ {
+  "id": "link:resume",
+  "label": "Resume",
+  "url": "https://drive.google.com/file/d/1X0Xn-QgbE6P1dXuFOoQff3M3nY_HEXNJ/view?usp=sharing"
+ },
+ {
+  "id": "link:linkedin",
+  "label": "LinkedIn",
+  "url": "https://www.linkedin.com/in/dylancc5/"
+ },
+ {
+  "id": "link:github",
+  "label": "GitHub",
+  "url": "https://github.com/dylancc5"
+ },
+ {
+  "id": "link:email",
+  "label": "Email Dylan",
+  "url": "mailto:dylancc5@berkeley.edu"
+ }
+]

@@ -1,5 +1,5 @@
 // Boot, routing and interaction. Tabs live at #work, #projects, #academics, #build-log, #music, #photos;
-// a project pop-up is #projects/<slug> and a photo pop-up is #photos/<id>.
+// a project pop-up is #projects/<slug>, a photo pop-up is #photos/<id>, and #work/<key> opens Work on one role.
 import * as E from './engine.js';
 import { COLS, ACC, setAccent, drawCloud, drawSteps, drawCases, drawEq, drawGrid, drawHours } from './draw.js';
 import { loadData, renderStatic, fillWork, fillTracks, fillModal, fillPhoto, placeRail } from './render.js';
@@ -24,7 +24,7 @@ tabs.forEach((t, i) => { t.firstElementChild.style.borderColor = COLS[i]; });
 function parse() {
   const [t, s] = location.hash.replace(/^#/, '').split('/');
   const i = TABS.indexOf(t.toLowerCase());
-  return { tab: i < 0 ? 0 : i, slug: (i === 1 || i === 5) && s ? s : null };
+  return { tab: i < 0 ? 0 : i, slug: (i === 1 || i === 5) && s ? s : null, role: i === 0 && s ? s : null };
 }
 
 function openTab(i, focus) {
@@ -129,10 +129,14 @@ modal.addEventListener('pointerup', letGo); modal.addEventListener('pointercance
 function route(e) {
   if (!ready) return;
   const r = parse(), from = fromTile; fromTile = null;
-  if (r.tab !== tab) { closeModal(true); if (endClose) endClose(); openTab(r.tab, !!e && !r.slug); }
+  const asked = r.role && D.work.some(w => w.key === r.role) ? r.role : null;
+  if (r.tab !== tab) { closeModal(true); if (endClose) endClose(); if (asked) role = asked; openTab(r.tab, !!e && !r.slug); }
+  else if (asked && asked !== role) pickRole(asked);
   if (r.slug && (r.slug !== slug || endClose)) { viaTile = !!from && from.dataset.slug === r.slug; openModal(r.slug, viaTile ? from : null); }
   else if (!r.slug) closeModal();
 }
+
+function pickRole(k) { role = fillWork(D, k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature'); }
 
 // Close the pop-up. One opened from its tile goes back in history, so Back does not reopen it; otherwise the address changes
 // and route() follows it, or, if the address already names the tab, it closes directly.
@@ -144,7 +148,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('.mclose')) leave();
   else if (tile) fromTile = tile;   // the link itself changes the address; remember which tile to grow from
   else if (row && row.dataset.k !== role) {
-    role = fillWork(D, row.dataset.k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature');
+    pickRole(row.dataset.k); history.replaceState(null, '', '#work/' + role);
     // on a phone the roles are one sideways row: keep the chosen one in view
     const list = row.parentElement;
     if (phone.matches && list.scrollWidth > list.clientWidth) list.scrollTo({ left: row.offsetLeft - (list.clientWidth - row.offsetWidth) / 2, behavior: E.st.lite ? 'auto' : 'smooth' });
@@ -198,6 +202,7 @@ async function boot() {
   let seen = false;
   try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch (_) { /* private mode */ }
   const first = parse();
+  if (first.role && D.work.some(w => w.key === first.role)) role = first.role;
 
   const playIntro = !seen && first.tab === 0 && !first.slug;
   E.start({

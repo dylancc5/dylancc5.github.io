@@ -7,6 +7,7 @@
     "dev": "python3 -m http.server 8000",
     "refresh": "node scripts/refresh-data.mjs",
     "stats": "python3 scripts/export-claude-stats.py",
+    "agent:kb": "node scripts/build-agent-kb.mjs",
     "photos": "python3 scripts/photos.py"
   }
 }
