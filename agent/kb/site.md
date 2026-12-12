@@ -45,7 +45,7 @@ Contracts for AI agents. A verification engine that finds the policies an agent 
 - 0.98: judge agreement with a 120-item gold set
 - $10K: equity-free grant, 500 Global
 - Built counterexample search over isolated Postgres sandboxes that produces ledger states an agent cannot tell apart, exposing hallucination.
-- An independent evaluator scores completed work, harmful writes and redundant review.
+- Built an independent evaluator that scores completed work, harmful writes and redundant review.
 - Stack: Python · Postgres · DuckDB · Docker
 - Links: Demo video https://youtu.be/W8XhAFyxdD8
 

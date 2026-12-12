@@ -106,7 +106,7 @@
     ],
     "contribution": [
       "Built counterexample search over isolated Postgres sandboxes that produces ledger states an agent cannot tell apart, exposing hallucination.",
-      "An independent evaluator scores completed work, harmful writes and redundant review."
+      "Built an independent evaluator that scores completed work, harmful writes and redundant review."
     ],
     "stack": "Python · Postgres · DuckDB · Docker",
     "links": [

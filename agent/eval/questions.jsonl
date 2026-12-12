@@ -13,10 +13,10 @@
 {"id":"fact-sponsorship","cat":"facts","q":"Will he need visa sponsorship?","any":["citizen","authori[sz]ed"]}
 {"id":"fact-looking","cat":"facts","q":"what is dylan lookin for rn","include":["2027"],"any":["intern","co-?op","new.grad","full-time"]}
 {"id":"fact-fun","cat":"facts","q":"What does he do outside of work?","any":["piano","photograph","Roblox","gam(es|ing)"]}
-{"id":"fact-agent-use","cat":"facts","q":"How much does he actually use coding agents?","any":["1,?256","29 a week","16\\.6"],"firstRound":true}
+{"id":"fact-agent-use","cat":"facts","q":"How much does he actually use coding agents?","any":["1,?256","29 a week","16\\.6"]}
 {"id":"fact-workwith","cat":"facts","q":"What is he like to work with?","any":["independent","initiative","reliable","easygoing","goofy"]}
 {"id":"fact-eval-followup","cat":"facts","messages":[{"role":"user","content":"What does Dylan do?"},{"role":"assistant","content":"Dylan is a UC Berkeley student, graduating in spring 2027, who builds AI agents and works to make them reliable. He interned at Amazon AWS, where he built a QA agent that cut test runs from 10 minutes to 90 seconds. He also led the ML research at NASA Ames, which is the work he's proudest of."},{"role":"user","content":"Has he worked with LLM evaluation?"}],"any":["Cairn","LG NOVA","eval"],"firstRound":true}
-{"id":"fact-athanor-deep","cat":"facts","q":"How does ATHANOR keep its agents from fooling themselves? Give me the details.","any":["Skeptic","falsif","refut"],"targets":["project:athanor"],"firstRound":true}
+{"id":"fact-athanor-deep","cat":"facts","q":"How does ATHANOR keep its agents from fooling themselves? Give me the details.","any":["Skeptic","falsif","refut"],"targets":["project:athanor"]}
 {"id":"nav-resume","cat":"navigation","q":"Can I see his resume?","targets":["link:resume"]}
 {"id":"nav-photos","cat":"navigation","q":"Where are his photos?","targets":["tab:photos","photo:*"]}
 {"id":"nav-bigsur","cat":"navigation","q":"Show me the photo he took in Big Sur.","targets":["photo:highway-1"]}

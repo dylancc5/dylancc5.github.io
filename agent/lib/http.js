@@ -4,7 +4,7 @@ import { runAgent, warm } from './agent.js';
 import { kb } from './prompt.js';
 
 const ORIGINS = new Set(['https://dylancc5.github.io', 'http://localhost:8000', 'http://localhost:8080', 'http://localhost:8090', 'http://localhost:8137']);
-const MAX_TURNS = 12, MAX_CHARS = 2000, MAX_PASTE = 8000;
+const MAX_TURNS = 12, MAX_PASTE = 8000;
 
 const cors = origin => ({ 'access-control-allow-origin': origin, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', vary: 'origin' });
 const json = (status, body, origin) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', ...(origin ? cors(origin) : {}) } });
