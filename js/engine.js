@@ -24,7 +24,7 @@ let px = 0, py = 0, hasPtr = false, slowFrames = 0, frames = 0;
 let running = false, lastInput = 0, lastFrame = 0, clock = 0;
 // The mark is also the way in to the site's agent. `charge` rises while the pointer is on it; `asking` is true while the
 // agent's dialog is open, where the mark sits top centre and shows what the agent is doing (0 idle, 1 thinking, 2 using a tool, 3 answering).
-let charge = 0, chargeTo = 0, asking = false, doing = 0, markT = null, mx = null, my = null;
+let charge = 0, chargeTo = 0, asking = false, doing = 0, markT = null, orbT = 0, mx = null, my = null;
 const ENERGY = [0.22, 1, 1, 0.55];
 
 const rect = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
@@ -229,7 +229,7 @@ function frame(t, dt, raw) {
     charge += (chargeTo - charge) * Math.min(1, dt * 8);
     const energy = st.lite ? 0 : Math.max(charge, asking ? ENERGY[doing] : 0);
     if (markT === null) markT = t;
-    markT += dt * (1 + 5 * energy);
+    markT += dt * (1 + 1.5 * energy); orbT += dt * (0.9 + 0.9 * energy);
     const m = markPos(dt);
     if (!st.modalOpen) { drawMark(ctx, m[0], m[1], markSize, 1, 1, st.lite ? 0 : markT, 0.4 + 0.45 * energy); if (energy > 0.05) crackle(m, energy); }
     let n = 0;
@@ -250,9 +250,9 @@ function frame(t, dt, raw) {
         }
       } else {
         // nothing to do: circle the cursor (counterclockwise), or drift slowly
-        if (energy > 0.05 && !tk && !st.modalOpen) {
+        if ((chargeTo || asking) && energy > 0.05 && !tk && !st.modalOpen) {
           // charged: the free agents circle the mark on three tilted paths, like an atom
-          const ring = idx % 3, tilt = 0.4 + ring * PI / 3, ang = markT * (ring === 1 ? -1.25 : 1) * 1.1 + idx * TAU / 5, R = markSize * (1.75 + 0.22 * ring);
+          const ring = idx % 3, tilt = 0.4 + ring * PI / 3, ang = orbT * (ring === 1 ? -1.25 : 1) + idx * TAU / 5, R = markSize * (1.75 + 0.22 * ring);
           const ex = R * Math.cos(ang), ey = R * 0.36 * Math.sin(ang), k = Math.min(1, dt * (5 + 9 * energy));
           a.x += (m[0] + ex * Math.cos(tilt) - ey * Math.sin(tilt) - a.x) * k; a.y += (m[1] + ex * Math.sin(tilt) + ey * Math.cos(tilt) - a.y) * k;
           return;
