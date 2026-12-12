@@ -1,12 +1,12 @@
 [
  {
   "q": "What does Dylan do?",
-  "a": "Dylan is a UC Berkeley student, graduating in spring 2027, who builds AI agents and works to make them reliable. He interned at Amazon AWS, where he built a QA agent that cut test runs from 10 minutes to 90 seconds. He also led the ML research at NASA Ames, which is the work he's proudest of. He's currently CTO of Cairn, which builds contracts for AI agents.",
+  "a": "Dylan is a UC Berkeley student graduating in spring 2027. He builds AI agents and ML systems. He was an SDE intern at Amazon AWS and an ML engineer intern at NASA Ames. He is also Chief Technical Officer at Cairn, which makes policy enforcement for AI agents.",
   "targets": [
    {
-    "id": "role:aws",
-    "label": "Amazon AWS",
-    "hash": "#work/aws"
+    "id": "tab:work",
+    "label": "Work",
+    "hash": "#work"
    },
    {
     "id": "role:nasa",
@@ -22,23 +22,23 @@
  },
  {
   "q": "What is he looking for, and when?",
-  "a": "Dylan is looking for AI/ML engineering, forward deployed engineer, member of technical staff, or software engineer roles. He's also open to AI engineer, applied AI engineer, ML engineer and applied scientist titles. From January to May 2027 he wants a part-time internship or full-time co-op in San Francisco or Berkeley (or within 30 minutes of them), and he's open to remote. From June 2027 he wants full-time new-grad roles in the South Bay. He graduates in spring 2027 and is a US citizen authorized to work in the US.",
+  "a": "Dylan wants AI/ML engineering, forward deployed engineer, member of technical staff, or software engineer roles. From January to May 2027 he wants a part-time internship or full-time co-op in San Francisco or Berkeley, and he's open to remote. From June 2027 he wants full-time new-grad roles in the South Bay. He graduates in spring 2027.",
   "targets": [
-   {
-    "id": "link:resume",
-    "label": "Resume",
-    "url": "https://drive.google.com/file/d/1X0Xn-QgbE6P1dXuFOoQff3M3nY_HEXNJ/view?usp=sharing"
-   },
    {
     "id": "link:email",
     "label": "Email Dylan",
     "url": "mailto:dylancc5@berkeley.edu"
+   },
+   {
+    "id": "tab:work",
+    "label": "Work",
+    "hash": "#work"
    }
   ]
  },
  {
   "q": "What is he proudest of?",
-  "a": "Dylan is proudest of the machine learning work at NASA Ames (ANDROMEDA). He led the research initiative and built the project entirely himself. It gave large leverage on debugging triage and on diagnosing supercomputing jobs from very heavy logs, cutting failure triage from 2+ hours to minutes.",
+  "a": "Dylan is proudest of the machine learning work at NASA Ames (ANDROMEDA). As ML engineer intern, he led the research initiative and built the project entirely himself. It gave large leverage on debugging triage and on diagnosing supercomputing jobs from very heavy logs.",
   "targets": [
    {
     "id": "role:nasa",
@@ -49,7 +49,7 @@
  },
  {
   "q": "What is Cairn?",
-  "a": "Cairn is Dylan's company, where he is Chief Technical Officer and owns the full technical stack. It does policy mining, healing and enforcement for AI agents. Its verification engine finds the policies an agent is missing, compiles them into executable contracts, and injects fixes when the agent drifts. It reached 100% recall on 4 seeded bug classes with zero false alarms, and it won a $10K equity-free grant from 500 Global.",
+  "a": "Cairn does policy mining, healing and enforcement for AI agents. It's a verification engine that finds the policies an agent is missing and compiles them into executable contracts. Dylan's title there is Chief Technical Officer, and he owns the full technical stack.",
   "targets": [
    {
     "id": "role:cairn",
@@ -60,7 +60,7 @@
  },
  {
   "q": "Does he have computer vision experience?",
-  "a": "Yes. At Goplai he built a basketball shot detector using YOLOv8 and an LSTM, which took recall from 6% to 100% and cut false positives from 143 to 0. At CITRIS Quest he shipped an EfficientNetV2 sticker classifier at 96% accuracy across 15,000+ scans. He also built FollowCut, which uses SAM 3.1 to segment people in video.",
+  "a": "Yes. At Goplai, as a computer vision engineer, Dylan built a YOLOv8 and LSTM pipeline that detects made basketball shots, and recall went from 6% to 100%. At CITRIS Quest he also built an EfficientNetV2 sticker classifier that reached 96% accuracy.",
   "targets": [
    {
     "id": "role:goplai",
@@ -71,27 +71,17 @@
     "id": "role:citris",
     "label": "CITRIS Quest",
     "hash": "#work/citris"
-   },
-   {
-    "id": "project:followcut",
-    "label": "FollowCut",
-    "hash": "#projects/followcut"
    }
   ]
  },
  {
   "q": "What is he like to work with?",
-  "a": "Dylan describes himself as highly independent, someone who takes initiative, is reliable, easygoing, and a bit goofy. The work history fits that. At NASA Ames he led the research initiative and built ANDROMEDA entirely himself. At Cairn he owns the full technical stack. Friends know him as \"the agentic guy.\"",
+  "a": "Dylan describes himself as highly independent, someone who takes initiative, reliable, easygoing, and goofy. Friends know him as \"the agentic guy.\" He also says he once traded depth and checks for speed without meaning to, and he has since learned to watch for that.",
   "targets": [
    {
-    "id": "role:nasa",
-    "label": "NASA Ames",
-    "hash": "#work/nasa"
-   },
-   {
-    "id": "role:cairn",
-    "label": "Cairn",
-    "hash": "#work/cairn"
+    "id": "tab:work",
+    "label": "Work",
+    "hash": "#work"
    }
   ]
  }

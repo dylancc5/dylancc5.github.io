@@ -39,8 +39,8 @@ say('# What the site says about Dylan Chen', '',
   ...[...html.matchAll(/<span class="rn">(.*?)<\/span><span class="ro">(.*?)<\/span><span class="ry">(.*?)<\/span>/g)].map(m => `- ${text(m[1])}, ${text(m[2])}, ${m[3]}`),
   '', '## Coursework [tab:academics]', courses.map(c => `${c.code} ${c.name}`).join('; '), '');
 
-say('## Work', '');
-for (const w of work) say(`### ${w.name}: ${w.role}, ${w.year} [role:${w.key}]`, `${w.title}. ${w.desc}`,
+say('## Work', 'His role at each organization, as the site gives it. The site does not say who founded or owns any of them.', '');
+for (const w of work) say(`### ${w.name}. His role: ${w.role}, ${w.year} [role:${w.key}]`, `${w.title}. ${w.desc}`,
   ...w.facts.map(([n, l]) => `- ${n}: ${l}`), ...w.contribution.filter(Boolean).map(c => '- ' + c),
   `- Stack: ${w.stack}`, ...(w.links.length ? [`- Links: ${w.links.map(([l, u]) => `${l} ${u}`).join('; ')}`] : []), '');
 

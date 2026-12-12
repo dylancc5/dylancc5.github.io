@@ -8,6 +8,8 @@
     "eval": "node eval/run.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "latest"
+    "@anthropic-ai/sdk": "latest",
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^4.0.0"
   }
 }

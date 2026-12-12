@@ -19,8 +19,9 @@ Generated from the site's own data. Each heading carries the id to pass to point
 COMPSCI 61B Data Structures; COMPSCI 188 Artificial Intelligence; COMPSCI 189 Machine Learning; DATA C88C Computational Structures in Data Science; DATA C100 Principles and Techniques of Data Science; DATA C101 Data Engineering; DATA 144 Data Mining and Analytics; EECS 126 Probability and Random Processes; MATH 53 Multivariable Calculus; MATH 54 Linear Algebra and Differential Equations; MATH 55 Discrete Mathematics; MATH 104 Analysis; MATH 110 Abstract Linear Algebra; MATH 113 Abstract Algebra; MATH 128A Numerical Analysis; MATH 170 Mathematical Methods for Optimization; MATH 185 Complex Analysis; STAT 20 Probability and Statistics
 
 ## Work
+His role at each organization, as the site gives it. The site does not say who founded or owns any of them.
 
-### Amazon AWS: SDE intern, 2026 [role:aws]
+### Amazon AWS. His role: SDE intern, 2026 [role:aws]
 A QA agent that runs the tests. Built on Bedrock AgentCore. It turns plain language into automated QA flows that drive real browsers through a live WebRTC call.
 - 10 min → 90 s: per test run, about 6x faster
 - 6,700+: runs a year
@@ -29,7 +30,7 @@ A QA agent that runs the tests. Built on Bedrock AgentCore. It turns plain langu
 - Chose deterministic WebRTC-stats verdicts over LLM judging, so a pass means the same thing every run.
 - Stack: Bedrock AgentCore · Lambda · CDK · WebRTC
 
-### NASA Ames: ML engineer intern, 2025 [role:nasa]
+### NASA Ames. His role: ML engineer intern, 2025 [role:nasa]
 ANDROMEDA: why did the job fail?. A root-cause analysis pipeline for failed supercomputer jobs, trained on unlabeled logs.
 - 2+ h → min: failure triage
 - 2,000+: job logs
@@ -38,7 +39,7 @@ ANDROMEDA: why did the job fail?. A root-cause analysis pipeline for failed supe
 - Stack: PyTorch · Drain3 · contrastive learning
 - Links: Presentation poster https://drive.google.com/file/d/1lRJ5cv7-unSLubHFsKvJ2QevQqF3INwK/preview; Pitch deck https://drive.google.com/file/d/1DVHBN2jxJOajNr5XpON41OjfDboa8b6r/preview; Summary video https://drive.google.com/file/d/1-T4NgWlQIQro22tfcw6z6prmCVkHH27S/preview
 
-### Cairn: Chief Technical Officer, 2026 [role:cairn]
+### Cairn. His role: Chief Technical Officer, 2026 [role:cairn]
 Contracts for AI agents. A verification engine that finds the policies an agent is missing, compiles them into executable contracts, and injects fixes when the agent drifts.
 - 100%: recall on 4 seeded bug classes, zero false alarms
 - 0.98: judge agreement with a 120-item gold set
@@ -48,13 +49,13 @@ Contracts for AI agents. A verification engine that finds the policies an agent 
 - Stack: Python · Postgres · DuckDB · Docker
 - Links: Demo video https://youtu.be/W8XhAFyxdD8
 
-### LG NOVA: Software engineer, contract, 2026 [role:lgnova]
+### LG NOVA. His role: Software engineer, contract, 2026 [role:lgnova]
 One searchable workspace for project knowledge. An internal knowledge and project intelligence platform for scattered project data, documents and updates.
 - Built the frontend for an AI-assisted tool that drafts approval requests: a type-first flow, drafts saved on the server, and tests, wired to the backend API.
 - On the backend, reconciled the LLM question flow, added validation that blocks invented values, and wrote an eval runner to check each draft.
 - Stack: React · TypeScript · Flask · PostgreSQL + pgvector · AWS Bedrock
 
-### UCSF TECH Lab: Machine learning researcher, 2025 [role:ucsf]
+### UCSF TECH Lab. His role: Machine learning researcher, 2025 [role:ucsf]
 Does glucose-monitor data predict diabetes complications?. Machine learning research on the NIH AI-READI dataset: 2,280 people with and without Type 2 diabetes, with glucose monitors, labs, ECG, wearables and surveys.
 - 0.52 → 0.72: AUC from disease duration and treatment alone
 - +0.004: AUC added by glucose-monitor data
@@ -64,7 +65,7 @@ Does glucose-monitor data predict diabetes complications?. Machine learning rese
 - Stack: Python · scikit-learn · pandas
 - Links: AI-READI https://aireadi.org/
 
-### CITRIS Quest: Product and technical lead, 2025 [role:citris]
+### CITRIS Quest. His role: Product and technical lead, 2025 [role:citris]
 A campus game that reads stickers. Players on 4 UC campuses hunt pixel-art stickers and scan them. An EfficientNetV2 classifier reads every scan.
 - 1,000+: beta players
 - 96%: accuracy
@@ -74,14 +75,14 @@ A campus game that reads stickers. Players on 4 UC campuses hunt pixel-art stick
 - Stack: Flutter · Supabase · EfficientNetV2 · FastAPI
 - Links: Project proposal https://drive.google.com/file/d/1tH-nPo0WLAK6llzU4fuZCydMHaSEtV0L/preview; Pitch deck https://gamma.app/docs/CITRIS-Quest-Slide-Deck-tzx9ettz7h4kau7
 
-### Momentous Health: Agentic AI developer, 2025 [role:momentous]
+### Momentous Health. His role: Agentic AI developer, 2025 [role:momentous]
 Agents that draft clinical reports. A CrewAI and CAMEL-AI pipeline that drafts neuropsychology reports section by section and keeps the confident ones as precedent.
 - Built the report pipeline from intake to care plan, with retrieval tools over Qdrant for diagnostic criteria, treatment guidelines and similar past cases.
 - Engineered the CriticAgent layer, which scores every section and sends weak ones back, and the case memory behind it.
 - Stack: CrewAI · CAMEL-AI · Qdrant · FastAPI
 - Links: Momentous Health https://momentous-health.com/
 
-### Goplai: Computer vision engineer, 2026 [role:goplai]
+### Goplai. His role: Computer vision engineer, 2026 [role:goplai]
 Did the shot go in?. YOLOv8 finds the ball and the hoop. An LSTM reads the trajectory and calls made baskets from raw game footage.
 - 6% → 100%: recall
 - 143 → 0: false positives
@@ -91,7 +92,7 @@ Did the shot go in?. YOLOv8 finds the ball and the hoop. An LSTM reads the traje
 - Stack: YOLOv8 · PyTorch · LSTM
 - Links: Goplai https://joingoplai.com/; Demo video https://www.youtube.com/watch?v=5Jm6bv3n1So
 
-### Ergonosis: Data infrastructure engineer, 2026 [role:ergonosis]
+### Ergonosis. His role: Data infrastructure engineer, 2026 [role:ergonosis]
 A data review layer that tunes itself. Six specialized CrewAI agents give continuous, automated audit coverage.
 - 97%: deterministic SQL and ML logic
 - ~99%: F1 per failure mode
