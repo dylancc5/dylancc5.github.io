@@ -309,17 +309,26 @@ html:not(.js) .dock, html:not(.js) .pages { display: none; }
 .ahead { position: absolute; top: 0; left: 0; right: 0; padding-inline: var(--gutter); text-align: center; transform: translateY(var(--mz)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .ahead .lbl { color: var(--cyan); }
 .asub { margin-top: 2px; color: var(--dim); font-size: var(--t-sm); }
-.alog { display: flex; flex-direction: column; gap: var(--s5); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; padding: 44px 0 4px; -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
+.alog { position: relative; display: flex; flex-direction: column; gap: var(--s5); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; padding: 44px 0 4px; -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
 .alog:focus-visible { outline-offset: -2px; }
-.alog::before { content: ""; flex: 1; }
+/* the newest turn is as tall as the room there is, so its question sits at the top and the answer grows into empty space */
+.aturn { display: flex; flex-direction: column; gap: var(--s5); flex: none; }
+.aturn:last-child { min-height: var(--room, 0px); }
 .agent:not(.talk) .alog { display: none; }
 .amsg { animation: arise var(--rise); }
 .amsg p { overflow-wrap: anywhere; white-space: pre-wrap; }
 .amsg.you { align-self: flex-end; max-width: 85%; padding: 8px 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); color: var(--text); }
 .amsg.you p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
 .amsg.ai p { color: var(--fg); font-size: var(--t-lg); line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
-.amsg.ai.wait p::after { content: ""; display: inline-block; width: 7px; height: 1.05em; vertical-align: -0.15em; margin-left: 2px; background: var(--cyan); animation: blink 1s steps(2) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+.amsg.ai .w { animation: win 0.3s ease-out backwards; }
+@keyframes win { from { opacity: 0; } }
+.await { display: flex; align-items: center; gap: 6px; height: 1.6875rem; color: var(--dim); font-size: var(--t-sm); }
+.await i { width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); animation: wait 1.2s ease-in-out infinite; }
+.await i:nth-child(2) { animation-delay: 0.15s; }
+.await i:nth-child(3) { animation-delay: 0.3s; }
+.await span { margin-left: 6px; }
+@keyframes wait { 0%, 60%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .await i { animation: none; } }
 .amsg.ai .anote { margin-top: var(--s2); color: var(--dim); font-size: var(--t-sm); }
 .asrcs { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
 .asrcs a, .achips button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--fg); font-size: var(--t-sm); transition: color 0.2s, border-color 0.2s; animation: arise var(--rise); animation-delay: calc(var(--i, 0) * 35ms); }
@@ -396,6 +405,7 @@ button.row:active .rn { color: var(--hov); }
   .agent.tight { --mz: 118px; }
   .ainner { gap: var(--s3); }
   .amsg.ai p { font-size: var(--t-body); }
+  .await { height: 1.5rem; }
   .achips { grid-template-columns: minmax(0, 1fr); }
   .agent .aclose { background: var(--bg); }
   /* the dock: two rows of three, each ring beside its label, clear of the mark */

@@ -10,6 +10,7 @@ const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) 
 const PROD_API = '';
 const API = window.__agentApi !== undefined ? window.__agentApi : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : PROD_API;
 const MAX_TURNS = 12;
+const LOOKING = { lookup: 'Reading the write-up', recent_activity: 'Checking recent activity' };
 const EMAIL = { id: 'link:email', label: 'Email Dylan', url: 'mailto:dylancc5@berkeley.edu' };
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -62,6 +63,7 @@ export function initAgent({ behind, goTo }) {
     dlg.classList.toggle('kb', kb);
     const talk = dlg.classList.contains('talk'), tight = talk || seen < 700;
     dlg.classList.toggle('tight', tight); E.setCompact(tight);
+    log.style.setProperty('--room', Math.max(0, log.clientHeight - 48) + 'px');
     const c0 = chips.firstElementChild, c1 = chips.lastElementChild;
     chips.classList.toggle('more', !talk && !kb && !!c0 && c1.offsetTop + c1.offsetHeight - c0.offsetTop > chips.clientHeight + 1);
   }
@@ -89,7 +91,29 @@ export function initAgent({ behind, goTo }) {
     closing = setTimeout(() => { closing = 0; dlg.hidden = true; dlg.classList.remove('closing'); dlg.style.height = dlg.style.top = ''; }, 150);
   }
 
-  function bubble(cls, text) { const m = h('div', 'amsg ' + cls), p = h('p', '', text); m.appendChild(p); log.appendChild(m); return m; }
+  function bubble(turn, cls, text) { const m = h('div', 'amsg ' + cls), p = h('p', '', text); m.appendChild(p); turn.appendChild(m); return m; }
+
+  // Text arrives in bursts. It is shown a word at a time at an even pace that speeds up only when it falls behind.
+  function typer(p, onFirst) {
+    let queue = [], tail = '', shown = '', carry = 0, last = 0, raf = 0, drained = null;
+    const finish = () => { if (drained) { drained(); drained = null; } };
+    const tick = t => {
+      raf = 0;
+      const dt = last ? Math.min(0.1, (t - last) / 1000) : 0.016; last = t;
+      carry = E.st.lite ? queue.length : carry + dt * Math.min(60, Math.max(18, queue.length / 0.6));
+      const stick = atEnd();
+      while (carry >= 1 && queue.length) { carry -= 1; if (!shown) onFirst(); const w = queue.shift(); shown += w; p.appendChild(h('span', 'w', w)); }
+      if (stick) toEnd();
+      if (queue.length) raf = requestAnimationFrame(tick); else { last = carry = 0; finish(); }
+    };
+    const feed = text => { queue.push(...(text.match(/\s*\S+\s*/g) || [])); if (!raf && queue.length) raf = requestAnimationFrame(tick); };
+    return {
+      push(t) { tail += t; const cut = tail.search(/\s\S*$/); if (cut >= 0) { feed(tail.slice(0, cut + 1)); tail = tail.slice(cut + 1); } },
+      end() { feed(tail); tail = ''; return new Promise(r => { drained = r; if (!queue.length) finish(); }); },
+      stop() { cancelAnimationFrame(raf); raf = 0; queue = []; tail = ''; finish(); },
+      get text() { return shown; },
+    };
+  }
   function showSources(m, targets) {
     if (!targets || !targets.length) return;
     const stick = atEnd();
@@ -107,18 +131,20 @@ export function initAgent({ behind, goTo }) {
     q = q.trim(); if (!q || busy || history.length >= MAX_TURNS * 2) return;
     const my = ctl = new AbortController(), typed = document.activeElement === box;
     busy = true; dlg.classList.add('busy', 'talk'); chips.hidden = true; box.value = ''; grow(); sync();
-    const you = bubble('you', q), m = bubble('ai wait', ''), p = m.firstChild;
+    const turn = h('div', 'aturn'), you = bubble(turn, 'you', q), m = bubble(turn, 'ai wait', ''), p = m.firstChild;
+    const wait = h('div', 'await'), what = h('span');
+    wait.append(h('i'), h('i'), h('i'), what); m.insertBefore(wait, p);
     p.setAttribute('aria-hidden', 'true');
-    fit(); toEnd(); E.setDoing(1);
-    let answer = '', down = false;
-    const say = t => { if (!answer) E.setDoing(3); const stick = atEnd(); answer += t; p.textContent = answer; if (stick) toEnd(); };
+    log.appendChild(turn); fit();
+    log.scrollTo({ top: turn.offsetTop - 44, behavior: E.st.lite ? 'auto' : 'smooth' });
+    E.setDoing(1);
+    let answer = '', down = false; const targets = [];
+    const ty = typer(p, () => { E.setDoing(3); wait.remove(); });
+    my.signal.addEventListener('abort', () => ty.stop());
     const ready = starters.find(s => norm(s.q) === norm(q));
     try {
-      if (ready) {
-        // a prepared answer, let out at reading speed so it arrives the way a live one does
-        for (const piece of ready.a.match(/\S+\s*/g) || []) { if (my.signal.aborted) break; say(piece); await sleep(22); }
-        if (!my.signal.aborted) showSources(m, ready.targets);
-      } else if (API) {
+      if (ready) { await sleep(350); ty.push(ready.a); targets.push(...ready.targets); }
+      else if (API) {
         const res = await fetch(API + '/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: [...history, { role: 'user', content: q }] }), signal: my.signal });
         if (!res.ok || !res.body) throw new Error('status ' + res.status);
         const reader = res.body.getReader(), dec = new TextDecoder(); let buf = '';
@@ -129,18 +155,24 @@ export function initAgent({ behind, goTo }) {
             const line = buf.slice(0, cut); buf = buf.slice(cut + 2);
             if (!line.startsWith('data: ')) continue;
             const e = JSON.parse(line.slice(6));
-            if (e.type === 'text') say(e.delta); else if (e.type === 'tool') { if (!answer) E.setDoing(2); E.dart(); } else if (e.type === 'sources') showSources(m, e.targets); else if (e.type === 'error') throw new Error('agent error');
+            if (e.type === 'text') ty.push(e.delta);
+            else if (e.type === 'tool') { if (!ty.text) { E.setDoing(2); what.textContent = LOOKING[e.name] || ''; } E.dart(); }
+            else if (e.type === 'sources') targets.push(...e.targets);
+            else if (e.type === 'error') throw new Error('agent error');
           }
         }
-        if (!answer) throw new Error('empty answer');
       } else throw new Error('no server');
-    } catch (_) { down = !my.signal.aborted; }
+      await ty.end();
+      if (!ty.text) throw new Error('empty answer');
+      if (!my.signal.aborted) showSources(m, targets);
+    } catch (_) { ty.stop(); down = !my.signal.aborted; }
+    answer = ty.text; wait.remove();
 
     const stopped = my.signal.aborted, stick = atEnd();
     m.classList.remove('wait'); p.removeAttribute('aria-hidden'); E.setDoing(0);
     busy = false; ctl = null; dlg.classList.remove('busy');
     if (stopped && !answer) {
-      you.remove(); m.remove();
+      turn.remove();
       if (!box.value) { box.value = q; grow(); }
       if (!$('.amsg', log)) { dlg.classList.remove('talk'); chips.hidden = false; fit(); }
     } else if (down && !answer) {
