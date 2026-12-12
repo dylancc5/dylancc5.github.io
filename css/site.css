@@ -298,35 +298,60 @@ html:not(.js) .dock, html:not(.js) .pages { display: none; }
 .js .plain { display: none; }
 /* The agent. The mark in the corner is its button; the dialog dims the page and the mark moves to its top centre. */
 .markbtn { position: absolute; top: 8px; right: clamp(24px, 3.4vw, 40px); width: 88px; height: 88px; border-radius: 50%; }
-/* the mark keeps the top of the dialog to itself; only the conversation scrolls, underneath a fade */
-.agent { position: fixed; inset: 0; z-index: 45; overflow: hidden; background: rgb(5 6 7 / 0.97); animation: ground 0.25s ease-out backwards; }
-.ainner { height: 100%; max-width: 680px; margin: 0 auto; padding: var(--gutter); padding-top: 286px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: var(--s4); }
-.agent .aclose { position: absolute; top: var(--gutter); right: var(--gutter); z-index: 2; }
-.ahead { text-align: center; }
+/* The mark keeps the top of the dialog to itself: --mz is the height of its zone, shorter once there is a conversation
+   or the window is short. Only the conversation scrolls, under a fade. */
+.agent { --accent: var(--cyan); --ring: color-mix(in srgb, var(--cyan) 60%, transparent); --mz: 286px; --rise: 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards; position: fixed; inset: 0; z-index: 45; overflow: hidden; background: rgb(5 6 7 / 0.97); animation: ground 0.25s ease-out backwards; transition: opacity 0.15s ease-out; }
+.agent.tight { --mz: 172px; }
+.agent.closing { opacity: 0; pointer-events: none; }
+@keyframes arise { from { opacity: 0; transform: translateY(6px); } }
+.ainner { height: 100%; max-width: 680px; margin: 0 auto; padding: calc(var(--mz) + 64px) max(var(--gutter), env(safe-area-inset-right)) max(var(--s4), env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left)); display: grid; grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--s4); }
+.agent .aclose { position: absolute; top: max(var(--gutter), env(safe-area-inset-top)); right: max(var(--gutter), env(safe-area-inset-right)); z-index: 2; }
+.ahead { position: absolute; top: 0; left: 0; right: 0; padding-inline: var(--gutter); text-align: center; transform: translateY(var(--mz)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .ahead .lbl { color: var(--cyan); }
-.alog { display: flex; flex-direction: column; gap: var(--s5); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; padding-top: 20px; -webkit-mask-image: linear-gradient(transparent, #000 24px); mask-image: linear-gradient(transparent, #000 24px); }
+.asub { margin-top: 2px; color: var(--dim); font-size: var(--t-sm); }
+.alog { display: flex; flex-direction: column; gap: var(--s5); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; padding: 44px 0 4px; -webkit-mask-image: linear-gradient(transparent, #000 56px); mask-image: linear-gradient(transparent, #000 56px); }
+.alog:focus-visible { outline-offset: -2px; }
 .alog::before { content: ""; flex: 1; }
-.amsg.you { align-self: flex-end; max-width: 85%; color: var(--dim); text-align: right; }
-.amsg.it p { color: var(--fg); font-size: var(--t-lg); line-height: 1.5; max-width: 60ch; white-space: pre-wrap; text-wrap: pretty; }
-.amsg.it.wait p::after { content: ""; display: inline-block; width: 7px; height: 1.05em; vertical-align: -0.15em; margin-left: 2px; background: var(--cyan); animation: blink 1s steps(2) infinite; }
+.agent:not(.talk) .alog { display: none; }
+.amsg { animation: arise var(--rise); }
+.amsg p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.amsg.you { align-self: flex-end; max-width: 85%; padding: 8px 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); color: var(--text); }
+.amsg.you p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+.amsg.ai p { color: var(--fg); font-size: var(--t-lg); line-height: 1.5; max-width: 60ch; text-wrap: pretty; }
+.amsg.ai.wait p::after { content: ""; display: inline-block; width: 7px; height: 1.05em; vertical-align: -0.15em; margin-left: 2px; background: var(--cyan); animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
+.amsg.ai .anote { margin-top: var(--s2); color: var(--dim); font-size: var(--t-sm); }
 .asrcs { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
-.asrcs a, .achips button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--fg); font-size: var(--t-sm); transition: color 0.2s, border-color 0.2s; }
+.asrcs a, .achips button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--fg); font-size: var(--t-sm); transition: color 0.2s, border-color 0.2s; animation: arise var(--rise); animation-delay: calc(var(--i, 0) * 35ms); }
 .asrcs a { border-color: color-mix(in srgb, var(--cyan) 55%, transparent); }
 .asrcs a::after { content: "→"; margin-left: 8px; color: var(--cyan); }
-.achips { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: center; align-content: flex-start; }
-.achips button { color: var(--text); }
+/* the opening questions: a tidy grid over the input; once a conversation exists they are one row that scrolls sideways */
+.achips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); align-self: end; min-height: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+.achips::-webkit-scrollbar { display: none; }
+.achips.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 28px), transparent); mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+.achips button { color: var(--text); padding-block: 10px; line-height: 1.3; }
+.agent.talk .achips, .agent.kb .achips { display: flex; overflow: auto hidden; padding-right: 32px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
+.agent.talk .achips button, .agent.kb .achips button { flex: none; white-space: nowrap; animation: none; }
 @media (hover: hover) and (pointer: fine) { .asrcs a:hover, .achips button:hover { color: var(--cyan); border-color: var(--cyan); } }
 .asrcs a:active, .achips button:active { color: var(--cyan); border-color: var(--cyan); }
-.aform { display: flex; align-items: flex-end; gap: var(--s2); border: 1px solid var(--line); background: var(--panel); padding: 6px 6px 6px 14px; }
+.alimit { text-align: center; color: var(--text); font-size: var(--t-sm); }
+.alimit a { color: var(--fg); border-bottom: 1px solid var(--cyan); }
+.aform { display: flex; align-items: flex-end; gap: var(--s2); border: 1px solid var(--line); background: var(--panel); padding: 6px 6px 6px 14px; transition: border-color 0.2s; }
 .aform:focus-within { border-color: var(--cyan); }
-.aform textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 1rem; line-height: 1.5; padding: 8px 0; max-height: 9em; }
+.aform textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 1rem; line-height: 1.5; padding: 8px 0; max-height: 9em; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3d44 transparent; }
 .aform textarea::placeholder { color: var(--dim); }
-.aform button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--cyan); }
+.aform button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--cyan); transition: color 0.2s; }
 .aform button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.aform button:disabled { color: var(--dim); }
-.asaved { text-align: center; }
-.aback { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; min-height: 44px; padding: 0 16px; background: rgb(5 6 7 / 0.9); color: var(--fg); font-size: var(--t-sm); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px -6px var(--cyan); }
+.aform button:disabled { color: #5d6066; cursor: default; }
+.aform .istop, .agent.busy .aform .isend { display: none; }
+.agent.busy .aform .istop { display: block; fill: currentColor; }
+.asaved { text-align: center; color: var(--dim); font-size: var(--t-meta); }
+.agent.kb .asaved { display: none; }
+.aback { position: fixed; left: 50%; translate: -50% 0; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; min-height: 44px; padding: 0 16px; background: rgb(5 6 7 / 0.92); color: var(--fg); font-size: var(--t-sm); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px -6px var(--cyan); animation: arise 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (max-height: 480px) {
+  .ahead, .asaved { display: none; }
+  .ainner { padding-top: var(--mz); }
+}
 .plain { max-width: 70ch; margin: 0 auto; padding: 24px var(--gutter); color: var(--text); }
 .plain a { color: var(--fg); border-bottom: 1px solid var(--gold); }
 
@@ -367,8 +392,12 @@ button.row:active .rn { color: var(--hov); }
   .links { display: grid; grid-template-columns: repeat(2, max-content); row-gap: 22px; }
   .media.tall { aspect-ratio: 4 / 5; }
   .markbtn { top: 19px; right: 12px; width: 54px; height: 54px; }
-  .ainner { padding-top: 192px; gap: var(--s3); }
-  .amsg.it p { font-size: var(--t-body); }
+  .agent { --mz: 192px; }
+  .agent.tight { --mz: 118px; }
+  .ainner { gap: var(--s3); }
+  .amsg.ai p { font-size: var(--t-body); }
+  .achips { grid-template-columns: minmax(0, 1fr); }
+  .agent .aclose { background: var(--bg); }
   /* the dock: two rows of three, each ring beside its label, clear of the mark */
   /* two rows of labels need the bar solid to its foot, with a soft blurred edge for the page passing under it */
   .top { padding-inline: max(10px, env(safe-area-inset-left)) calc(70px + env(safe-area-inset-right)); background: linear-gradient(rgb(5 6 7 / 0.96) 88%, rgb(5 6 7 / 0)); }

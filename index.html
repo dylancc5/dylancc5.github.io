@@ -196,15 +196,17 @@
       <button class="aclose mclose" type="button">Close <span aria-hidden="true">×</span></button>
       <div class="ahead">
         <h2 class="lbl" id="h-agent">Dylan’s agent</h2>
-        <p class="note">An AI working from what Dylan has given it.</p>
+        <p class="asub">An AI working from what Dylan has given it.</p>
       </div>
-      <div class="alog" role="log" aria-live="polite" aria-label="Conversation"></div>
-      <div class="achips"></div>
+      <div class="alog" role="group" aria-label="Conversation" tabindex="-1"></div>
+      <p class="vh asay" role="status"></p>
+      <div class="achips" role="group" aria-label="Suggested questions"></div>
+      <p class="alimit" hidden>That is the limit for one conversation. <a href="mailto:dylancc5@berkeley.edu">Email Dylan</a> to keep going.</p>
       <form class="aform">
-        <textarea rows="1" maxlength="8000" placeholder="Ask about Dylan" aria-label="Your question" enterkeyhint="send"></textarea>
-        <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+        <textarea rows="1" maxlength="8000" placeholder="Ask about Dylan" aria-label="Your question" enterkeyhint="send" autocomplete="off"></textarea>
+        <button type="submit" aria-label="Send" disabled><svg class="isend" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg class="istop" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5h7v7h-7z"/></svg></button>
       </form>
-      <p class="note asaved">Questions are saved so Dylan can improve this.</p>
+      <p class="asaved">Questions are saved so Dylan can improve this.</p>
     </div>
   </div>
   <button class="aback" type="button" hidden>Back to the agent</button>
