@@ -1,5 +1,5 @@
 // Builds what the site's agent knows, and where it may point, from the same data the pages render.
-//   node scripts/build-agent-kb.mjs      writes agent/kb/site.md and data/agent-targets.json
+//   node scripts/build-agent-kb.mjs      writes agent/kb/site.md, agent/kb.json and data/agent-targets.json
 // Never edit those two files by hand: change data/*.json or index.html and run this again.
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -57,5 +57,18 @@ say('## Build log: his use of coding agents, last 12 months [tab:build-log]',
   '## Photos he has taken [tab:photos]', ...photos.map(p => `- ${p.title}, ${[p.place, p.date].filter(Boolean).join(', ')} [photo:${p.id}]`), '');
 
 await writeFile(here('agent/kb/site.md'), L.join('\n'));
+
+// ---- one file the server imports: no file reads at run time ----
+import { readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const read = p => readFile(here(p), 'utf8');
+const deep = {};
+for (const f of (await readdir(here('agent/kb/deep'))).filter(f => f.endsWith('.md')).sort()) deep[f.slice(0, -3)] = await read('agent/kb/deep/' + f);
+const kb = {
+  site: L.join('\n'), about: await read('agent/kb/about.md'), never: await read('agent/kb/never.md'), deep, targets,
+  activity: { github: { total: github.total, updated: github.updated, lastWeeks: github.weeks.slice(-4).map(w => w.reduce((a, b) => a + b, 0)) }, claude: { sessions: claude.sessions, sessionsPerWeek: claude.sessionsPerWeek, updated: claude.updated } },
+};
+kb.version = createHash('sha256').update(JSON.stringify(kb)).digest('hex').slice(0, 12);
+await writeFile(here('agent/kb.json'), JSON.stringify(kb) + '\n');
 await writeFile(here('data/agent-targets.json'), JSON.stringify(targets, null, 1) + '\n');
 console.log(`site.md: ${L.join('\n').length} characters; ${targets.length} targets`);

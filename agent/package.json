@@ -1,0 +1,13 @@
+{
+  "name": "dylan-site-agent",
+  "private": true,
+  "type": "module",
+  "description": "The agent behind the mark on dylancc5.github.io: a Claude tool loop grounded in the site's own data.",
+  "scripts": {
+    "dev": "node dev.js",
+    "eval": "node eval/run.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}
