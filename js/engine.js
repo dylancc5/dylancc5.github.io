@@ -256,16 +256,21 @@ function frame(t, dt, raw) {
 function fit() {
   const d = Math.min(window.devicePixelRatio || 1, 2);
   // measure the canvas's own box (it excludes the scrollbar) so drawing lines up with the page
-  st.W = cv.clientWidth || window.innerWidth; st.H = cv.clientHeight || window.innerHeight;
-  cv.width = Math.round(st.W * d); cv.height = Math.round(st.H * d);
+  const W = cv.clientWidth || window.innerWidth, H = cv.clientHeight || window.innerHeight;
+  if (W === st.W && H === st.H && cv.width === Math.round(W * d)) return;
+  st.W = W; st.H = H;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d);
   ctx.setTransform(d, 0, 0, d, 0, 0);
+  wake();
 }
 
 export function setHome(i) { st.home = i; }
 
 export function start({ canvas, tabEls, playIntro, onIntroDone, onFrame }) {
   cv = canvas; ctx = cv.getContext('2d'); tabs = tabEls; hooks = { onIntroDone, onFrame };
-  fit(); window.addEventListener('resize', fit);
+  // the canvas's box also changes with no window resize: a short page loses its scrollbar and the box widens,
+  // which would stretch everything drawn until the next resize
+  fit(); new ResizeObserver(fit).observe(cv);
   window.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; hasPtr = true; });
   document.documentElement.addEventListener('pointerleave', () => { hasPtr = false; });
   window.addEventListener('blur', () => { hasPtr = false; });
