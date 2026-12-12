@@ -22,6 +22,10 @@ const after = [];
 let guides = [], flashes = [], guideAlpha = 0, introT = 0, markSize = 46;
 let px = 0, py = 0, hasPtr = false, slowFrames = 0, frames = 0;
 let running = false, lastInput = 0, lastFrame = 0, clock = 0;
+// The mark is also the way in to the site's agent. `charge` rises while the pointer is on it; `asking` is true while the
+// agent's dialog is open, where the mark sits top centre and shows what the agent is doing (0 idle, 1 thinking, 2 using a tool, 3 answering).
+let charge = 0, chargeTo = 0, asking = false, doing = 0, markT = null, mx = null, my = null;
+const ENERGY = [0.22, 1, 1, 0.55];
 
 const rect = el => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
 
@@ -168,10 +172,26 @@ export function pullGuides(pairs) { guides = []; pairs.forEach(([axis, el, edge]
 
 /* ---------- positions ---------- */
 const slot = i => { const r = rect(tabs[i].firstElementChild); return [r.x + r.w / 2, r.y + r.h / 2]; };
-function markPos() {
-  const big = st.W > 720, bar = big ? 104 : 92;
-  markSize += ((big ? 44 : 27) - markSize) * 0.2;
-  return [st.W - (big ? Math.max(24, Math.min(40, st.W * 0.034)) : 12) - markSize, bar / 2];
+function markPos(dt = 0) {
+  const big = st.W > 720, bar = big ? 104 : 92, k = st.lite || mx === null ? 1 : Math.min(1, dt * 9);
+  const size = asking ? (big ? 56 : 38) : (big ? 44 : 27);
+  markSize += (size - markSize) * (st.lite ? 1 : 0.2);
+  const tx = asking ? st.W / 2 : st.W - (big ? Math.max(24, Math.min(40, st.W * 0.034)) : 12) - markSize, ty = asking ? (big ? 154 : 104) : bar / 2;
+  if (mx === null) { mx = tx; my = ty; }
+  mx += (tx - mx) * k; my += (ty - my) * k;
+  return [mx, my];
+}
+// short bright flickers along the mark's edges while it is charged
+function crackle(m, e) {
+  const pv = markPoints(markT);
+  ctx.strokeStyle = '#eaffff'; ctx.shadowColor = CYAN; ctx.shadowBlur = 10; ctx.lineWidth = 1.3; ctx.lineCap = 'round';
+  for (let k = 0; k < 2; k++) {
+    if (Math.random() > e * 0.3) continue;
+    const ed = markEdge(Math.floor(Math.random() * MARK_EDGES)), A = pv[ed[0]], B = pv[ed[1]], a = Math.random() * 0.6, b = a + 0.2 + Math.random() * 0.2;
+    ctx.globalAlpha = 0.5 + 0.4 * Math.random();
+    ctx.beginPath(); ctx.moveTo(m[0] + lerp(A[0], B[0], a) * markSize, m[1] + lerp(A[1], B[1], a) * markSize); ctx.lineTo(m[0] + lerp(A[0], B[0], b) * markSize, m[1] + lerp(A[1], B[1], b) * markSize); ctx.stroke();
+  }
+  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
 }
 
 /* ---------- intro: the agents fly in and draw the mark, which then settles top-right ---------- */
@@ -206,8 +226,12 @@ function frame(t, dt, raw) {
     if (guideAlpha > 0.004 && !st.modalOpen) guides.forEach(g => { const v = g.val(); ctx.strokeStyle = CYAN; ctx.globalAlpha = guideAlpha; ctx.lineWidth = 1; ctx.beginPath(); if (g.axis === 'v') { ctx.moveTo(v + 0.5, 0); ctx.lineTo(v + 0.5, st.H * g.p); } else { ctx.moveTo(0, v + 0.5); ctx.lineTo(st.W * g.p, v + 0.5); } ctx.stroke(); });
     flashes = flashes.filter(f => { f.a -= dt * f.fade; if (f.a <= 0 || !f.el.offsetParent) return false; const r = rect(f.el); ctx.globalAlpha = f.a * 0.6; ctx.strokeStyle = f.col; ctx.lineWidth = 1; ctx.strokeRect(r.x - 4.5, r.y - 4.5, r.w + 9, r.h + 9); return true; });
     ctx.globalAlpha = 1;
-    const m = markPos();
-    if (!st.modalOpen) drawMark(ctx, m[0], m[1], markSize, 1, 1, st.lite ? 0 : t);
+    charge += (chargeTo - charge) * Math.min(1, dt * 8);
+    const energy = st.lite ? 0 : Math.max(charge, asking ? ENERGY[doing] : 0);
+    if (markT === null) markT = t;
+    markT += dt * (1 + 5 * energy);
+    const m = markPos(dt);
+    if (!st.modalOpen) { drawMark(ctx, m[0], m[1], markSize, 1, 1, st.lite ? 0 : markT, 0.4 + 0.45 * energy); if (energy > 0.05) crackle(m, energy); }
     let n = 0;
     AG.forEach((a, i) => {
       if (i === st.home) { const s = slot(i), k = st.lite ? 1 : Math.min(1, dt * 7); a.x += (s[0] - a.x) * k; a.y += (s[1] - a.y) * k; return; }
@@ -226,6 +250,13 @@ function frame(t, dt, raw) {
         }
       } else {
         // nothing to do: circle the cursor (counterclockwise), or drift slowly
+        if (energy > 0.05 && !tk && !st.modalOpen) {
+          // charged: the free agents circle the mark on three tilted paths, like an atom
+          const ring = idx % 3, tilt = 0.4 + ring * PI / 3, ang = markT * (ring === 1 ? -1.25 : 1) * 1.1 + idx * TAU / 5, R = markSize * (1.75 + 0.22 * ring);
+          const ex = R * Math.cos(ang), ey = R * 0.36 * Math.sin(ang), k = Math.min(1, dt * (5 + 9 * energy));
+          a.x += (m[0] + ex * Math.cos(tilt) - ey * Math.sin(tilt) - a.x) * k; a.y += (m[1] + ex * Math.sin(tilt) + ey * Math.cos(tilt) - a.y) * k;
+          return;
+        }
         const orbit = hasPtr && !tk, ang = -t * 2.2 + idx * TAU / 5;
         const hx = orbit ? px + 24 * Math.cos(ang) : st.W * (0.5 + 0.4 * Math.sin(t * 0.21 + idx * 1.7));
         const hy = orbit ? py + 24 * Math.sin(ang) : st.H * (0.52 + 0.34 * Math.sin(t * 0.29 + idx * 2.3));
@@ -236,7 +267,7 @@ function frame(t, dt, raw) {
   AG.forEach((a, i) => {
     a.tr.push([a.x, a.y]); if (a.tr.length > 14) a.tr.shift();
     const isHome = st.phase === 'build' && i === st.home;
-    if (isHome && st.modalOpen) return;
+    if (isHome && (st.modalOpen || asking)) return;
     if (st.lite && !isHome) return;
     if (!st.lite) trail(ctx, a.tr, a.col, 2.2);
     if (isHome) { ctx.fillStyle = a.col; ctx.shadowColor = a.col; ctx.shadowBlur = st.lite ? 12 : 14 + 4 * Math.sin(t * 2); ctx.beginPath(); ctx.arc(a.x, a.y, 4.2, 0, TAU); ctx.fill(); ctx.shadowBlur = 0; }
@@ -265,6 +296,11 @@ function fit() {
 }
 
 export function setHome(i) { st.home = i; }
+export function setCharge(on) { chargeTo = on ? 1 : 0; wake(); }
+export function setAsking(on) { asking = on; doing = 0; wake(); }
+export function setDoing(n) { doing = n; wake(); }
+// Outline a block the way the checker does, once whatever is being built has finished.
+export function flash(el) { const go = () => { if (busy()) return setTimeout(go, 120); if (!st.lite && el.offsetParent) { flashes.push({ el, a: 1.6, col: CYAN, fade: 0.9 }); wake(); } }; setTimeout(go, 120); }
 
 export function start({ canvas, tabEls, playIntro, onIntroDone, onFrame }) {
   cv = canvas; ctx = cv.getContext('2d'); tabs = tabEls; hooks = { onIntroDone, onFrame };
@@ -290,7 +326,7 @@ function loop(now) {
   const raw = (now - lastFrame) / 1000; lastFrame = now;
   if (!document.hidden) { const dt = Math.min(0.05, raw); clock += dt; frame(clock, dt, raw); }
   const quiet = (now - lastInput) / 1000;
-  if (st.phase === 'intro' || busy() || flashes.length || quiet < (st.lite ? 0.5 : IDLE)) requestAnimationFrame(loop);
+  if (st.phase === 'intro' || busy() || flashes.length || asking || chargeTo || quiet < (st.lite ? 0.5 : IDLE)) requestAnimationFrame(loop);
   else running = false;
 }
 export function wake() {

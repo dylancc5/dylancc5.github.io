@@ -63,6 +63,7 @@
       <a class="tab" href="#music" data-tab="4"><i></i>Music</a>
       <a class="tab" href="#photos" data-tab="5"><i></i>Photos</a>
     </nav>
+    <button class="markbtn" type="button" aria-haspopup="dialog" aria-label="Ask Dylan’s agent"></button>
   </header>
 
   <main class="stage" id="main" tabindex="-1">
@@ -188,6 +189,25 @@
       </section>
     </div>
   </main>
+
+  <!-- The agent: opened from the mark -->
+  <div class="agent" role="dialog" aria-modal="true" aria-labelledby="h-agent" hidden>
+    <div class="ainner">
+      <button class="aclose mclose" type="button">Close <span aria-hidden="true">×</span></button>
+      <div class="ahead">
+        <h2 class="lbl" id="h-agent">Dylan’s agent</h2>
+        <p class="note">An AI working from what Dylan has given it.</p>
+      </div>
+      <div class="alog" role="log" aria-live="polite" aria-label="Conversation"></div>
+      <div class="achips"></div>
+      <form class="aform">
+        <textarea rows="1" maxlength="8000" placeholder="Ask about Dylan" aria-label="Your question" enterkeyhint="send"></textarea>
+        <button type="submit" aria-label="Send"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+      </form>
+      <p class="note asaved">Questions are saved so Dylan can improve this.</p>
+    </div>
+  </div>
+  <button class="aback" type="button" hidden>Back to the agent</button>
 
   <!-- Project pop-up -->
   <div class="modal" role="dialog" aria-modal="true" aria-label="Project details" hidden>

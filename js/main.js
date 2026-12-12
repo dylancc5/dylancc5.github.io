@@ -2,6 +2,7 @@
 // a project pop-up is #projects/<slug>, a photo pop-up is #photos/<id>, and #work/<key> opens Work on one role.
 import * as E from './engine.js';
 import { COLS, ACC, setAccent, drawCloud, drawSteps, drawCases, drawEq, drawGrid, drawHours } from './draw.js';
+import { initAgent } from './agent.js';
 import { loadData, renderStatic, fillWork, fillTracks, fillModal, fillPhoto, placeRail } from './render.js';
 
 const TABS = ['work', 'projects', 'academics', 'build-log', 'music', 'photos'];
@@ -136,6 +137,13 @@ function route(e) {
   else if (!r.slug) closeModal();
 }
 
+// A button under one of the agent's answers: go to that part of the site, and outline what it was pointing at.
+function goTo(t) {
+  if (location.hash === t.hash) route(); else location.hash = t.hash;
+  const kind = t.id.split(':')[0];
+  requestAnimationFrame(() => E.flash(kind === 'role' ? $('.wright') : kind === 'tab' ? pages[tab] : $('.minner', modal)));
+}
+
 function pickRole(k) { role = fillWork(D, k, E.st.lite); E.drop('feature'); E.buildScope($('.wright'), 'feature'); }
 
 // Close the pop-up. One opened from its tile goes back in history, so Back does not reopen it; otherwise the address changes
@@ -214,6 +222,7 @@ async function boot() {
       openTab(first.tab); root.classList.add('ready');
       E.pullGuides([['v', $('.hd'), 'l'], ['h', $('.pages'), 't']]);
       if (first.slug) openModal(first.slug);
+      initAgent({ behind, goTo });
     },
     onFrame: drawPageCanvases,
   });
