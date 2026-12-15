@@ -7,7 +7,7 @@ import * as E from './engine.js';
 const $ = (q, el = document) => el.querySelector(q);
 const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 // PROD_API is the address of the deployed server (agent/DEPLOY.md). Empty means no server: only the prepared answers are offered.
-const PROD_API = '';
+const PROD_API = 'https://dylan-site-agent.vercel.app';
 const API = window.__agentApi !== undefined ? window.__agentApi : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8787' : PROD_API;
 const MAX_TURNS = 12;
 const LOOKING = { lookup: 'Reading the write-up', recent_activity: 'Checking recent activity' };
